@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
@@ -262,120 +262,171 @@
         </div>
       </section>
 
-      <section id="focus-areas" class="fa-section" aria-labelledby="fa-title">
-        <div class="fa-container">
-          <header class="fa-header">
-            <p class="fa-eyebrow">What We Build</p>
-            <h2 id="fa-title">Our Focus Areas</h2>
-            <p class="fa-subtitle">AI vision products, built from the ground up for India.</p>
-          </header>
+      <section id="focus-areas" class="fa2-section" aria-labelledby="fa-title">
+        <div class="fa2-bg" aria-hidden="true"></div>
+        <div class="fa2-container">
 
-          <div class="fa-grid">
-            <article class="fa-card fa-card--industrial">
-              <div class="fa-industrial-copy">
-                <div class="fa-card-heading">
-                  <span class="fa-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-                  </span>
-                  <span class="fa-kicker">Industrial AI</span>
-                </div>
-                <h3>Computer Vision for Manufacturing</h3>
-                <p>Defect detection, production line monitoring and quality inspection, trained for Indian manufacturing environments.</p>
-                <div class="fa-chip-row">
-                  <span class="fa-chip"><strong>Real-Time</strong><small>Visual Inspection</small></span>
-                  <span class="fa-chip"><strong>Custom</strong><small>Model Training</small></span>
-                </div>
-              </div>
-              <div class="fa-inspection" aria-hidden="true">
-                <div class="fa-inspection-top">
-                  <span class="fa-live"><i></i> Live</span>
-                  <span>Illustrative</span>
-                </div>
-                <div class="fa-conveyor">
-                  <span></span>
-                  <span class="fa-conveyor-defect"><i>DEFECT</i></span>
-                  <span></span>
-                </div>
-                <div class="fa-belt"></div>
-                <span class="fa-scan"></span>
-              </div>
-            </article>
+          <!-- Header row -->
+          <div class="fa2-header" data-fa2-reveal>
+            <div class="fa2-header__left">
+              <p class="fa2-eyebrow" aria-hidden="true">
+                <span class="fa2-eyebrow__dot" aria-hidden="true"></span>
+                WHAT WE BUILD
+              </p>
+              <h2 id="fa-title" class="fa2-headline">
+                AI vision built<br>
+                <span class="fa2-headline__accent">for India.</span>
+              </h2>
+            </div>
+            <p class="fa2-header__desc">From factory floors to farms, FrameIQ builds computer vision products that help teams act on what they see.</p>
+          </div>
 
-            <article class="fa-card fa-card--mix">
-              <div class="fa-card-heading">
-                <span class="fa-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>
+          <!-- Feature card: Industrial AI -->
+          <div class="fa2-feature" data-fa2-reveal>
+            <!-- LEFT: visual panel -->
+            <div class="fa2-feature__visual">
+              <div class="fa2-scene-meta fa2-scene-meta--tl" aria-hidden="true">
+                <span class="fa2-scene-dot"></span>
+                <span class="fa2-scene-label">Visual Inspection</span>
+              </div>
+              <div class="fa2-scene-meta fa2-scene-meta--tr" aria-hidden="true">
+                <span class="fa2-illustrative">ILLUSTRATIVE</span>
+              </div>
+              <div class="fa2-scene-meta fa2-scene-meta--cam" aria-hidden="true">CAM 01 / LINE A</div>
+
+              <!-- Inline SVG isometric conveyor scene -->
+              <svg class="fa2-scene-svg" viewBox="0 0 640 320" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="fa2-cube-top" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#C4B5FD"/>
+                    <stop offset="100%" stop-color="#8B5CF6"/>
+                  </linearGradient>
+                  <filter id="fa2-glow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="8" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+                <!-- Platform base -->
+                <polygon points="320,260 560,180 560,200 320,280 80,200 80,180" fill="#1B1635" stroke="rgba(167,139,250,.25)" stroke-width="1"/>
+                <polygon points="80,180 320,100 560,180 320,260" fill="#1E1840" stroke="rgba(167,139,250,.25)" stroke-width="1"/>
+                <line x1="320" y1="108" x2="320" y2="252" stroke="rgba(167,139,250,.3)" stroke-width="1" stroke-dasharray="6 5"/>
+                <!-- Scan line -->
+                <line class="fa2-scan-line" x1="80" y1="180" x2="560" y2="180" stroke="rgba(167,139,250,.45)" stroke-width="1.5"/>
+                <!-- Cube LEFT -->
+                <g transform="translate(148,110)">
+                  <polygon points="52,0 104,26 52,52 0,26" fill="url(#fa2-cube-top)"/>
+                  <polygon points="0,26 52,52 52,92 0,66" fill="#5B3DD8"/>
+                  <polygon points="104,26 52,52 52,92 104,66" fill="#4C2FB8"/>
+                </g>
+                <!-- Cube MIDDLE (flagged) -->
+                <g class="fa2-cube-flagged">
+                  <ellipse cx="320" cy="178" rx="68" ry="28" fill="rgba(139,92,246,.22)" filter="url(#fa2-glow)"/>
+                  <g transform="translate(268,90)">
+                    <polygon points="52,0 104,26 52,52 0,26" fill="url(#fa2-cube-top)"/>
+                    <polygon points="0,26 52,52 52,92 0,66" fill="#5B3DD8"/>
+                    <polygon points="104,26 52,52 52,92 104,66" fill="#4C2FB8"/>
+                    <line x1="18" y1="60" x2="34" y2="80" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="34" y1="60" x2="18" y2="80" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+                  </g>
+                  <rect class="fa2-bbox" x="258" y="82" width="124" height="112" rx="4" fill="none" stroke="#8B5CF6" stroke-width="1.5" stroke-dasharray="4 4"/>
+                  <rect x="268" y="62" width="104" height="20" rx="6" fill="#8B5CF6"/>
+                  <text x="320" y="76" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" letter-spacing="1.2" fill="#fff">DEFECT DETECTED</text>
+                  <line x1="320" y1="62" x2="320" y2="30" stroke="rgba(167,139,250,.5)" stroke-width="1"/>
+                  <rect x="306" y="16" width="28" height="14" rx="4" fill="none" stroke="rgba(167,139,250,.7)" stroke-width="1"/>
+                  <circle class="fa2-cam-dot" cx="320" cy="23" r="2.5" fill="#A78BFA"/>
+                </g>
+                <!-- Cube RIGHT -->
+                <g transform="translate(388,110)">
+                  <polygon points="52,0 104,26 52,52 0,26" fill="url(#fa2-cube-top)"/>
+                  <polygon points="0,26 52,52 52,92 0,66" fill="#5B3DD8"/>
+                  <polygon points="104,26 52,52 52,92 104,66" fill="#4C2FB8"/>
+                </g>
+              </svg>
+
+              <div class="fa2-scene-footer" aria-hidden="true">
+                <span class="fa2-scene-footer__label">SAMPLE INSPECTION</span>
+                <span class="fa2-scene-footer__status">2 passed &middot; <span class="fa2-flagged">1 flagged</span></span>
+              </div>
+            </div>
+
+            <!-- RIGHT: text panel -->
+            <div class="fa2-feature__copy">
+              <div class="fa2-chip">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.2"/><polygon points="5,4 10,7 5,10" fill="currentColor"/></svg>
+                <span>INDUSTRIAL AI</span>
+              </div>
+              <h3 class="fa2-feature__title">Computer vision for manufacturing.</h3>
+              <p class="fa2-feature__desc">Detect defects, monitor production lines, and automate visual inspections with models trained for Indian manufacturing environments.</p>
+              <a class="fa2-feature__btn" href="pages/sectors/manufacturing.html">
+                Explore Manufacturing AI
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M13 3H6M13 3v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- More ways heading -->
+          <h3 class="fa2-more-title" data-fa2-reveal>More ways to use FrameIQ</h3>
+
+          <!-- Three cards -->
+          <div class="fa2-cards">
+            <article class="fa2-card" data-fa2-reveal style="--fa2-ri:0">
+              <div class="fa2-card__header">
+                <span class="fa2-card__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2C5.5 2 2 4.5 2 9c0 2.5 1.5 4.5 3.5 5.5C7 15.2 8 15.5 9 15.5s2-.3 3.5-1C14.5 13.5 16 11.5 16 9c0-4.5-3.5-7-7-7Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M9 5.5c-1.5 0-3 1-3 3.5 0 1.5.8 2.5 2 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
                 </span>
-                <span class="fa-kicker">Our Focus</span>
+                <span class="fa2-card__kicker">AGRICULTURE</span>
               </div>
-              <h3>AI Vision Products</h3>
-              <div class="fa-mix-layout">
-                <div class="fa-donut" aria-hidden="true"></div>
-                <ul class="fa-legend">
-                  <li><i class="fa-swatch fa-swatch--products"></i><span>AI Vision Products</span><strong>50%</strong></li>
-                  <li><i class="fa-swatch fa-swatch--solutions"></i><span>AI Solutions</span><strong>30%</strong></li>
-                  <li><i class="fa-swatch fa-swatch--research"></i><span>Research &amp; Dev</span><strong>20%</strong></li>
-                </ul>
-              </div>
-              <p class="fa-mix-footer">FrameIQ AI &middot; Computer Vision &amp; AI</p>
+              <h3 class="fa2-card__title">BeejHealth Crop Advisory</h3>
+              <p class="fa2-card__desc">Identify crop diseases, nutrient deficiencies, and pests from a photo.</p>
+              <a class="fa2-card__link" href="pages/beejhealth.html">
+                Explore BeejHealth
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 11.5 11.5 2.5M11.5 2.5H5.5M11.5 2.5v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
             </article>
 
-            <article class="fa-card fa-card--agriculture">
-              <div class="fa-card-heading">
-                <span class="fa-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-8 0-14 3-14 10a6 6 0 0 0 6 6c7 0 10-6 8-16Z"/><path d="M4 21c2-5 6-8 12-11"/></svg>
+            <article class="fa2-card" data-fa2-reveal style="--fa2-ri:1">
+              <div class="fa2-card__header">
+                <span class="fa2-card__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l1.8 5.4L16 9l-5.2 1.6L9 16l-1.8-5.4L2 9l5.2-1.6L9 2Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
-                <span class="fa-kicker">Agriculture</span>
+                <span class="fa2-card__kicker">AGENTIC AI</span>
               </div>
-              <h3>BeejHealth Crop AI Advisory</h3>
-              <p>Farmers click a photo; the model detects disease, nutrient deficiency and pests with actionable guidance.</p>
-              <ul class="fa-tags">
-                <li>Disease Detection</li>
-                <li>Instant Diagnosis</li>
-                <li>Indian Crops</li>
-              </ul>
+              <h3 class="fa2-card__title">Autonomous AI Vision Agents</h3>
+              <p class="fa2-card__desc">Build agents that detect, decide, and act on visual inputs.</p>
+              <a class="fa2-card__link" href="pages/features.html">
+                Build an agent
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 11.5 11.5 2.5M11.5 2.5H5.5M11.5 2.5v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
             </article>
 
-            <article class="fa-card fa-card--agentic">
-              <div class="fa-card-heading">
-                <span class="fa-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.6 6.4L20 11l-6.4 1.6L12 19l-1.6-6.4L4 11l6.4-1.6L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>
+            <article class="fa2-card" data-fa2-reveal style="--fa2-ri:2">
+              <div class="fa2-card__header">
+                <span class="fa2-card__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.4"/><rect x="10" y="2" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="10" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.4"/><rect x="10" y="10" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.4"/></svg>
                 </span>
-                <span class="fa-kicker">Agentic AI</span>
+                <span class="fa2-card__kicker">AI STORE</span>
               </div>
-              <h3>Autonomous AI Vision Agents</h3>
-              <p>Self-learning systems that don’t just detect, they decide and act.</p>
-              <!-- verify these figures before launch -->
-              <div class="fa-agent-stats">
-                <div><strong>40+</strong><span>Models</span></div>
-                <div><strong>&lt;200ms</strong><span>Latency</span></div>
-                <div><strong>24/7</strong><span>Autonomous</span></div>
-              </div>
-              <a class="fa-button fa-button--light" href="pages/features.html">Build an Agent</a>
-            </article>
-
-            <article class="fa-card fa-card--store">
-              <div class="fa-card-heading">
-                <span class="fa-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-                </span>
-                <span class="fa-kicker">AI Store</span>
-              </div>
-              <h3>Plug &amp; Deploy</h3>
-              <p>Ready-to-use CV models. No in-house AI team needed.</p>
-              <a class="fa-button fa-button--violet" href="pages/ai-store.html">Browse Store</a>
-              <div class="fa-store-tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            </article>
-
-            <article class="fa-card fa-company-band">
-              <div class="fa-company-intro">
-                <span class="fa-company-status"><i></i> Active &middot; Est. 2025</span>
-                <h3>New Company, Bold Vision</h3>
-              </div>
-              <p>FrameIQ AI LLP is just getting started: building fast, learning every day, and making AI vision accessible across India.</p>
-              <a class="fa-button fa-button--company" href="#home-contact">Get in Touch</a>
+              <h3 class="fa2-card__title">Ready-to-deploy vision models</h3>
+              <p class="fa2-card__desc">Deploy prebuilt computer vision models without an in-house AI team.</p>
+              <a class="fa2-card__link" href="pages/ai-store.html">
+                Browse the store
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 11.5 11.5 2.5M11.5 2.5H5.5M11.5 2.5v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
             </article>
           </div>
+
+          <!-- Closing band -->
+          <div class="fa2-band" data-fa2-reveal>
+            <div class="fa2-band__copy">
+              <p class="fa2-band__title">Have a visual AI use case?</p>
+              <p class="fa2-band__sub">Tell us what you want to detect, monitor, or automate.</p>
+            </div>
+            <a class="fa2-band__btn" href="pages/contact.html">
+              Get in touch
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M13 3H6M13 3v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+
         </div>
       </section>
 

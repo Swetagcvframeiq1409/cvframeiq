@@ -211,37 +211,50 @@
     techSection.classList.add('js-ready');
   }
 
+  /* ── focus-areas fa2 reveal + scene animation ── */
   var focusSection = document.getElementById('focus-areas');
-  var focusCards = focusSection ? Array.from(focusSection.querySelectorAll('.fa-card')) : [];
+  if (focusSection && 'IntersectionObserver' in window) {
+    /* Scene animation: pause/resume via is-in-view */
+    var sceneObs = new IntersectionObserver(function (entries) {
+      focusSection.classList.toggle('fa2-in-view', entries[0].isIntersecting);
+    }, { threshold: 0.05 });
+    sceneObs.observe(focusSection);
+
+    /* Reveal: header, feature card, more-title, cards (staggered), band */
+    if (!reduceMotion) {
+      focusSection.classList.add('fa2-reveal-ready');
+      var revealItems = Array.from(focusSection.querySelectorAll('[data-fa2-reveal]'));
+      var revealObs = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('fa2-visible');
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.1 });
+      revealItems.forEach(function (el) { revealObs.observe(el); });
+      /* Fallback: ensure visible after 2.5s */
+      setTimeout(function () {
+        revealItems.forEach(function (el) { el.classList.add('fa2-visible'); });
+      }, 2500);
+    }
+  }
+
   var processSection = document.querySelector('.home-process');
   var processCards = processSection ? Array.from(processSection.querySelectorAll('.home-process__card')) : [];
   processCards.forEach(bindSpotlight);
-  if ((focusCards.length || processCards.length) && 'IntersectionObserver' in window && !reduceMotion) {
-    var focusObserver = new IntersectionObserver(function (entries) {
+  if (processCards.length && 'IntersectionObserver' in window && !reduceMotion) {
+    var processObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.target === focusSection) {
-          focusSection.classList.toggle('is-in-view', entry.isIntersecting);
-          return;
-        }
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-visible');
-        focusObserver.unobserve(entry.target);
+        processObserver.unobserve(entry.target);
       });
     }, { threshold: 0.1 });
-
-    focusCards.forEach(function (card, index) {
-      card.style.setProperty('--i', index);
-      focusObserver.observe(card);
-    });
     processCards.forEach(function (card, index) {
       card.style.setProperty('--i', index);
-      focusObserver.observe(card);
+      processObserver.observe(card);
     });
-    if (focusSection) {
-      focusSection.classList.add('js-ready');
-      focusObserver.observe(focusSection);
-    }
-    processSection?.classList.add('js-ready');
+    processSection.classList.add('js-ready');
   }
 
   /* -- progress bar -- */
