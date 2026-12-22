@@ -1,0 +1,38 @@
+[
+  {
+    "id": "factory",
+    "label": "Factory",
+    "src": "assets/images/factory-inspection.webp",
+    "alt": "Industrial plant floor with factory machinery, railings, and a clear walkway",
+    "objectPosition": "50% 50%",
+    "camId": "CAM 01",
+    "boxes": [
+      { "x": 42, "y": 16, "w": 48, "h": 54, "label": "Machinery", "conf": 93, "color": "#22d3ee" },
+      { "x": 8, "y": 66, "w": 78, "h": 25, "label": "Walkway", "conf": 88, "color": "#f59e0b" }
+    ]
+  },
+  {
+    "id": "agriculture",
+    "label": "Agriculture",
+    "src": "assets/images/agriculture-field.webp",
+    "alt": "Crop field monitored by AI vision for disease and pest detection",
+    "objectPosition": "50% 40%",
+    "camId": "CAM 02",
+    "boxes": [
+      { "x": 8,  "y": 30, "w": 30, "h": 32, "label": "Disease", "conf": 91, "color": "#4ade80" },
+      { "x": 55, "y": 38, "w": 28, "h": 28, "label": "Pest",    "conf": 85, "color": "#facc15" }
+    ]
+  },
+  {
+    "id": "security",
+    "label": "Security",
+    "src": "assets/images/security-cam.webp",
+    "alt": "Security surveillance scene monitored by AI vision system",
+    "objectPosition": "50% 45%",
+    "camId": "CAM 03",
+    "boxes": [
+      { "x": 15, "y": 10, "w": 24, "h": 55, "label": "Person", "conf": 99, "color": "#f87171" },
+      { "x": 55, "y": 20, "w": 22, "h": 50, "label": "Person", "conf": 96, "color": "#fb923c" }
+    ]
+  }
+]

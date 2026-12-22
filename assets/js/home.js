@@ -142,10 +142,33 @@
   }
 
   /* â”€â”€ "See How It Works" smooth scroll â”€â”€ */
+  function redirectProcessLinks(root) {
+    var links = [];
+    if (root.nodeType === 1 && root.matches('a[href]')) links.push(root);
+    if (root.querySelectorAll) links = links.concat(Array.from(root.querySelectorAll('a[href]')));
+    links.forEach(function (link) {
+      var href = link.getAttribute('href') || '';
+      var label = link.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
+      var pointsToRemovedSection = /(?:^|\/)index\.html#how-it-works$/i.test(href);
+      var isHowWeWorkLink = /^(?:how it works|how we work)$/.test(label) &&
+        /(?:^|\/)pages\/how-we-work\.html(?:[?#].*)?$/i.test(href);
+      if (pointsToRemovedSection || isHowWeWorkLink) link.setAttribute('href', '#process');
+    });
+  }
+  redirectProcessLinks(document);
+  if ('MutationObserver' in window && document.body) {
+    var processLinkObserver = new MutationObserver(function (mutations) {
+      mutations.forEach(function (mutation) {
+        mutation.addedNodes.forEach(redirectProcessLinks);
+      });
+    });
+    processLinkObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
   var howItWorksBtn = document.getElementById('heroHowItWorks');
   if (howItWorksBtn) {
     howItWorksBtn.addEventListener('click', function (e) {
-      var target = document.getElementById('how-it-works');
+      var target = document.getElementById('process');
       if (!target) return;
       e.preventDefault();
       target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
@@ -188,26 +211,36 @@
     techSection.classList.add('js-ready');
   }
 
-  var focusSection = document.querySelector('.home-focus');
-  var focusCards = focusSection ? Array.from(focusSection.querySelectorAll('.home-focus-grid article')) : [];
+  var focusSection = document.getElementById('focus-areas');
+  var focusCards = focusSection ? Array.from(focusSection.querySelectorAll('.fa-card')) : [];
   var processSection = document.querySelector('.home-process');
   var processCards = processSection ? Array.from(processSection.querySelectorAll('.home-process__card')) : [];
-  focusCards.forEach(bindSpotlight);
   processCards.forEach(bindSpotlight);
   if ((focusCards.length || processCards.length) && 'IntersectionObserver' in window && !reduceMotion) {
     var focusObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
+        if (entry.target === focusSection) {
+          focusSection.classList.toggle('is-in-view', entry.isIntersecting);
+          return;
+        }
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-visible');
         focusObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.1 });
 
-    focusCards.concat(processCards).forEach(function (card, index) {
+    focusCards.forEach(function (card, index) {
       card.style.setProperty('--i', index);
       focusObserver.observe(card);
     });
-    focusSection?.classList.add('js-ready');
+    processCards.forEach(function (card, index) {
+      card.style.setProperty('--i', index);
+      focusObserver.observe(card);
+    });
+    if (focusSection) {
+      focusSection.classList.add('js-ready');
+      focusObserver.observe(focusSection);
+    }
     processSection?.classList.add('js-ready');
   }
 
@@ -229,493 +262,6 @@
     });
     para.replaceChildren(frag);
   });
-
-  /* ── story runway (3a: phase1 + phase2) ── */
-  var storyRunway = document.getElementById('storyRunway');
-  /* ── platform steps (3b: phase3 only) ── */
-  var platformStory = document.getElementById('platformStory');
-  var phase1 = document.getElementById('ppPhase1');
-  var phase2 = document.getElementById('ppPhase2');
-  var phase3 = document.getElementById('ppPhase3');
-  var ppTarget = document.getElementById('ppTarget');
-  var ppDash = document.getElementById('ppDash');
-  var ppCurrent = document.getElementById('ppCurrent');
-  var ppStepTitle = document.getElementById('ppStepTitle');
-  var ppStepDesc = document.getElementById('ppStepDesc');
-  var ppBullets = document.getElementById('ppBullets');
-  var ppStepNotch = document.getElementById('ppStepNotch');
-  var ppLines = [
-    document.getElementById('ppLine0'),
-    document.getElementById('ppLine1'),
-    document.getElementById('ppLine2')
-  ];
-
-  var platformSteps = [
-    {
-      title: 'Understand',
-      desc: 'Start with the operating context, visual inputs, and the need to address.',
-      bullets: ['Define the visual problem', 'Map data sources and cameras', 'Agree on success criteria'],
-      icon: 'bi-bullseye',
-      gradA: '#3c2e88', gradB: '#1e1a54',
-      imgAlt: 'A camera layout being reviewed over a facility floor plan',
-    },
-    {
-      title: 'Build',
-      desc: 'Shape a computer-vision approach around the intended use case.',
-      bullets: ['Select model architecture', 'Prepare training data', 'Develop the pipeline'],
-      icon: 'bi-cpu',
-      gradA: '#2a4a8a', gradB: '#1a2e6a',
-      imgAlt: 'An operator monitoring multiple camera feeds at a workstation'
-    },
-    {
-      title: 'Validate',
-      desc: 'Review the approach against relevant conditions and requirements.',
-      bullets: ['Test on real-world data', 'Measure accuracy and latency', 'Iterate on edge cases'],
-      icon: 'bi-patch-check',
-      gradA: '#1a6a5a', gradB: '#0e3a3a',
-      imgAlt: 'A camera inspecting a product on a factory line'
-    },
-    {
-      title: 'Deploy',
-      desc: 'Prepare the system for its intended environment.',
-      bullets: ['Edge or cloud deployment', 'Integrate with existing systems', 'Set up monitoring'],
-      icon: 'bi-rocket-takeoff',
-      gradA: '#4a2a7a', gradB: '#2a1a5a',
-      imgAlt: 'An industrial edge-computing cabinet connected to a camera network'
-    },
-    {
-      title: 'Impact',
-      desc: 'Bring useful visual intelligence into the intended operation.',
-      bullets: ['Track business outcomes', 'Continuous improvement', 'Scale across sites'],
-      icon: 'bi-graph-up-arrow',
-      gradA: '#5a3a8a', gradB: '#3a1a6a',
-      imgAlt: 'A camera network monitored from a control room'
-    }
-  ];
-
-  var currentPlatformStep = -1;
-  var autoplayTimer = null;
-  var autoplayLocked = false;
-
-  /* ── Process section images ── */
-  var ppImgPaths = [
-    'assets/img/story/understand.webp',
-    'assets/img/story/build.webp',
-    'assets/img/story/validate.webp',
-    'assets/img/story/deploy.webp',
-    'assets/img/story/impact.webp'
-  ];
-  var ppVisualRequest = 0;
-  var ppStepRequest = 0;
-  var ppActiveVisual = null;
-
-  function preloadPlatformImages() {
-    ppImgPaths.forEach(function (path) {
-      var image = new Image();
-      image.decoding = 'async';
-      image.src = path;
-    });
-  }
-
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(preloadPlatformImages, { timeout: 2000 });
-  } else {
-    window.setTimeout(preloadPlatformImages, 0);
-  }
-
-  function createStepExplorerMarkup() {
-    if (!phase3 || phase3.querySelector('.hp-step-content')) return;
-
-    var stepperBtns = platformSteps.map(function (step, index) {
-      var active = index === 0;
-      return '<button class="hp-step-btn' + (active ? ' is-active' : '') + '"' +
-        ' type="button" role="tab"' +
-        ' aria-selected="' + active + '"' +
-        ' aria-label="Step ' + (index + 1) + ': ' + step.title + '"' +
-        ' aria-controls="hp-step-panel"' +
-        ' id="hp-step-tab-' + index + '"' +
-        ' tabindex="' + (active ? '0' : '-1') + '"' +
-        ' data-pp-step="' + index + '">' +
-        '<span class="hp-step-btn__icon" aria-hidden="true">' + String(index + 1).padStart(2, '0') + '</span>' +
-        '<span class="hp-step-btn__label">' + step.title + '</span>' +
-        '</button>';
-    }).join('');
-
-    var mobileCards = platformSteps.map(function (step, index) {
-      return '<article class="hp-step-mobile-card" data-mobile-step="' + index + '">' +
-        '<div class="hp-step-mobile-visual">' +
-          '<img src="' + ppImgPaths[index] + '" alt="' + step.imgAlt + '" width="1200" height="900" loading="lazy" decoding="async">' +
-        '</div>' +
-        '<div class="hp-step-mobile-copy">' +
-          '<p class="hp-step-mobile-counter">' + String(index + 1).padStart(2, '0') + ' / 05</p>' +
-          '<h3>' + step.title + '</h3>' +
-          '<p class="hp-step-mobile-desc">' + step.desc + '</p>' +
-          '<ul>' + step.bullets.map(function (bullet) {
-            return '<li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>' + bullet + '</span></li>';
-          }).join('') + '</ul>' +
-        '</div>' +
-      '</article>';
-    }).join('');
-
-    phase3.innerHTML =
-      '<div class="hp-step-desktop">' +
-        '<div class="hp-step-content" id="hp-step-panel" role="tabpanel" aria-labelledby="hp-step-tab-0">' +
-          '<div class="hp-step-left">' +
-            '<span class="hp-step-ghost" aria-hidden="true" id="ppGhost">01</span>' +
-            '<div class="hp-step-counter-row" aria-live="polite">' +
-              '<span class="hp-step-counter__line" aria-hidden="true"></span>' +
-              '<span class="hp-step-counter" id="ppCurrent">01</span>' +
-              '<span class="hp-step-counter__sep"> / 05</span>' +
-            '</div>' +
-            '<h3 class="home-pp-step-title" id="ppStepTitle">Understand</h3>' +
-            '<p class="home-pp-desc" id="ppStepDesc">Start with the operating context, visual inputs, and the need to address.</p>' +
-            '<ul class="hp-step-bullets" id="ppBullets">' +
-              '<li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Define the visual problem</span></li>' +
-              '<li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Map data sources and cameras</span></li>' +
-              '<li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Agree on success criteria</span></li>' +
-            '</ul>' +
-          '</div>' +
-          '<div class="hp-step-visual" aria-hidden="true">' +
-            '<img class="hp-step-img" id="ppStepImg" width="1200" height="900" decoding="async">' +
-            '<img class="hp-step-img" id="ppStepImgNext" width="1200" height="900" decoding="async">' +
-            '<span class="hp-step-fallback-icon" id="ppFallbackIcon"><i class="bi bi-bullseye" aria-hidden="true"></i></span>' +
-            '<span class="hp-step-bracket hp-step-bracket--tl" aria-hidden="true"></span>' +
-            '<span class="hp-step-bracket hp-step-bracket--tr" aria-hidden="true"></span>' +
-            '<span class="hp-step-bracket hp-step-bracket--bl" aria-hidden="true"></span>' +
-            '<span class="hp-step-bracket hp-step-bracket--br" aria-hidden="true"></span>' +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="hp-step-stepper-row">' +
-        '<nav class="hp-step-stepper" role="tablist" aria-label="How FrameIQ works steps" id="ppStepsNav">' +
-          stepperBtns +
-        '</nav>' +
-        '<div class="hp-step-arrows">' +
-          '<button class="hp-step-arrow" type="button" data-platform-step-control="prev" aria-label="Previous step"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>' +
-          '<button class="hp-step-arrow" type="button" data-platform-step-control="next" aria-label="Next step"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="hp-step-mobile-list" aria-label="How FrameIQ works steps">' + mobileCards + '</div>';
-
-    var homePlatform = platformStory && platformStory.closest('.home-platform');
-    if (homePlatform) homePlatform.classList.add('is-story-enhanced');
-  }
-
-  function refreshPlatformReferences() {
-    ppCurrent = document.getElementById('ppCurrent');
-    ppStepTitle = document.getElementById('ppStepTitle');
-    ppStepDesc = document.getElementById('ppStepDesc');
-    ppBullets = document.getElementById('ppBullets');
-    ppStepNotch = document.getElementById('ppStepNotch');
-  }
-
-  /* Keep the current image visible until the next image is decoded. */
-  function ppUpdateVisual(idx) {
-    var firstImage = document.getElementById('ppStepImg');
-    var secondImage = document.getElementById('ppStepImgNext');
-    var fallbackIcon = document.getElementById('ppFallbackIcon');
-    var visual = firstImage ? firstImage.closest('.hp-step-visual') : null;
-    var ghost = document.getElementById('ppGhost');
-    if (ghost) ghost.textContent = String(idx + 1).padStart(2, '0');
-    if (!firstImage || !secondImage || !visual) return;
-    var path = ppImgPaths[idx];
-    var request = ++ppVisualRequest;
-    var s = platformSteps[idx];
-    visual.style.setProperty('--pp-grad-a', s ? s.gradA || '#6244bd' : '#6244bd');
-    visual.style.setProperty('--pp-grad-b', s ? s.gradB || '#253274' : '#253274');
-    if (fallbackIcon) {
-      var fi = fallbackIcon.querySelector('i');
-      if (fi && s) fi.className = 'bi ' + s.icon;
-    }
-    var image = ppActiveVisual === firstImage ? secondImage : firstImage;
-    image.alt = s ? s.imgAlt || '' : '';
-    image.src = path;
-    var decoded;
-    if (typeof image.decode === 'function') {
-      decoded = image.decode();
-    } else if (image.complete && image.naturalWidth > 0) {
-      decoded = Promise.resolve();
-    } else {
-      decoded = new Promise(function (resolve, reject) {
-        image.onload = resolve;
-        image.onerror = reject;
-      });
-    }
-
-    decoded.then(function () {
-      if (request !== ppVisualRequest) return;
-      var previous = ppActiveVisual;
-      image.style.zIndex = '2';
-      image.classList.add('hp-img--loaded', 'is-active');
-      if (previous && previous !== image) previous.style.zIndex = '1';
-      ppActiveVisual = image;
-      visual.classList.add('has-loaded-image');
-      window.setTimeout(function () {
-        if (request === ppVisualRequest && previous && previous !== image) {
-          previous.classList.remove('is-active', 'hp-img--loaded');
-        }
-      }, 220);
-    }).catch(function (error) {
-      if (request !== ppVisualRequest) return;
-      if (!ppActiveVisual) visual.classList.add('hp-visual--fallback');
-      console.error('Unable to decode platform story image:', path, error);
-    });
-  }
-
-  function updatePlatformButtons(stepIndex) {
-    /* legacy nav (home-pp-steps-nav) */
-    var nav = document.querySelector('.home-pp-steps-nav');
-    var total = document.querySelectorAll('[data-pp-step]').length || 1;
-    var progress = total > 1 ? (stepIndex / (total - 1)) * 100 : 0;
-    if (nav) nav.style.setProperty('--step-progress', progress + '%');
-
-    /* new stepper (hp-step-stepper) */
-    var hpNav = document.getElementById('ppStepsNav');
-    if (hpNav) hpNav.style.setProperty('--hp-step-progress', progress + '%');
-    var desktopControls = window.innerWidth >= 1024;
-    var previousControl = document.querySelector('[data-platform-step-control="prev"]');
-    var nextControl = document.querySelector('[data-platform-step-control="next"]');
-    if (previousControl) previousControl.disabled = desktopControls && stepIndex === 0;
-    if (nextControl) nextControl.disabled = desktopControls && stepIndex === platformSteps.length - 1;
-
-    var activeButton = null;
-    document.querySelectorAll('[data-pp-step]').forEach(function (btn) {
-      var active = Number(btn.dataset.ppStep) === stepIndex;
-      btn.classList.toggle('is-active', active);
-      btn.classList.toggle('is-completed', Number(btn.dataset.ppStep) < stepIndex);
-      btn.setAttribute('aria-selected', String(active));
-      btn.setAttribute('tabindex', active ? '0' : '-1');
-      if (active) activeButton = btn;
-    });
-    document.querySelectorAll('[data-mobile-step]').forEach(function (card) {
-      var active = Number(card.dataset.mobileStep) === stepIndex;
-      card.classList.toggle('is-active', active);
-      if (active) card.setAttribute('aria-current', 'step');
-      else card.removeAttribute('aria-current');
-    });
-    if (activeButton && window.innerWidth < 768) {
-      var stepper = activeButton.closest('.hp-step-stepper');
-      if (stepper) {
-        var left = activeButton.offsetLeft - (stepper.clientWidth - activeButton.offsetWidth) / 2;
-        stepper.scrollTo({ left: Math.max(0, left), behavior: reduceMotion ? 'auto' : 'smooth' });
-      }
-    }
-  }
-
-  function setPlatformStep(step) {
-    var bounded = clamp(step, 0, platformSteps.length - 1);
-    if (bounded === currentPlatformStep) return;
-    currentPlatformStep = bounded;
-    var request = ++ppStepRequest;
-
-    /* text upward-fade out */
-    var left = document.querySelector('.hp-step-left');
-    if (left && !reduceMotion) left.classList.add('hp-step-left--changing');
-
-    if (!ppStepTitle) return;
-    ppStepTitle.classList.add('is-changing');
-
-    var delay = reduceMotion ? 0 : 120;
-    setTimeout(function () {
-      if (request !== ppStepRequest) return;
-      var s = platformSteps[bounded];
-      if (ppCurrent) ppCurrent.textContent = String(bounded + 1).padStart(2, '0');
-      if (ppStepNotch) ppStepNotch.textContent = s.title;
-      ppStepTitle.textContent = s.title;
-      if (ppStepDesc) ppStepDesc.textContent = s.desc;
-      if (ppBullets) ppBullets.innerHTML = s.bullets.map(function (b) {
-        return '<li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>' + b + '</span></li>';
-      }).join('');
-      var stepIcon = document.querySelector('.home-platform-step-icon i');
-      if (stepIcon) stepIcon.className = 'bi ' + s.icon;
-      updatePlatformButtons(bounded);
-      ppUpdateVisual(bounded);
-      ppStepTitle.classList.remove('is-changing');
-      if (left) left.classList.remove('hp-step-left--changing');
-      /* update tabpanel labelledby */
-      var panel = document.getElementById('hp-step-panel');
-      if (panel) panel.setAttribute('aria-labelledby', 'hp-step-tab-' + bounded);
-    }, delay);
-  }
-
-  function clearAutoplay() {
-    if (autoplayTimer) {
-      window.clearTimeout(autoplayTimer);
-      autoplayTimer = null;
-    }
-  }
-
-  function queueAutoplay() {
-    if (reduceMotion || autoplayLocked || window.innerWidth < 992) return;
-    clearAutoplay();
-    var section = platformStory || phase3;
-    if (!section) return;
-    var rect = section.getBoundingClientRect();
-    var visible = rect.top < window.innerHeight * 0.75 && rect.bottom > window.innerHeight * 0.25;
-    if (!visible) return;
-    autoplayTimer = window.setTimeout(function () {
-      var next = currentPlatformStep >= platformSteps.length - 1 ? 0 : currentPlatformStep + 1;
-      setPlatformStep(next);
-      queueAutoplay();
-    }, 7000);
-  }
-
-  function unlockAutoplay() {
-    autoplayLocked = true;
-    clearAutoplay();
-  }
-
-  function scrollPlatformToStep(step) {
-    if (!platformStory) return;
-    if (window.innerWidth < 992 || reduceMotion) {
-      var card = platformStory.querySelector('[data-mobile-step="' + step + '"]');
-      if (card) card.scrollIntoView({
-        behavior: reduceMotion ? 'auto' : 'smooth',
-        block: 'center'
-      });
-      return;
-    }
-    var start = platformStory.getBoundingClientRect().top + window.scrollY;
-    var travel = Math.max(0, platformStory.offsetHeight - window.innerHeight);
-    var progress = (step + 0.5) / platformSteps.length;
-    window.scrollTo({
-      top: start + travel * progress,
-      behavior: reduceMotion ? 'auto' : 'smooth'
-    });
-  }
-
-  function bindMobileStepObserver() {
-    var cards = platformStory ? platformStory.querySelectorAll('[data-mobile-step]') : [];
-    if (!cards.length || !('IntersectionObserver' in window)) return;
-    var observer = new IntersectionObserver(function (entries) {
-      if (window.innerWidth >= 992 && !reduceMotion) return;
-      var visible = entries.filter(function (entry) { return entry.isIntersecting; });
-      if (!visible.length) return;
-      visible.sort(function (a, b) { return b.intersectionRatio - a.intersectionRatio; });
-      setPlatformStep(Number(visible[0].target.dataset.mobileStep));
-    }, { rootMargin: '-30% 0px -30% 0px', threshold: [0, 0.25, 0.5, 0.75] });
-    Array.prototype.forEach.call(cards, function (card) { observer.observe(card); });
-  }
-
-  function bindPlatformControls() {
-    document.querySelectorAll('[data-pp-step]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        unlockAutoplay();
-        var step = Number(btn.dataset.ppStep);
-        setPlatformStep(step);
-        scrollPlatformToStep(step);
-      });
-    });
-
-    /* keyboard on stepper: Left/Right/Home/End */
-    var hpNav = document.getElementById('ppStepsNav');
-    if (hpNav) {
-      hpNav.addEventListener('keydown', function (e) {
-        var btns = Array.from(hpNav.querySelectorAll('[data-pp-step]'));
-        var cur = btns.indexOf(document.activeElement);
-        if (cur < 0) cur = btns.findIndex(function (b) { return Number(b.dataset.ppStep) === currentPlatformStep; });
-        var next = -1;
-        if (e.key === 'ArrowRight') next = (cur + 1) % btns.length;
-        else if (e.key === 'ArrowLeft') next = (cur - 1 + btns.length) % btns.length;
-        else if (e.key === 'Home') next = 0;
-        else if (e.key === 'End') next = btns.length - 1;
-        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); return; }
-        if (next < 0) return;
-        e.preventDefault();
-        unlockAutoplay();
-        setPlatformStep(next);
-        scrollPlatformToStep(next);
-        btns[next].focus();
-      });
-    }
-
-    var prevCtrl = document.querySelector('[data-platform-step-control="prev"]');
-    var nextCtrl = document.querySelector('[data-platform-step-control="next"]');
-    prevCtrl && prevCtrl.addEventListener('click', function () {
-      unlockAutoplay();
-      var step = window.innerWidth >= 1024
-        ? currentPlatformStep - 1
-        : (currentPlatformStep - 1 + platformSteps.length) % platformSteps.length;
-      setPlatformStep(step);
-      scrollPlatformToStep(step);
-    });
-    nextCtrl && nextCtrl.addEventListener('click', function () {
-      unlockAutoplay();
-      var step = window.innerWidth >= 1024
-        ? currentPlatformStep + 1
-        : (currentPlatformStep + 1) % platformSteps.length;
-      setPlatformStep(step);
-      scrollPlatformToStep(step);
-    });
-    window.addEventListener('resize', function () {
-      updatePlatformButtons(currentPlatformStep);
-    }, { passive: true });
-
-    /* touch swipe on the card */
-    var ppCard = document.getElementById('platformPanel');
-    if (ppCard && window.innerWidth >= 768) {
-      var ppTouchX = null;
-      ppCard.addEventListener('touchstart', function (e) {
-        ppTouchX = e.touches[0].clientX;
-      }, { passive: true });
-      ppCard.addEventListener('touchend', function (e) {
-        if (ppTouchX === null) return;
-        var dx = e.changedTouches[0].clientX - ppTouchX;
-        ppTouchX = null;
-        if (Math.abs(dx) < 40) return;
-        unlockAutoplay();
-        setPlatformStep(dx < 0
-          ? (currentPlatformStep + 1) % platformSteps.length
-          : (currentPlatformStep - 1 + platformSteps.length) % platformSteps.length);
-      }, { passive: true });
-    }
-
-    var panel = document.getElementById('platformPanel');
-    if (panel) {
-      panel.addEventListener('pointermove', function (event) {
-        var rect = panel.getBoundingClientRect();
-        var x = ((event.clientX - rect.left) / rect.width) * 100;
-        var y = ((event.clientY - rect.top) / rect.height) * 100;
-        panel.style.setProperty('--mx', x + '%');
-        panel.style.setProperty('--my', y + '%');
-      }, { passive: true });
-      panel.addEventListener('pointerleave', function () {
-        panel.style.removeProperty('--mx');
-        panel.style.removeProperty('--my');
-      });
-      panel.addEventListener('mouseenter', function () {
-        if (!autoplayLocked) clearAutoplay();
-      });
-      panel.addEventListener('mouseleave', function () {
-        if (!autoplayLocked) queueAutoplay();
-      });
-      panel.addEventListener('focusin', function () {
-        if (!autoplayLocked) clearAutoplay();
-      });
-      panel.addEventListener('focusout', function () {
-        if (!autoplayLocked) queueAutoplay();
-      });
-    }
-
-    if (platformStory && 'IntersectionObserver' in window) {
-      var observer = new IntersectionObserver(function (entries) {
-        var ratio = entries[0] ? entries[0].intersectionRatio : 0;
-        if (ratio >= 0.6) {
-          if (!autoplayLocked) queueAutoplay();
-        } else {
-          clearAutoplay();
-        }
-      }, { threshold: [0.6] });
-      observer.observe(platformStory);
-    }
-  }
-
-  /* Initialise the advanced explorer without leaving the previous section behaviour intact */
-  createStepExplorerMarkup();
-  refreshPlatformReferences();
-  setPlatformStep(0);
-  bindPlatformControls();
-  bindMobileStepObserver();
 
   /* ── pillars ── */
   var pillars = Array.from(document.querySelectorAll('.home-pillar-card'));
@@ -797,33 +343,6 @@
       });
     }
 
-    /* story runway phases (3a) */
-    if (storyRunway && !reduceMotion) {
-      var sp = sectionP(storyRunway);
-      var inP1 = sp < 0.5;
-      var inP2 = sp >= 0.5;
-      if (phase1) phase1.classList.toggle('is-out', !inP1);
-      if (phase2) { phase2.classList.toggle('is-in', inP2); phase2.classList.toggle('is-out', !inP2); }
-      if (inP2) {
-        var p2 = (sp - 0.5) / 0.5;
-        ppLines.forEach(function (line, i) {
-          if (line) line.classList.toggle('is-lit', p2 > (i / ppLines.length));
-        });
-      }
-      if (ppTarget) {
-        var sz = Math.round(112 - sp * 40);
-        ppTarget.style.width = sz + 'px';
-        ppTarget.style.height = sz + 'px';
-      }
-      if (ppDash) ppDash.style.width = (sp * 100).toFixed(1) + '%';
-    }
-
-    /* platform steps (3b) — drive on all viewport widths */
-    if (platformStory && !reduceMotion && window.innerWidth >= 992) {
-      var pp = sectionP(platformStory);
-      var step = clamp(Math.floor(pp * platformSteps.length), 0, platformSteps.length - 1);
-      setPlatformStep(step);
-    }
 
   }
 
@@ -899,309 +418,6 @@
     }, { threshold: 0.4 });
     document.querySelectorAll('[data-count]').forEach(function (el) { countObs.observe(el); });
   }
-
-  /* ── industries carousel (rebuilt Prompt 24) ── */
-  var hiSectors = window.SECTORS || [];
-  /* ordered list matching the 8 pill buttons */
-  var hiData = [
-    {
-      slug: 'manufacturing',
-      icon: 'bi-gear-wide-connected',
-      img:  'assets/img/manufacturing.webp',
-      alt:  'Industrial camera above a manufacturing conveyor',
-      gradA: '#6244bd', gradB: '#253274',
-      chips: ['Safety & PPE', 'Quality control', 'Hazard detection'],
-      href: 'pages/sectors/manufacturing.html'
-    },
-    {
-      slug: 'agriculture',
-      icon: 'bi-flower2',
-      img:  'assets/img/Agriculture.webp',
-      alt:  'A crop field with a smartphone in the foreground',
-      gradA: '#1e6b52', gradB: '#134e4a',
-      chips: ['Crop imagery review', 'Field observation', 'Livestock observation'],
-      href: 'pages/sectors/agriculture.html'
-    },
-    {
-      slug: 'healthcare',
-      icon: 'bi-heart-pulse',
-      img:  'assets/img/healthcare.webp',
-      alt:  'Hospital corridor monitored by AI vision system',
-      gradA: '#1a7a82', gradB: '#1a4e7a',
-      chips: ['Patient monitoring', 'Facility safety', 'Staff & access'],
-      href: 'pages/sectors/healthcare.html'
-    },
-    {
-      slug: 'retail',
-      icon: 'bi-bag',
-      img:  'assets/img/retail.webp',
-      alt:  'Retail store aisle with shelf-monitoring camera',
-      gradA: '#8c3070', gradB: '#4a2878',
-      chips: ['Footfall & movement', 'Shelf review', 'Queue review'],
-      href: 'pages/sectors/retail.html'
-    },
-    {
-      slug: 'smart-city',
-      icon: 'bi-buildings',
-      img:  'assets/img/smart-cities.webp',
-      alt:  'City intersection with traffic monitoring cameras',
-      gradA: '#2a5ea8', gradB: '#1e2e7a',
-      chips: ['Traffic', 'Infrastructure condition', 'Public spaces'],
-      href: 'pages/sectors/smart-city.html'
-    },
-    {
-      slug: 'banking',
-      icon: 'bi-bank',
-      img:  'assets/img/build-image.webp',
-      alt:  'An operator monitoring multiple camera feeds at a workstation',
-      gradA: '#3c3a88', gradB: '#5a4420',
-      chips: ['Fraud detection', 'Branch operations', 'KYC & onboarding'],
-      href: 'pages/sectors/banking.html'
-    },
-    {
-      slug: 'aviation',
-      icon: 'bi-airplane',
-      img:  'assets/img/aviation.webp',
-      alt:  'An industrial camera network connected to an edge-computing cabinet',
-      gradA: '#2878b0', gradB: '#1e3a88',
-      chips: ['Security & access', 'Baggage operations', 'Passenger flow'],
-      href: 'pages/sectors/aviation.html'
-    },
-    {
-      slug: 'security-surveillance',
-      icon: 'bi-shield-check',
-      img:  'assets/img/impact.webp',
-      alt:  'A camera network monitored from a control room',
-      gradA: '#5c2e8a', gradB: '#6a1e30',
-      chips: ['Perimeter', 'Access control', 'Behaviour review'],
-      href: 'pages/sectors/security-surveillance.html'
-    }
-  ];
-
-  var hiTabs   = Array.from(document.querySelectorAll('.hi-pills [role="tab"]'));
-  var hiPanel  = document.getElementById('hi-panel');
-  var hiImg    = hiPanel ? hiPanel.querySelector('.hi-art__img') : null;
-  var hiArt    = hiPanel ? hiPanel.querySelector('.hi-art') : null;
-  var hiIcon   = hiPanel ? hiPanel.querySelector('.hi-art__icon i') : null;
-  var hiNum    = document.getElementById('hi-number');
-  var hiTag    = document.getElementById('hi-tag');
-  var hiTitle  = document.getElementById('hi-title');
-  var hiDesc   = document.getElementById('hi-desc');
-  var hiChips  = document.getElementById('hi-chips');
-  var hiCta    = document.getElementById('hi-cta');
-  var hiPrev   = document.getElementById('hi-prev');
-  var hiNext   = document.getElementById('hi-next');
-  var hiIdx    = 0;
-  var hiAutoTimer = null;
-  var hiAutoPaused = false;
-  var HI_AUTOPLAY_MS = 6000;
-
-  /* get summary from SECTORS data, strip trailing "on enquiry" sentence if a shorter
-     version exists — we only trim the display copy, never rewrite meaning */
-  function hiSummary(slug) {
-    var s = hiSectors.find(function (x) { return x.slug === slug; });
-    if (!s) return 'More details coming soon';
-    /* shorten: remove the last sentence if it ends with "on enquiry." */
-    var text = s.summary || 'More details coming soon';
-    var shortened = text.replace(/[^.!?]*(?:confirmed|discussed) on enquiry\.?\s*$/i, '').trim();
-    return shortened || text;
-  }
-
-  /* preload an image by slug index */
-  function hiPreload(idx) {
-    var d = hiData[idx];
-    if (!d || !d.img) return;
-    var pre = new Image();
-    pre.src = d.img;
-  }
-
-  function hiApply(idx, animate) {
-    var d = hiData[idx];
-    if (!d) return;
-
-    /* update ARIA on tabs */
-    hiTabs.forEach(function (btn, i) {
-      var active = i === idx;
-      btn.setAttribute('aria-selected', String(active));
-      btn.tabIndex = active ? 0 : -1;
-      /* reset pill fill animation */
-      btn.classList.remove('hi-pill--playing');
-    });
-    if (hiPanel) hiPanel.setAttribute('aria-labelledby', 'hi-tab-' + idx);
-
-    /* animate panel */
-    if (animate && hiPanel && !reduceMotion) {
-      hiPanel.classList.remove('hi-is-changing');
-      void hiPanel.offsetWidth;
-      hiPanel.classList.add('hi-is-changing');
-    }
-
-    /* swap image */
-    if (hiImg) {
-      if (d.img) {
-        hiImg.src = d.img;
-        hiImg.alt = d.alt;
-        hiImg.loading = idx === 0 ? 'eager' : 'lazy';
-        hiImg.classList.remove('hi-img--error');
-        hiArt && hiArt.classList.remove('hi-art--fallback');
-      } else {
-        /* no photo — show fallback immediately */
-        hiImg.classList.add('hi-img--error');
-        hiArt && hiArt.classList.add('hi-art--fallback');
-      }
-    }
-    /* fallback gradient colours */
-    if (hiArt) {
-      hiArt.style.setProperty('--hi-grad-a', d.gradA);
-      hiArt.style.setProperty('--hi-grad-b', d.gradB);
-    }
-    /* fallback icon */
-    if (hiIcon) hiIcon.className = 'bi ' + d.icon;
-
-    /* update text after short delay so crossfade covers the swap */
-    var delay = (animate && !reduceMotion) ? 140 : 0;
-    setTimeout(function () {
-      if (hiNum)   hiNum.textContent   = String(idx + 1).padStart(2, '0') + ' / 08';
-      if (hiTag)   hiTag.textContent   = hiTabs[idx] ? hiTabs[idx].textContent : '';
-      if (hiTitle) hiTitle.textContent = hiTabs[idx] ? hiTabs[idx].textContent : '';
-      if (hiDesc)  hiDesc.textContent  = hiSummary(d.slug);
-      if (hiChips) {
-        hiChips.innerHTML = d.chips.map(function (c) {
-          return '<li><i class="bi bi-check2" aria-hidden="true"></i>' + c + '</li>';
-        }).join('');
-      }
-      if (hiCta) hiCta.href = d.href;
-      if (hiPanel) hiPanel.classList.remove('hi-is-changing');
-    }, delay);
-
-    /* preload next */
-    hiPreload((idx + 1) % hiData.length);
-  }
-
-  function hiGo(idx, animate, userInitiated) {
-    hiIdx = ((idx % hiData.length) + hiData.length) % hiData.length;
-    hiApply(hiIdx, animate !== false);
-    var activeBtn = hiTabs[hiIdx];
-    /* scroll pill row container horizontally — only on explicit user action, never on autoplay or init */
-    if (userInitiated && activeBtn) {
-      var pillRow = activeBtn.closest('.hi-pills');
-      if (pillRow) {
-        var btnLeft = activeBtn.offsetLeft;
-        var btnRight = btnLeft + activeBtn.offsetWidth;
-        var rowLeft = pillRow.scrollLeft;
-        var rowRight = rowLeft + pillRow.clientWidth;
-        /* only scroll if the pill is outside the visible strip */
-        if (btnLeft < rowLeft || btnRight > rowRight) {
-          pillRow.scrollTo({
-            left: btnLeft - Math.max(0, (pillRow.clientWidth - activeBtn.offsetWidth) / 2),
-            behavior: reduceMotion ? 'auto' : 'smooth'
-          });
-        }
-      }
-    }
-    /* restart pill fill on active tab */
-    if (!reduceMotion) {
-      setTimeout(function () {
-        if (activeBtn) {
-          activeBtn.classList.remove('hi-pill--playing');
-          void activeBtn.offsetWidth;
-          activeBtn.classList.add('hi-pill--playing');
-        }
-      }, 20);
-    }
-  }
-
-  /* autoplay */
-  function hiStartAuto() {
-    if (reduceMotion || hiAutoPaused) return;
-    hiStopAuto();
-    hiAutoTimer = window.setInterval(function () {
-      if (!document.hidden) hiGo(hiIdx + 1, true);
-    }, HI_AUTOPLAY_MS);
-  }
-  function hiStopAuto() {
-    if (hiAutoTimer) { window.clearInterval(hiAutoTimer); hiAutoTimer = null; }
-  }
-
-  /* start/stop autoplay based on section visibility */
-  var hiSectionVisible = false;
-  if ('IntersectionObserver' in window) {
-    var hiVisObs = new IntersectionObserver(function (entries) {
-      hiSectionVisible = entries[0] ? entries[0].isIntersecting : false;
-      if (hiSectionVisible) { hiStartAuto(); } else { hiStopAuto(); }
-    }, { threshold: 0.3 });
-    var hiSection = document.getElementById('industries-section');
-    if (hiSection) hiVisObs.observe(hiSection);
-  }
-
-  /* pause on tab hidden */
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { hiStopAuto(); } else { hiStartAuto(); }
-  });
-
-  /* pause on hover / focus */
-  if (hiPanel) {
-    hiPanel.addEventListener('mouseenter', hiStopAuto);
-    hiPanel.addEventListener('mouseleave', hiStartAuto);
-    hiPanel.addEventListener('focusin',    hiStopAuto);
-    hiPanel.addEventListener('focusout',   hiStartAuto);
-  }
-
-  /* tab clicks */
-  hiTabs.forEach(function (btn, i) {
-    btn.addEventListener('click', function () {
-      hiAutoPaused = true;
-      hiStopAuto();
-      hiGo(i, true, true);
-    });
-    btn.addEventListener('keydown', function (e) {
-      if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
-      e.preventDefault();
-      var next = e.key === 'Home' ? 0
-               : e.key === 'End'  ? hiTabs.length - 1
-               : (i + (e.key === 'ArrowRight' ? 1 : -1) + hiTabs.length) % hiTabs.length;
-      hiAutoPaused = true;
-      hiStopAuto();
-      hiGo(next, true, true);
-      hiTabs[next].focus({ preventScroll: true });
-    });
-  });
-
-  /* prev / next arrows */
-  if (hiPrev) hiPrev.addEventListener('click', function () {
-    hiAutoPaused = true; hiStopAuto(); hiGo(hiIdx - 1, true, true);
-  });
-  if (hiNext) hiNext.addEventListener('click', function () {
-    hiAutoPaused = true; hiStopAuto(); hiGo(hiIdx + 1, true, true);
-  });
-
-  /* touch swipe on card */
-  if (hiPanel) {
-    var hiTouchX = null;
-    hiPanel.addEventListener('touchstart', function (e) {
-      hiTouchX = e.touches[0].clientX;
-    }, { passive: true });
-    hiPanel.addEventListener('touchend', function (e) {
-      if (hiTouchX === null) return;
-      var dx = e.changedTouches[0].clientX - hiTouchX;
-      hiTouchX = null;
-      if (Math.abs(dx) < 40) return;
-      hiAutoPaused = true; hiStopAuto();
-      hiGo(dx < 0 ? hiIdx + 1 : hiIdx - 1, true, true);
-    }, { passive: true });
-  }
-
-  /* image onerror fallback */
-  if (hiImg) {
-    hiImg.addEventListener('error', function () {
-      hiImg.classList.add('hi-img--error');
-      hiArt && hiArt.classList.add('hi-art--fallback');
-    });
-  }
-
-  /* initialise — no animation, no pill scroll, no page movement */
-  hiGo(0, false, false);
-  /* autoplay starts via IntersectionObserver when section scrolls into view */
 
   /* ── blog cards ── */
   var blogGrid = document.getElementById('homeBlogGrid');
@@ -1639,3 +855,254 @@
     document.addEventListener('DOMContentLoaded', updateBackToTop, { once: true });
     updateBackToTop();
   })();
+
+/* ── CCTV drag-to-reveal console ── */
+(function () {
+  var con      = document.getElementById('cctvConsole');
+  if (!con) return;
+
+  var viewport = document.getElementById('cctvViewport');
+  var handle   = document.getElementById('cctvHandle');
+  var aiLayer  = document.getElementById('cctvAi');
+  var boxWrap  = document.getElementById('cctvBoxes');
+  var rawTag   = con.querySelector('.cctv-side-tag--raw');
+  var aiTag    = con.querySelector('.cctv-side-tag--ai');
+  var tsEl     = document.getElementById('cctvTs');
+  var camIdEl  = document.getElementById('cctvCamId');
+  var pills    = Array.from(con.querySelectorAll('.cctv-pill'));
+  var rm       = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var FALLBACK = [
+    {
+      id:'factory', label:'Factory', camId:'CAM 01',
+      src:'assets/images/factory-inspection.webp',
+      alt:'Industrial plant floor with factory machinery, railings, and a clear walkway',
+      objectPosition:'50% 50%',
+      boxes:[
+        {x:42,y:16,w:48,h:54,label:'Machinery',conf:93,color:'#22d3ee'},
+        {x:8,y:66,w:78,h:25,label:'Walkway',conf:88,color:'#f59e0b'}
+      ]
+    },
+    {
+      id:'agriculture', label:'Agriculture', camId:'CAM 02',
+      src:'assets/images/agriculture-field.webp',
+      alt:'Crop field monitored by AI vision for disease and pest detection',
+      objectPosition:'50% 40%',
+      boxes:[
+        {x:8, y:30,w:30,h:32,label:'Disease',conf:91,color:'#4ade80'},
+        {x:55,y:38,w:28,h:28,label:'Pest',   conf:85,color:'#facc15'}
+      ]
+    },
+    {
+      id:'security', label:'Security', camId:'CAM 03',
+      src:'assets/images/security-cam.webp',
+      alt:'Security surveillance scene monitored by AI vision system',
+      objectPosition:'50% 45%',
+      boxes:[
+        {x:15,y:10,w:24,h:55,label:'Person', conf:99,color:'#f87171'},
+        {x:55,y:20,w:22,h:50,label:'Person', conf:96,color:'#fb923c'}
+      ]
+    }
+  ];
+
+  var scenes   = {};
+  var activeId = '';
+  var activeScene = null;
+  var pos      = 50;
+
+  /* timestamp */
+  function pad(n){ return String(n).padStart(2,'0'); }
+  (function ts(){
+    var d = new Date();
+    if (tsEl) tsEl.textContent = pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+    setTimeout(ts, 1000);
+  })();
+
+  /* set handle + clip position */
+  function setPos(p) {
+    pos = Math.max(0, Math.min(100, p));
+    var pct = pos.toFixed(1) + '%';
+    viewport.style.setProperty('--cctv-pos', pct);
+    handle.setAttribute('aria-valuenow', Math.round(pos));
+    /* update box visibility: box is on when its center-x% > pos */
+    if (boxWrap) {
+      Array.from(boxWrap.querySelectorAll('.cctv-box')).forEach(function (box) {
+        var cx = parseFloat(box.dataset.cx || 0);
+        box.classList.toggle('is-on', cx > pos);
+      });
+    }
+    /* hide RAW tag when pos < 15%, hide AI tag when pos > 85% */
+    if (rawTag) rawTag.classList.toggle('is-hidden', pos < 15);
+    if (aiTag)  aiTag.classList.toggle('is-hidden',  pos > 85);
+  }
+  setPos(50);
+  window.addEventListener('resize', function () {
+    if (window.innerWidth < 760) setPos(50);
+    if (activeScene) renderBoxes(activeScene.boxes, activeScene);
+  }, { passive: true });
+
+  /* drag */
+  var dragging = false;
+  handle.addEventListener('pointerdown', function (e) {
+    dragging = true;
+    handle.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  viewport.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var r = viewport.getBoundingClientRect();
+    setPos(((e.clientX - r.left) / r.width) * 100);
+  }, { passive: true });
+  viewport.addEventListener('pointerup',     function () { dragging = false; });
+  viewport.addEventListener('pointercancel', function () { dragging = false; });
+
+  /* keyboard */
+  handle.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft')  { setPos(pos - 5); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { setPos(pos + 5); e.preventDefault(); }
+    if (e.key === 'Home')       { setPos(0);        e.preventDefault(); }
+    if (e.key === 'End')        { setPos(100);      e.preventDefault(); }
+  });
+
+  /* render boxes into the overlay */
+  function renderBoxes(list, scene) {
+    if (!boxWrap) return;
+    boxWrap.innerHTML = '';
+    var rawImg = document.querySelector('#cctvRaw .cctv-img');
+    var frameWidth = viewport.clientWidth;
+    var frameHeight = viewport.clientHeight;
+    var imageWidth = rawImg ? rawImg.naturalWidth : 0;
+    var imageHeight = rawImg ? rawImg.naturalHeight : 0;
+    var scale = imageWidth && imageHeight
+      ? Math.max(frameWidth / imageWidth, frameHeight / imageHeight)
+      : 0;
+    var imageRenderWidth = imageWidth * scale;
+    var imageRenderHeight = imageHeight * scale;
+    var positions = (scene && scene.objectPosition || '50% 50%').split(/\s+/);
+    var positionX = parseFloat(positions[0]);
+    var positionY = parseFloat(positions[1]);
+    if (!isFinite(positionX)) positionX = 50;
+    if (!isFinite(positionY)) positionY = 50;
+    var offsetX = (frameWidth - imageRenderWidth) * positionX / 100;
+    var offsetY = (frameHeight - imageRenderHeight) * positionY / 100;
+
+    (list || []).forEach(function (b) {
+      var left = b.x;
+      var top = b.y;
+      var width = b.w;
+      var height = b.h;
+      if (scale && frameWidth && frameHeight) {
+        left = (offsetX + b.x / 100 * imageRenderWidth) / frameWidth * 100;
+        top = (offsetY + b.y / 100 * imageRenderHeight) / frameHeight * 100;
+        width = b.w / 100 * imageRenderWidth / frameWidth * 100;
+        height = b.h / 100 * imageRenderHeight / frameHeight * 100;
+      }
+      var cx = left + width / 2;
+      var div = document.createElement('div');
+      div.className = 'cctv-box' + (b.y < 12 ? ' label-flip' : '');
+      div.dataset.cx = cx;
+      div.setAttribute('aria-hidden', 'true');
+      div.style.cssText =
+        '--bx:' + left + '%;--by:' + top + '%;--bw:' + width + '%;--bh:' + height + '%;--bc:' + b.color;
+      div.innerHTML = '<span class="cctv-label">' + b.label +
+        ' <span class="cctv-conf">' + b.conf + '%</span></span>';
+      boxWrap.appendChild(div);
+    });
+    /* apply current pos immediately */
+    setPos(pos);
+  }
+
+  /* apply scene to both image layers */
+  function applyScene(s) {
+    if (!s) return;
+    activeScene = s;
+    var op = s.objectPosition || '50% 50%';
+    var rawImg = document.querySelector('#cctvRaw .cctv-img');
+    var aiImg  = document.querySelector('#cctvAi  .cctv-img');
+    var refreshBoxes = function () {
+      if (activeScene === s) renderBoxes(s.boxes, s);
+    };
+    if (rawImg) {
+      rawImg.style.objectPosition = op;
+      rawImg.onload = refreshBoxes;
+      rawImg.src = s.src;
+    }
+    if (aiImg) {
+      aiImg.alt = s.alt || '';
+      aiImg.style.objectPosition = op;
+      aiImg.onload = refreshBoxes;
+      aiImg.src = s.src;
+    }
+    if (camIdEl) camIdEl.textContent = s.camId || 'CAM 01';
+    renderBoxes(s.boxes, s);
+  }
+
+  /* switch feed with 300ms cross-fade */
+  function switchFeed(id) {
+    var s = scenes[id];
+    if (!s || id === activeId) return;
+    activeId = id;
+    con.classList.add('is-switching');
+    setTimeout(function () {
+      applyScene(s);
+      con.classList.remove('is-switching');
+    }, 150);
+    pills.forEach(function (p) { p.classList.toggle('is-active', p.dataset.feed === id); });
+  }
+
+  /* lazy-preload on hover/focus */
+  function preload(id) {
+    var s = scenes[id];
+    if (!s || s._pre) return;
+    s._pre = true;
+    (new Image()).src = s.src;
+  }
+
+  pills.forEach(function (p) {
+    p.addEventListener('click',      function () { switchFeed(p.dataset.feed); });
+    p.addEventListener('mouseenter', function () { preload(p.dataset.feed); });
+    p.addEventListener('focus',      function () { preload(p.dataset.feed); });
+  });
+
+  /* intro sweep 50 -> 80 -> 35 */
+  function introSweep() {
+    if (rm || window.innerWidth < 760) return;
+    var steps = [{ t: 80, d: 900 }, { t: 35, d: 700 }];
+    setTimeout(function () {
+      var i = 0;
+      function next() {
+        if (i >= steps.length) return;
+        var st = steps[i++], from = pos, to = st.t, t0 = performance.now();
+        (function fr(now) {
+          if (window.innerWidth < 760) {
+            setPos(50);
+            return;
+          }
+          var p = Math.min((now - t0) / st.d, 1);
+          setPos(from + (to - from) * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(fr); else setTimeout(next, 200);
+        })(t0);
+      }
+      next();
+    }, 800);
+  }
+
+  /* init */
+  function init(data) {
+    data.forEach(function (s) { scenes[s.id] = s; });
+    pills.forEach(function (p) { if (!scenes[p.dataset.feed]) p.style.display = 'none'; });
+    var first = data[0];
+    if (first) { activeId = first.id; first._pre = true; applyScene(first); }
+    introSweep();
+  }
+
+  var root = document.body.dataset.root || '';
+  if (window.location.protocol === 'file:') {
+    init(FALLBACK);
+  } else {
+    fetch(root + 'assets/data/hero-scenes.json')
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(init)
+      .catch(function () { init(FALLBACK); });
+  }
+})();

@@ -10,6 +10,7 @@
     <link rel="manifest" href="site.webmanifest" />
     <link rel="preload" href="assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/images/factory-inspection.webp" as="image" type="image/webp" fetchpriority="high" />
     <link rel="stylesheet" href="assets/css/tokens.css" />
     <link rel="stylesheet" href="assets/fonts/bootstrap-icons.css" />
     <link rel="stylesheet" href="assets/css/base.css" />
@@ -22,7 +23,6 @@
     <link rel="stylesheet" href="assets/css/home-story.css" />
     <link rel="stylesheet" href="assets/css/home-hero-bg.css" />
     <link rel="stylesheet" href="assets/css/home-polish.css" />
-    <link rel="stylesheet" href="assets/css/home-platform-story.css" />
     <link rel="stylesheet" href="assets/css/home-desktop-fix.css" />
     <link rel="stylesheet" href="assets/css/mobile-fixes.css" />
     <meta name="color-scheme" content="dark" />
@@ -55,25 +55,69 @@
               </div>
               <div class="home-actions hero-reveal" style="--ri:6">
                 <a class="home-button home-button--primary" href="pages/contact.html">Start a Project <span class="home-arrow-square"><i class="bi bi-arrow-right" aria-hidden="true"></i></span></a>
-                <a class="home-button home-button--outline" href="#how-it-works" id="heroHowItWorks"><i class="bi bi-play-circle" aria-hidden="true"></i> See How It Works</a>
+                <a class="home-button home-button--outline" href="#process" id="heroHowItWorks"><i class="bi bi-play-circle" aria-hidden="true"></i> See How It Works</a>
+              </div>
+              <div class="home-hero__proof">
+                <div class="hero-stats hero-reveal" aria-label="Key metrics" style="--ri:7">
+                  <div class="hero-stats__item"><strong><span class="hero-count" data-count="7">7</span><span class="hero-stat-suffix">+</span></strong><span>Industries</span></div>
+                  <div class="hero-stats__item"><strong><span class="hero-count" data-count="99.2" data-decimals="1">99.2</span><span class="hero-stat-suffix">%</span></strong><span>Accuracy</span></div>
+                  <div class="hero-stats__item"><strong><span class="hero-stat-prefix">&lt;</span><span class="hero-count" data-count="200">200</span><span class="hero-stat-suffix">ms</span></strong><span>Latency</span></div>
+                  <div class="hero-stats__item"><strong><span class="hero-count" data-count="24">24</span><span class="hero-stat-suffix">/7</span></strong><span>Monitoring</span></div>
+                </div>
+                <p class="hero-caption hero-reveal" style="--ri:8">FrameIQ AI &middot; Panvel, Maharashtra &middot; Est. 2025</p>
               </div>
             </div>
-            <div class="hero-img-stack hero-reveal" aria-label="Computer vision and AI in action" style="--ri:2" id="heroImgStack">
-              <span class="hero-bracket hero-bracket--tl" aria-hidden="true"></span>
-              <span class="hero-bracket hero-bracket--tr" aria-hidden="true"></span>
-              <span class="hero-bracket hero-bracket--bl" aria-hidden="true"></span>
-              <span class="hero-bracket hero-bracket--br" aria-hidden="true"></span>
-              <img class="hero-img-main" data-src="assets/img/cvindustrial.webp" alt="Industrial camera inspecting a manufacturing production line with AI vision overlay" width="800" height="1000" loading="eager" fetchpriority="high" decoding="async" />
+            <!-- CCTV drag-to-reveal console -->
+            <div class="cctv-console hero-reveal" style="--ri:2" id="cctvConsole" aria-label="AI vision demo console">
+              <!-- top bar -->
+              <div class="cctv-topbar" aria-hidden="true">
+                <span class="cctv-live"><span class="cctv-live__dot"></span>LIVE</span>
+                <span class="cctv-cam-id" id="cctvCamId">CAM 01</span>
+                <span class="cctv-ts" id="cctvTs" aria-live="off"></span>
+              </div>
+              <!-- viewport -->
+              <div class="cctv-viewport" id="cctvViewport">
+                <!-- corner brackets — 4 outer corners only -->
+                <span class="cctv-bracket cctv-bracket--tl" aria-hidden="true"></span>
+                <span class="cctv-bracket cctv-bracket--tr" aria-hidden="true"></span>
+                <span class="cctv-bracket cctv-bracket--bl" aria-hidden="true"></span>
+                <span class="cctv-bracket cctv-bracket--br" aria-hidden="true"></span>
+                <!-- RAW / AI VISION side tags -->
+                <span class="cctv-side-tag cctv-side-tag--raw" aria-hidden="true">RAW</span>
+                <span class="cctv-side-tag cctv-side-tag--ai" aria-hidden="true">AI VISION</span>
+                <!-- base: raw grayscale layer -->
+                <div class="cctv-layer cctv-layer--raw" id="cctvRaw">
+                  <img class="cctv-img" src="assets/images/factory-inspection.webp" alt="" aria-hidden="true" width="560" height="350" loading="eager" fetchpriority="high" decoding="async" />
+                  <div class="cctv-scanlines" aria-hidden="true"></div>
+                </div>
+                <!-- AI vision layer (same image, colour) -->
+                <div class="cctv-layer cctv-layer--ai" id="cctvAi">
+                  <img class="cctv-img" src="assets/images/factory-inspection.webp" alt="Industrial plant floor with factory machinery, railings, and a clear walkway" width="560" height="350" loading="eager" fetchpriority="high" decoding="async" />
+                </div>
+                <!-- bounding box overlay — above both layers, never clipped -->
+                <div class="cctv-boxes" id="cctvBoxes" aria-hidden="true"></div>
+                <!-- drag handle -->
+                <div class="cctv-handle" id="cctvHandle"
+                  role="slider" aria-label="Reveal AI vision"
+                  aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"
+                  tabindex="0">
+                  <span class="cctv-handle__line" aria-hidden="true"></span>
+                  <span class="cctv-handle__grip" aria-hidden="true">
+                    <i class="bi bi-arrows-expand-vertical" aria-hidden="true"></i>
+                  </span>
+                  <span class="cctv-handle__line" aria-hidden="true"></span>
+                </div>
+              </div>
+              <!-- bottom row: pills left, caption right -->
+              <div class="cctv-bottom" aria-hidden="false">
+                <div class="cctv-switcher" role="group" aria-label="Switch camera feed">
+                  <button class="cctv-pill is-active" data-feed="factory" type="button">Factory</button>
+                  <button class="cctv-pill" data-feed="agriculture" type="button">PCB inspection</button>
+                  <button class="cctv-pill" data-feed="security" type="button">Robotics</button>
+                </div>
+                <span class="cctv-caption">Illustrative demo</span>
+              </div>
             </div>
-          </div>
-          <div class="home-hero__proof">
-            <div class="hero-stats hero-reveal" aria-label="Key metrics" style="--ri:7">
-              <div class="hero-stats__item"><strong><span class="hero-count" data-count="7">7</span><span class="hero-stat-suffix">+</span></strong><span>Industries</span></div>
-              <div class="hero-stats__item"><strong><span class="hero-count" data-count="99.2" data-decimals="1">99.2</span><span class="hero-stat-suffix">%</span></strong><span>Accuracy</span></div>
-              <div class="hero-stats__item"><strong><span class="hero-stat-prefix">&lt;</span><span class="hero-count" data-count="200">200</span><span class="hero-stat-suffix">ms</span></strong><span>Latency</span></div>
-              <div class="hero-stats__item"><strong><span class="hero-count" data-count="24">24</span><span class="hero-stat-suffix">/7</span></strong><span>Monitoring</span></div>
-            </div>
-            <p class="hero-caption hero-reveal" style="--ri:8">FrameIQ AI &middot; Panvel, Maharashtra &middot; Est. 2025</p>
           </div>
         </div>
         <p class="hero-marquee-label" aria-hidden="true">POWERED BY INDUSTRY-LEADING AI INFRASTRUCTURE</p>
@@ -83,13 +127,26 @@
       </section>
 
       <!-- Trusted By -->
-      <section class="home-band home-band--dark home-trusted" id="trusted-by" data-tone="dark" scroll-margin-top="var(--header-h,74px)">
+      <!-- swap in real client logos once approved in writing -->
+      <section class="home-band home-band--dark home-trusted" id="trusted-by" data-tone="dark" style="scroll-margin-top:var(--header-h,74px)">
         <div class="home-container">
-          <div class="home-trusted__inner" data-reveal>
-            <p class="home-trusted__label">TRUSTED BY</p>
-            <ul class="home-trusted__list" aria-label="Company references pending confirmation">
-              <li><span class="gk-draft">Draft - pending content</span></li>
+          <div class="home-trusted__card" data-reveal>
+            <div class="home-trusted__left">
+              <p class="home-trusted__eyebrow">
+                <span class="home-trusted__pulse" aria-hidden="true"></span>
+                Now onboarding early partners
+              </p>
+              <p class="home-trusted__perks">Priority support &middot; Co-development &middot; Preferential pricing &middot; A seat at the roadmap table</p>
+            </div>
+            <ul class="home-trusted__sectors" aria-label="Target sectors">
+              <li><span class="ep-chip"><i class="bi bi-gear-wide-connected" aria-hidden="true"></i> Manufacturing</span></li>
+              <li><span class="ep-chip"><i class="bi bi-flower2" aria-hidden="true"></i> Agriculture</span></li>
+              <li><span class="ep-chip"><i class="bi bi-buildings" aria-hidden="true"></i> Smart Cities</span></li>
+              <li><span class="ep-chip"><i class="bi bi-bag" aria-hidden="true"></i> Retail</span></li>
             </ul>
+            <div class="home-trusted__right">
+              <a class="ep-cta" href="#home-contact">Become an early partner <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
           </div>
         </div>
       </section>
@@ -132,39 +189,6 @@
         </div>
       </section>
 
-      <!-- How FrameIQ works -->
-      <section class="home-band home-platform hs-journey" id="how-it-works" data-tone="raised">
-        <div class="home-container">
-          <header class="home-section-heading" data-reveal>
-            <p class="home-eyebrow">Explore the platform</p>
-            <h2>How FrameIQ works</h2>
-          </header>
-        </div>
-        <div class="home-platform-story" id="platformStory">
-          <div class="home-platform-stage">
-            <div class="home-platform-panel" id="platformPanel">
-              <div class="home-pp-phase3 home-pp-phase3--always" id="ppPhase3">
-                <div class="home-pp-counter"><span id="ppCurrent">01</span> / 05</div>
-                <div class="home-pp-step-title" id="ppStepTitle">Understand</div>
-                <div class="home-pp-desc" id="ppStepDesc">Start with the operating context, visual inputs, and the need to address.</div>
-                <ul class="home-pp-bullets" id="ppBullets">
-                  <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Define the visual problem</span></li>
-                  <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Map data sources and cameras</span></li>
-                  <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Agree on success criteria</span></li>
-                </ul>
-                <nav class="home-pp-steps-nav" aria-label="Platform steps">
-                  <button class="home-pp-step-btn is-active" data-pp-step="0">01</button>
-                  <button class="home-pp-step-btn" data-pp-step="1">02</button>
-                  <button class="home-pp-step-btn" data-pp-step="2">03</button>
-                  <button class="home-pp-step-btn" data-pp-step="3">04</button>
-                  <button class="home-pp-step-btn" data-pp-step="4">05</button>
-                </nav>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- Four Pillars -->
       <section class="home-band home-pillars" id="pillars" data-tone="raised">
         <div class="home-container">
@@ -197,6 +221,7 @@
           </nav>
         </div>
       </section>
+
       <!-- Our Process -->
       <section class="home-band home-band--dark home-process" id="process" data-tone="dark" style="scroll-margin-top:var(--header-h,74px)">
         <div class="home-container">
@@ -204,7 +229,7 @@
           <header class="home-section-heading" data-reveal>
             <p class="home-eyebrow">OUR PROCESS</p>
             <h2>From Idea to <span class="home-tech-heading-accent">Live AI</span> in Weeks, Not Months</h2>
-            <p>A pragmatic, experiment-first approach that delivers measurable ROI not lengthy enterprise pilots.</p>
+            <p>A pragmatic, experiment-first approach that delivers measurable ROI, not lengthy enterprise pilots.</p>
           </header>
           <div class="home-process__steps" data-reveal>
             <article class="home-process__card">
@@ -223,7 +248,7 @@
               <div class="home-process__icon"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i></div>
               <span class="home-process__num">03</span>
               <h3>Deploy to Production</h3>
-              <p>We integrate with your existing infra CCTV, ERP, PLC with zero workflow disruption. Live in <span class="home-nowrap">2&ndash;6 weeks</span>.</p>
+              <p>We integrate with your existing infra: CCTV, ERP, PLC with zero workflow disruption. Live in 2-6 weeks.</p>
             </article>
             <article class="home-process__card">
               <div class="home-process__icon"><i class="bi bi-graph-up" aria-hidden="true"></i></div>
@@ -232,60 +257,123 @@
               <p>Models retrain on new data continuously. You get a live dashboard, alerts, and a dedicated AI engineer on standby.</p>
             </article>
           </div>
-          <p class="home-process__pill" data-reveal>Typical go-live: 2&ndash;6 weeks &middot; No long-term commitment required</p>
+          <p class="home-process__pill" data-reveal>Typical go-live: 2-6 weeks &middot; No long-term commitment required</p>
         </div>
       </section>
 
-      <!-- Industries -->
-      <section class="home-band home-industries hs-carousel" data-tone="raised" id="industries" style="scroll-margin-top:var(--header-h,74px)">
-        <div class="home-container">
-          <span class="home-section-anchor" id="industries-section" aria-hidden="true"></span>
-          <div class="hi-top">
-            <div class="hi-pills" role="tablist" aria-label="Featured industries">
-              <button role="tab" id="hi-tab-0" aria-selected="true"  aria-controls="hi-panel" tabindex="0">Manufacturing</button>
-              <button role="tab" id="hi-tab-1" aria-selected="false" aria-controls="hi-panel" tabindex="-1">Agriculture</button>
-              <button role="tab" id="hi-tab-2" aria-selected="false" aria-controls="hi-panel" tabindex="-1">Healthcare</button>
-              <button role="tab" id="hi-tab-3" aria-selected="false" aria-controls="hi-panel" tabindex="-1">Retail</button>
-              <button role="tab" id="hi-tab-4" aria-selected="false" aria-controls="hi-panel" tabindex="-1">Smart Cities</button>
-              <button role="tab" id="hi-tab-5" aria-selected="false" aria-controls="hi-panel" tabindex="-1">Banking</button>
-              <button role="tab" id="hi-tab-6" aria-selected="false" aria-controls="hi-panel" tabindex="-1">Aviation</button>
-              <button role="tab" id="hi-tab-7" aria-selected="false" aria-controls="hi-panel" tabindex="-1">Security &amp; Surveillance</button>
-            </div>
-            <a class="hi-view-all" href="pages/sectors.html">View all <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-          </div>
-          <div class="hi-panel" id="hi-panel" role="tabpanel" aria-labelledby="hi-tab-0" data-reveal>
-            <div class="hi-art" aria-hidden="true">
-              <img class="hi-art__img" src="assets/img/manufacturing.webp" alt="Industrial camera above a manufacturing conveyor" width="800" height="600" loading="eager" />
-              <span class="hi-art__icon" aria-hidden="true"><i class="bi bi-gear-wide-connected"></i></span>
-              <span class="hi-art__bracket hi-art__bracket--tl" aria-hidden="true"></span>
-              <span class="hi-art__bracket hi-art__bracket--tr" aria-hidden="true"></span>
-              <span class="hi-art__bracket hi-art__bracket--bl" aria-hidden="true"></span>
-              <span class="hi-art__bracket hi-art__bracket--br" aria-hidden="true"></span>
-              <span class="hi-art__scan" aria-hidden="true"></span>
-              <span class="hi-art__box hi-art__box--a" aria-hidden="true"></span>
-              <span class="hi-art__box hi-art__box--b" aria-hidden="true"></span>
-              <span class="hi-art__fade" aria-hidden="true"></span>
-            </div>
-            <div class="hi-copy">
-              <div class="hi-copy__meta">
-                <span class="hi-copy__num" id="hi-number" aria-live="polite">01 / 08</span>
-                <span class="hi-copy__tag" id="hi-tag">Manufacturing</span>
-              </div>
-              <h3 class="hi-copy__title" id="hi-title">Manufacturing</h3>
-              <p class="hi-copy__desc" id="hi-desc">Explore computer vision use cases for selected production and facility views.</p>
-              <ul class="hi-chips" id="hi-chips" aria-label="Covered use cases">
-                <li><i class="bi bi-check2" aria-hidden="true"></i>Safety &amp; PPE</li>
-                <li><i class="bi bi-check2" aria-hidden="true"></i>Quality control</li>
-                <li><i class="bi bi-check2" aria-hidden="true"></i>Hazard detection</li>
-              </ul>
-              <div class="hi-copy__footer">
-                <a class="hi-cta" id="hi-cta" href="pages/sectors/manufacturing.html">Explore sector <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-                <div class="hi-arrows">
-                  <button class="hi-arrow" type="button" aria-label="Previous sector" id="hi-prev"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
-                  <button class="hi-arrow" type="button" aria-label="Next sector" id="hi-next"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+      <section id="focus-areas" class="fa-section" aria-labelledby="fa-title">
+        <div class="fa-container">
+          <header class="fa-header">
+            <p class="fa-eyebrow">What We Build</p>
+            <h2 id="fa-title">Our Focus Areas</h2>
+            <p class="fa-subtitle">AI vision products, built from the ground up for India.</p>
+          </header>
+
+          <div class="fa-grid">
+            <article class="fa-card fa-card--industrial">
+              <div class="fa-industrial-copy">
+                <div class="fa-card-heading">
+                  <span class="fa-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </span>
+                  <span class="fa-kicker">Industrial AI</span>
+                </div>
+                <h3>Computer Vision for Manufacturing</h3>
+                <p>Defect detection, production line monitoring and quality inspection, trained for Indian manufacturing environments.</p>
+                <div class="fa-chip-row">
+                  <span class="fa-chip"><strong>Real-Time</strong><small>Visual Inspection</small></span>
+                  <span class="fa-chip"><strong>Custom</strong><small>Model Training</small></span>
                 </div>
               </div>
-            </div>
+              <div class="fa-inspection" aria-hidden="true">
+                <div class="fa-inspection-top">
+                  <span class="fa-live"><i></i> Live</span>
+                  <span>Illustrative</span>
+                </div>
+                <div class="fa-conveyor">
+                  <span></span>
+                  <span class="fa-conveyor-defect"><i>DEFECT</i></span>
+                  <span></span>
+                </div>
+                <div class="fa-belt"></div>
+                <span class="fa-scan"></span>
+              </div>
+            </article>
+
+            <article class="fa-card fa-card--mix">
+              <div class="fa-card-heading">
+                <span class="fa-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>
+                </span>
+                <span class="fa-kicker">Our Focus</span>
+              </div>
+              <h3>AI Vision Products</h3>
+              <div class="fa-mix-layout">
+                <div class="fa-donut" aria-hidden="true"></div>
+                <ul class="fa-legend">
+                  <li><i class="fa-swatch fa-swatch--products"></i><span>AI Vision Products</span><strong>50%</strong></li>
+                  <li><i class="fa-swatch fa-swatch--solutions"></i><span>AI Solutions</span><strong>30%</strong></li>
+                  <li><i class="fa-swatch fa-swatch--research"></i><span>Research &amp; Dev</span><strong>20%</strong></li>
+                </ul>
+              </div>
+              <p class="fa-mix-footer">FrameIQ AI &middot; Computer Vision &amp; AI</p>
+            </article>
+
+            <article class="fa-card fa-card--agriculture">
+              <div class="fa-card-heading">
+                <span class="fa-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-8 0-14 3-14 10a6 6 0 0 0 6 6c7 0 10-6 8-16Z"/><path d="M4 21c2-5 6-8 12-11"/></svg>
+                </span>
+                <span class="fa-kicker">Agriculture</span>
+              </div>
+              <h3>BeejHealth Crop AI Advisory</h3>
+              <p>Farmers click a photo; the model detects disease, nutrient deficiency and pests with actionable guidance.</p>
+              <ul class="fa-tags">
+                <li>Disease Detection</li>
+                <li>Instant Diagnosis</li>
+                <li>Indian Crops</li>
+              </ul>
+            </article>
+
+            <article class="fa-card fa-card--agentic">
+              <div class="fa-card-heading">
+                <span class="fa-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.6 6.4L20 11l-6.4 1.6L12 19l-1.6-6.4L4 11l6.4-1.6L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>
+                </span>
+                <span class="fa-kicker">Agentic AI</span>
+              </div>
+              <h3>Autonomous AI Vision Agents</h3>
+              <p>Self-learning systems that don’t just detect, they decide and act.</p>
+              <!-- verify these figures before launch -->
+              <div class="fa-agent-stats">
+                <div><strong>40+</strong><span>Models</span></div>
+                <div><strong>&lt;200ms</strong><span>Latency</span></div>
+                <div><strong>24/7</strong><span>Autonomous</span></div>
+              </div>
+              <a class="fa-button fa-button--light" href="pages/features.html">Build an Agent</a>
+            </article>
+
+            <article class="fa-card fa-card--store">
+              <div class="fa-card-heading">
+                <span class="fa-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                </span>
+                <span class="fa-kicker">AI Store</span>
+              </div>
+              <h3>Plug &amp; Deploy</h3>
+              <p>Ready-to-use CV models. No in-house AI team needed.</p>
+              <a class="fa-button fa-button--violet" href="pages/ai-store.html">Browse Store</a>
+              <div class="fa-store-tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+
+            <article class="fa-card fa-company-band">
+              <div class="fa-company-intro">
+                <span class="fa-company-status"><i></i> Active &middot; Est. 2025</span>
+                <h3>New Company, Bold Vision</h3>
+              </div>
+              <p>FrameIQ AI LLP is just getting started: building fast, learning every day, and making AI vision accessible across India.</p>
+              <a class="fa-button fa-button--company" href="#home-contact">Get in Touch</a>
+            </article>
           </div>
         </div>
       </section>
@@ -309,46 +397,14 @@
         </div>
       </section>
 
-      <!-- Focus Areas -->
-      <section class="home-band home-band--dark home-focus" id="focus-areas" data-tone="dark">
-        <div class="home-container">
-          <header class="home-section-heading" data-reveal><p class="home-eyebrow">What We Build</p><h2>Our Focus Areas</h2></header>
-          <div class="home-focus-grid">
-            <article>
-              <span class="home-focus-icon"><i class="bi bi-eye" aria-hidden="true"></i></span>
-              <h3>Industrial AI</h3>
-              <p>Inspection, defect detection, and production-line monitoring for manufacturing.</p>
-              <a href="pages/features.html">Explore Industrial AI <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            </article>
-            <article>
-              <span class="home-focus-icon"><i class="bi bi-tree" aria-hidden="true"></i></span>
-              <h3>Agriculture</h3>
-              <p>An AI crop-health advisory focused on disease, pest, and nutrient insights.</p>
-              <a href="pages/beejhealth.html">Explore Agriculture <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            </article>
-            <article>
-              <span class="home-focus-icon"><i class="bi bi-stars" aria-hidden="true"></i></span>
-              <h3>Agentic AI</h3>
-              <p>Autonomous AI agents combining vision intelligence with decision-making.</p>
-              <a href="pages/features.html">Explore Agentic AI <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            </article>
-            <article>
-              <span class="home-focus-icon"><i class="bi bi-grid" aria-hidden="true"></i></span>
-              <h3>AI Store</h3>
-              <p>A growing library of plug-and-deploy computer-vision models and workflow components.</p>
-              <a href="pages/ai-store.html">Explore AI Store <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <!-- Why FrameIQ -->
       <section class="home-band home-band--dark home-why" id="why" data-tone="dark" style="scroll-margin-top:var(--header-h,74px)">
         <div class="home-container">
           <span class="home-section-anchor" id="why-frameiq" aria-hidden="true"></span>
           <header class="home-section-heading" data-reveal>
-            <p class="home-eyebrow">WHY FRAMEIQ</p>
-            <h2>Built Different. Built for Results.</h2>
+            <p class="home-eyebrow">Client Results</p>
+            <h2>Real Impact, Real Clients</h2>
+            <p>From factory floors to farm fields, here's what early FrameIQ partners are saying.</p>
           </header>
           <div class="home-why__grid" data-reveal>
             <article class="home-why__card">
@@ -405,7 +461,8 @@
         <div class="home-container">
           <header class="home-section-heading" data-reveal>
             <p class="home-eyebrow">Client Results</p>
-            <h2>Client Results</h2>
+            <h2>Real Impact, Real Clients</h2>
+            <p>From factory floors to farm fields, here's what early FrameIQ partners are saying.</p>
           </header>
           <div class="home-results-stats-row" id="homeResultsStatic" data-reveal>
             <article class="home-result-stat" data-reveal>
