@@ -10,9 +10,8 @@ function initMegaMenus() {
   let openMenu = null; // the single currently-open item
   let suppressFocusOpen = false; // prevent focusin re-opening after Escape
 
-  const DESKTOP_MQ = window.matchMedia('(min-width: 1080px)');
   const syncOverlay = () => {
-    const shouldShow = DESKTOP_MQ.matches && openMenu !== null;
+    const shouldShow = window.matchMedia('(min-width: 1025px)').matches && openMenu !== null;
     overlay?.classList.toggle('is-open', shouldShow);
   };
 
@@ -25,31 +24,30 @@ function initMegaMenus() {
   };
 
   const positionPanel = (item) => {
-    if (!DESKTOP_MQ.matches) return;
+    if (!window.matchMedia('(min-width: 1025px)').matches) return;
     const trigger = item.querySelector('.nav__button');
     const panel = panelFor(item);
     if (!trigger || !panel) return;
     const triggerRect = trigger.getBoundingClientRect();
-    /* Open 12px below the pill bottom */
-    const panelTop = triggerRect.bottom + 12;
     const panelWidth = Math.min(
       parseFloat(getComputedStyle(panel).width) || 560,
-      window.innerWidth - 32
+      window.innerWidth - 16
     );
-    const label = trigger.textContent.trim();
-    let idealLeft;
-    if (label === 'Products') {
-      /* Right-clamp: align right edge of panel to right edge of trigger */
-      idealLeft = triggerRect.right - panelWidth;
-    } else {
-      /* Left-align to trigger */
-      idealLeft = triggerRect.left;
-    }
-    const left = Math.max(16, Math.min(idealLeft, window.innerWidth - panelWidth - 16));
+    const idealLeft = triggerRect.left;
+    const left = Math.max(8, Math.min(idealLeft, window.innerWidth - panelWidth - 8));
     panel.style.left = `${left}px`;
-    panel.style.top = `${panelTop}px`;
-    panel.style.maxHeight = `calc(100vh - ${panelTop + 16}px)`;
+    panel.style.top = `${triggerRect.bottom}px`;
+    const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 74;
+    const isResourcesMenu = trigger.textContent.trim() === 'Resources';
+    if (isResourcesMenu) {
+      panel.style.maxHeight = 'none';
+      panel.style.overflowY = 'visible';
+      panel.style.overflow = 'visible';
+      return;
+    }
+    panel.style.maxHeight = `calc(100vh - ${headerH + 16}px)`;
     panel.style.overflowY = 'auto';
+    panel.style.overflow = 'auto';
   };
 
   const closeAll = (except = null, returnFocus = false) => {
@@ -79,15 +77,13 @@ function initMegaMenus() {
 
   const scheduleClose = () => {
     window.clearTimeout(closeTimer);
-    closeTimer = window.setTimeout(() => closeAll(), 160);
+    closeTimer = window.setTimeout(() => closeAll(), 180);
   };
 
-  // Plain links (no panel) — hovering them closes any open panel immediately
-  nav.querySelectorAll('.nav__link').forEach((link) => {
-    link.addEventListener('pointerenter', () => closeAll());
-  });
+  // Home link and Login — hovering them closes all panels immediately
+  const homeLink = nav.querySelector('.nav__link');
+  homeLink?.addEventListener('pointerenter', () => closeAll());
   document.querySelector('.header-login')?.addEventListener('pointerenter', () => closeAll());
-  document.querySelector('.header-get-started')?.addEventListener('pointerenter', () => closeAll());
 
   items.forEach((item) => {
     const trigger = item.querySelector('.nav__button');
@@ -103,7 +99,7 @@ function initMegaMenus() {
 
     item.addEventListener('focusin', () => {
       if (suppressFocusOpen) return;
-      if (DESKTOP_MQ.matches) openItem(item);
+      if (window.matchMedia('(min-width: 1025px)').matches) openItem(item);
     });
 
     // Click: toggle open/close. Only fires on actual pointer clicks, not keyboard Enter (which fires keydown).
@@ -116,7 +112,7 @@ function initMegaMenus() {
       else openItem(item);
     });
 
-    // Hover: 120ms open intent, 160ms close delay
+    // Hover: 80ms open intent, 180ms close delay
     item.addEventListener('pointerenter', () => {
       if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
       window.clearTimeout(closeTimer);
@@ -125,7 +121,7 @@ function initMegaMenus() {
       if (openMenu && openMenu !== item) {
         openItem(item);
       } else {
-        openTimer = window.setTimeout(() => openItem(item), 120);
+        openTimer = window.setTimeout(() => openItem(item), 80);
       }
     });
 
@@ -200,24 +196,14 @@ function initMegaMenus() {
     }
   });
 
-  // Scroll closes if moved more than 40px
+  // Scroll closes if moved more than 80px
   let lastScrollY = window.scrollY;
   window.addEventListener('scroll', () => {
-    if (Math.abs(window.scrollY - lastScrollY) > 40) {
+    if (Math.abs(window.scrollY - lastScrollY) > 80) {
       closeAll();
       lastScrollY = window.scrollY;
     }
   }, { passive: true });
-
-  // IntersectionObserver sentinel for is-scrolled class on pill
-  const sentinel = document.getElementById('nav-scroll-sentinel');
-  if (sentinel && 'IntersectionObserver' in window) {
-    const header = document.querySelector('.site-header');
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach((e) => header?.classList.toggle('is-scrolled', !e.isIntersecting));
-    }, { threshold: 0 });
-    obs.observe(sentinel);
-  }
 
   window.addEventListener('resize', () => { closeAll(); syncOverlay(); });
   window.addEventListener('blur', () => closeAll());
@@ -387,9 +373,9 @@ function initMobileMenu() {
     link.addEventListener('click', () => closeMenu(false));
   });
 
-  /* Close when viewport grows past 1080px */
+  /* Close when viewport grows past 1100px */
   window.addEventListener('resize', () => {
-    if (window.innerWidth >= 1080 && menu.classList.contains('is-open')) closeMenu(false);
+    if (window.innerWidth >= 1101 && menu.classList.contains('is-open')) closeMenu(false);
   });
 }
 
@@ -537,15 +523,9 @@ function initPagePolish() {
   initCursorGlow();
 
   const header = document.querySelector('.site-header');
-  /* --header-h is set by nav-fix.css to 104px (16px top + 64px pill + 24px breathing room).
-     We only update it if the header height changes (e.g. mobile 56px scrolled state). */
   const measureHeader = () => {
-    // Floating pill: effective clearance = top(16) + height(64) + gap(24) = 104px
-    // Keep the CSS default; only override on mobile where pill is full-width
-    const pillTop = 16;
-    const pillH = header?.getBoundingClientRect().height || 64;
-    const clearance = pillTop + pillH + 24;
-    document.documentElement.style.setProperty('--header-h', `${clearance}px`);
+    const height = header?.getBoundingClientRect().height || 72;
+    document.documentElement.style.setProperty('--header-h', `${height}px`);
   };
   measureHeader();
   if (header && 'ResizeObserver' in window) new ResizeObserver(measureHeader).observe(header);
@@ -556,7 +536,7 @@ function initPagePolish() {
     progress.style.transform = `scaleX(${ratio})`;
     backToTop.classList.toggle('is-visible', window.scrollY > 600);
     if (header) {
-      // is-scrolled is managed by IntersectionObserver sentinel in initMegaMenus
+      header.classList.toggle('is-scrolled', window.scrollY > 24);
     }
     ticking = false;
   };

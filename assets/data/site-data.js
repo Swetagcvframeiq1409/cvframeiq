@@ -56,50 +56,56 @@ window.SITE_CONTACT = {
 };
 
 window.NAV_DATA = {
-  // New nav order: Home | About ▾ | Sector ▾ | AI Store | Blog | Products ▾ | Gear | Contact
   main: [
-    { label: 'Home',     href: 'index.html' },
-    { label: 'About',    href: 'pages/about.html',          dropdown: true },
-    { label: 'Sector',   href: 'pages/sectors.html',        dropdown: true },
-    { label: 'AI Store', href: 'pages/ai-store.html' },
-    { label: 'Blog',     href: 'pages/blog.html' },
-    { label: 'Products', href: 'pages/features.html',       dropdown: true },
-    { label: 'Gear',     href: 'pages/hardware/gear.html' },
-    { label: 'Contact',  href: 'pages/contact.html' }
+    { label: 'Home',      href: 'index.html' },
+    { label: 'Solutions', href: 'pages/sectors.html',       dropdown: true },
+    { label: 'Products',  href: 'pages/ai-store.html',      dropdown: true },
+    { label: 'Hardware',  href: 'pages/hardware/gear.html', dropdown: true },
+    { label: 'Demos',     href: 'pages/playground.html',    dropdown: true },
+    { label: 'Resources', href: 'pages/blog.html',          dropdown: true },
+    { label: 'About',     href: 'pages/about.html',         dropdown: true }
   ],
   groups: {
-    About: [
-      { label: 'About Us',    icon: 'building',    description: 'FrameIQ AI was incorporated in June 2025 in Panvel, Maharashtra, India.', href: 'pages/about.html' },
-      { label: 'Culture',     icon: 'people',      description: 'How we work, collaborate, and celebrate together at FrameIQ.',            href: 'pages/culture.html' },
-      { label: 'Team',        icon: 'person-badge',description: 'Meet the people building bold AI solutions.',                            href: 'pages/team.html' },
-      { label: 'Join Us',     icon: 'briefcase',   description: 'We are a young company based in Panvel, Maharashtra.',                   href: 'pages/careers.html' },
-      { label: 'How We Work', icon: 'diagram-3',   description: 'Our principles, process, and approach to delivery.',                    href: 'pages/how-we-work.html' },
-      { label: 'Security',    icon: 'shield-lock', description: 'How FrameIQ approaches security and responsible handling of data.',      href: 'pages/security.html' }
-    ],
-    Sector: [
-      { label: 'Manufacturing',        badge: 'MF', badgeGrad: 'linear-gradient(135deg,#7C3AED,#6366F1)', description: 'Defects, PPE, line monitoring',        href: 'pages/sectors/manufacturing.html' },
-      { label: 'Agriculture',          badge: 'AG', badgeGrad: 'linear-gradient(135deg,#10B981,#059669)', description: 'BeejHealth crop advisory',             href: 'pages/sectors/agriculture.html' },
-      { label: 'Security & Surveillance', badge: 'SV', badgeGrad: 'linear-gradient(135deg,#EF4444,#DC2626)', description: 'Intrusion, access, crowds',       href: 'pages/sectors/security-surveillance.html' },
-      { label: 'Retail',               badge: 'RT', badgeGrad: 'linear-gradient(135deg,#F59E0B,#D97706)', description: 'Footfall, face attendance',           href: 'pages/sectors/retail.html' },
-      { label: 'Smart City',           badge: 'SC', badgeGrad: 'linear-gradient(135deg,#06B6D4,#0891B2)', description: 'Traffic, helmets, ANPR',             href: 'pages/sectors/smart-city.html' },
-      { label: 'Healthcare',           badge: 'HC', badgeGrad: 'linear-gradient(135deg,#D946EF,#C026D3)', description: 'Visual AI for clinics and labs',     href: 'pages/sectors/healthcare.html' }
+    Solutions: [
+      { label: 'Manufacturing',           badge: 'MF', description: 'Defects, PPE, line monitoring',                    href: 'pages/sectors/manufacturing.html' },
+      { label: 'Agriculture',             badge: 'AG', description: 'BeejHealth crop advisory',                         href: 'pages/sectors/agriculture.html' },
+      { label: 'Security & Surveillance', badge: 'SV', description: 'Intrusion, access, crowds',                        href: 'pages/sectors/security-surveillance.html' },
+      { label: 'Retail',                  badge: 'RT', description: 'Footfall, face attendance',                        href: 'pages/sectors/retail.html' },
+      { label: 'Smart City',              badge: 'SC', description: 'Traffic, helmets, ANPR',                           href: 'pages/sectors/smart-city.html' },
+      { label: 'Healthcare',              badge: 'HC', description: 'Visual AI for clinics and labs',                   href: 'pages/sectors/healthcare.html' }
     ],
     Products: [
-      { label: 'PCB Guardian',          icon: 'cpu',          description: 'PCB defect detection',                    href: 'pages/pcb-guardian.html',  status: 'Pilot' },
-      { label: 'Leak Test Vision',      icon: 'droplet',      description: 'Bubble leak detection for cylinders',     href: 'pages/features.html',      status: '' },
-      { label: 'PPE Safety Monitor',    icon: 'shield-check', description: 'Helmet, vest, goggles on CCTV',          href: 'pages/ppe-safety.html',    status: 'Live demo' },
-      { label: 'Retail Vision',         icon: 'bag',          description: 'Store analytics and attendance',          href: 'pages/features.html',      status: '' },
-      { label: 'BeejHealth',            icon: 'leaf',         description: 'Crop disease detection app',              href: 'pages/beejhealth.html',    status: 'Agri' },
-      { label: 'AutoLabel',             icon: 'layers',       description: 'Auto-labeling and training',              href: 'pages/autolabel.html',     status: 'Beta' }
+      { label: 'AI Store',    description: 'Explore FrameIQ computer vision products for industry use cases.',                                                          href: 'pages/ai-store.html' },
+      { label: 'PCB Guardian',description: 'Discuss a computer-vision PCB inspection concept with FrameIQ.',                                                             href: 'pages/pcb-guardian.html' },
+      { label: 'BeejHealth',  description: 'BeejHealth is an AI crop health advisory for Indian agriculture.',                                                           href: 'pages/beejhealth.html' },
+      { label: 'AutoLabel',   description: 'Discuss image annotation and data preparation requirements with FrameIQ.',                                                   href: 'pages/autolabel.html' },
+      { label: 'PPE Safety',  description: 'Explore the existing PPE Compliance Monitor listing and discuss workplace visual-review requirements.',                      href: 'pages/ppe-safety.html' }
     ],
-    // Legacy groups kept for footer — not rendered in new nav
-    Solutions: [
-      { label: 'Manufacturing',           badge: 'MF', description: 'Defects, PPE, line monitoring',     href: 'pages/sectors/manufacturing.html' },
-      { label: 'Agriculture',             badge: 'AG', description: 'BeejHealth crop advisory',          href: 'pages/sectors/agriculture.html' },
-      { label: 'Security & Surveillance', badge: 'SV', description: 'Intrusion, access, crowds',         href: 'pages/sectors/security-surveillance.html' },
-      { label: 'Retail',                  badge: 'RT', description: 'Footfall, face attendance',         href: 'pages/sectors/retail.html' },
-      { label: 'Smart City',              badge: 'SC', description: 'Traffic, helmets, ANPR',            href: 'pages/sectors/smart-city.html' },
-      { label: 'Healthcare',              badge: 'HC', description: 'Visual AI for clinics and labs',    href: 'pages/sectors/healthcare.html' }
+    Hardware: [
+      { label: 'Gear (all hardware)',       description: 'Explore cameras, processing units, sensor kits and development boards.',                                      href: 'pages/hardware/gear.html' },
+      { label: 'Edge Starter Kit',          description: 'Discuss edge hardware options from the FrameIQ catalog.',                                                     href: 'pages/hardware/edge-starter-kit.html' },
+      { label: 'Smart Factory Kit',         description: 'AI-powered defect detection, production line monitoring, and quality inspection built for Indian manufacturing.', href: 'pages/hardware/smart-factory-kit.html' },
+      { label: 'Request a Hardware Quote',  description: 'Speak with FrameIQ AI about computer vision, AI automation, and smart monitoring',                            href: 'pages/hardware/request-quote.html' },
+      { label: 'Book a Hardware Demo',      description: 'Speak with FrameIQ AI about computer vision, AI automation, and smart monitoring',                            href: 'pages/hardware/book-demo.html' }
+    ],
+    Demos: [
+      { label: 'Playground',                description: 'Explore the FrameIQ AI Playground.',                                                                         href: 'pages/playground.html' },
+      { label: 'PCB Guardian ROI calculator',description: 'Explore an illustrative PCB inspection time and value estimate.',                                             href: 'pages/roi-pcb-guardian.html' },
+      { label: 'PPE Safety ROI calculator', description: 'Explore an illustrative PPE video-review time and value estimate.',                                            href: 'pages/roi-ppe-safety.html' }
+    ],
+    Resources: [
+      { label: 'Blog',              description: 'Explore FrameIQ insights on AI, computer vision, smart cities, agriculture.',                                          href: 'pages/blog.html' },
+      { label: 'Research',          description: "Explore FrameIQ's computer vision research focus areas.",                                                              href: 'pages/research.html' },
+      { label: 'Glossary',          description: 'Plain-language explanations of common computer-vision and deployment terms.',                                          href: 'pages/glossary.html' },
+      { label: 'Compare approaches',description: 'Neutral questions for comparing video analytics and edge or cloud deployment.', dot: true,                             href: 'pages/compare.html' }
+    ],
+    About: [
+      { label: 'About Us',    icon: 'bi-building',     description: 'FrameIQ AI was incorporated in June 2025 in Panvel, Maharashtra, India.', href: 'pages/about.html' },
+      { label: 'Culture',     icon: 'bi-people',       description: 'How we work, collaborate, and celebrate together at FrameIQ.',            href: 'pages/culture.html' },
+      { label: 'Team',        icon: 'bi-person-badge', description: 'Meet the people building bold AI solutions.',                            href: 'pages/team.html' },
+      { label: 'Join Us',     icon: 'bi-briefcase',    description: 'We are a young company based in Panvel, Maharashtra.',                   href: 'pages/careers.html' },
+      { label: 'How We Work', icon: 'bi-diagram-3',    description: 'Our principles, process, and approach to delivery.',                    href: 'pages/how-we-work.html' },
+      { label: 'Security',    icon: 'bi-shield-lock',  description: 'How FrameIQ approaches security and responsible handling of data.',      href: 'pages/security.html' }
     ]
   },
   footer: {
