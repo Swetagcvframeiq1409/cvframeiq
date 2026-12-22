@@ -7,9 +7,7 @@ window.FIQ_IMAGES = {
   'smart-city-hero': { w: 1274, h: 952, variants: true, alt: 'Industrial pipeline valve monitored by a sensor', pos: '65% 45%' },
   'manufacturing-helps': { w: 1274, h: 952, variants: true, alt: 'Gear and bearing assembly under an inspection scan', pos: '50% 50%' },
   'hub-tile-quality-control': { w: 1274, h: 952, variants: true, alt: 'Circuit board passing under an inspection camera', pos: '50% 50%' },
-  'events-entertainment-hero': { w: 1274, h: 952, variants: true, alt: 'Crowd moving through orderly entry lanes toward a venue stage', pos: '50% 40%' },
-  'hub-tile-venue-operations': { w: 1274, h: 952, variants: true, alt: 'Visitors moving through a large venue concourse', pos: '50% 55%' },
-  'hub-hero': { w: 1274, h: 952, variants: true, alt: 'Camera lens reflecting a city skyline, a factory, an airport and a crop field', pos: '50% 50%' },
+  'hub-hero': { w: 1274, h: 952, variants: true, alt: 'Camera lens reflecting a city skyline, a factory and crop fields', pos: '50% 50%' },
   'retail-helps': { w: 1274, h: 952, variants: true, alt: 'Autonomous carriers moving pallets through a warehouse toward a truck', pos: '50% 55%' },
   'manufacturing-defect-inspection': { w: 1274, h: 952, variants: true, alt: 'Cast metal part under an inspection camera on a conveyor', pos: '50% 55%' },
   'ai-agents-control-room': { w: 1274, h: 952, variants: true, alt: 'Operator at a monitor wall with a network graph over an industrial plant', pos: '50% 45%' },
@@ -19,8 +17,6 @@ window.FIQ_IMAGES = {
   'infrastructure-pump-station': { w: 1274, h: 952, variants: true, alt: 'Pump and motor unit with glowing flow lines', pos: '55% 55%' },
   'home-team': { w: 1274, h: 952, variants: true, alt: 'Team members reviewing operational data and camera feeds in a control room', pos: '50% 50%' },
   /* Sector hero images in assets/img/ root (no variants, single file) */
-  'aviation-hero': { w: 1600, h: 1200, variants: false, dir: 'assets/img', alt: 'Aircraft on a runway viewed from the terminal gate', pos: '50% 50%' },
-  'healthcare-hero': { w: 1600, h: 1200, variants: false, dir: 'assets/img', alt: 'Medical professional reviewing data in a clinical environment', pos: '50% 50%' },
-  'banking-hero': { w: 1600, h: 1200, variants: false, dir: 'assets/img', alt: 'Bank branch interior with service counters', pos: '50% 50%' },
-  'agriculture-hero': { w: 1600, h: 1200, variants: false, dir: 'assets/img', alt: 'Aerial view of crop rows in a field', pos: '50% 50%' }
+  'healthcare-hero': { w: 1600, h: 1200, variants: false, file: 'assets/img/healthcare.webp', alt: 'Medical professional reviewing data in a clinical environment', pos: '50% 50%' },
+  'agriculture-hero': { w: 1600, h: 1200, variants: false, file: 'assets/img/Agriculture.webp', alt: 'Aerial view of crop rows in a field', pos: '50% 50%' }
 };

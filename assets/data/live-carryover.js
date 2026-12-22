@@ -57,7 +57,7 @@ window.LIVE_CARRYOVER = {
     faq: [
       {
         question: 'What industries does FrameIQ serve?',
-        answer: 'FrameIQ serves manufacturing, agriculture, healthcare, security & surveillance, retail, smart cities, banking, and aviation. Our computer vision solutions are adaptable to any industry that requires visual intelligence, quality inspection, or automation.',
+        answer: 'FrameIQ serves Manufacturing, Agriculture, Security & Surveillance, Retail, Smart City, and Healthcare. Our computer vision solutions are adaptable to any industry that requires visual intelligence, quality inspection, or automation.',
         sourcePage: '/'
       },
       {
@@ -100,21 +100,17 @@ window.LIVE_CARRYOVER = {
   sectors: {
     sourcePage: '/sectors',
     names: [
-      { slug: 'banking', name: 'BANKING & FINANCE', label: 'Banking & Finance', sourcePage: '/sectors' },
-      { slug: 'aviation', name: 'AVIATION', label: 'Aviation', sourcePage: '/sectors' },
-      { slug: 'smart-city', name: 'INFRASTRUCTURE', label: 'Infrastructure', sourcePage: '/sectors' },
+      { slug: 'manufacturing', name: 'MANUFACTURING', label: 'Manufacturing', sourcePage: '/sectors' },
+      { slug: 'agriculture', name: 'AGRICULTURE', label: 'Agriculture', sourcePage: '/sectors' },
       { slug: 'security-surveillance', name: 'SECURITY & SURVEILLANCE', label: 'Security & Surveillance', sourcePage: '/sectors' },
-      { slug: 'healthcare', name: 'HEALTHCARE & MEDICAL', label: 'Healthcare & Medical', sourcePage: '/sectors' },
-      { slug: 'events-entertainment', name: 'EVENTS & ENTERTAINMENT', label: 'Events & Entertainment', sourcePage: '/sectors' },
-      { slug: 'manufacturing', name: 'MANUFACTURING', label: 'Manufacturing', sourcePage: '/sectors' }
+      { slug: 'retail', name: 'RETAIL', label: 'Retail', sourcePage: '/sectors' },
+      { slug: 'smart-city', name: 'SMART CITY', label: 'Smart City', sourcePage: '/sectors' },
+      { slug: 'healthcare', name: 'HEALTHCARE', label: 'Healthcare', sourcePage: '/sectors' }
     ],
     impacts: [
-      { slug: 'banking', sector: 'BANKING & FINANCE', items: ['60% ↓ fraud incidents', '40% ↑ faster onboarding', '₹25-40L savings/branch'], sourcePage: '/sectors' },
-      { slug: 'aviation', sector: 'AVIATION', items: ['50% ↓ security incidents', '35% ↑ baggage efficiency', '₹1.5-3Cr savings/airport'], sourcePage: '/sectors' },
-      { slug: 'smart-city', sector: 'INFRASTRUCTURE', items: ['40% ↓ congestion', '50% ↑ response time', '₹5-10Cr savings/project'], sourcePage: '/sectors' },
+      { slug: 'smart-city', sector: 'SMART CITY', items: ['40% ↓ congestion', '50% ↑ response time', '₹5-10Cr savings/project'], sourcePage: '/sectors' },
       { slug: 'security-surveillance', sector: 'SECURITY & SURVEILLANCE', items: ['80% ↓ incidents', '60% ↓ manpower costs', '₹30-50L savings/facility'], sourcePage: '/sectors' },
-      { slug: 'healthcare', sector: 'HEALTHCARE & MEDICAL', items: ['65% ↓ patient incidents', '50% ↑ compliance', '₹20-40L savings/hospital'], sourcePage: '/sectors' },
-      { slug: 'events-entertainment', sector: 'EVENTS & ENTERTAINMENT', items: ['60% ↑ crowd flow', '50% ↓ incidents', '₹20-40L savings/event'], sourcePage: '/sectors' },
+      { slug: 'healthcare', sector: 'HEALTHCARE', items: ['65% ↓ patient incidents', '50% ↑ compliance', '₹20-40L savings/hospital'], sourcePage: '/sectors' },
       { slug: 'manufacturing', sector: 'MANUFACTURING', items: ['70% ↓ accidents', '60% ↑ quality', '₹40-60L savings/plant'], sourcePage: '/sectors' }
     ]
   },

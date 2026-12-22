@@ -272,13 +272,6 @@ body  #main-content.sx-page .sx-band.sx-solutions {
 
 
 
-#main-content.sx-page .sx-sig--events-entertainment.sx-band {
-  background-color: var(--sx-bg-2);
-  background-image: var(--sx-glow-r);
-}
-
-
-
 #main-content.sx-page .sx-sig--manufacturing.sx-band {
   background-color: var(--sx-bg-2);
   background-image:
@@ -289,20 +282,6 @@ body  #main-content.sx-page .sx-band.sx-solutions {
 
 
 #main-content.sx-page .sx-sig--agriculture.sx-band {
-  background-color: var(--sx-bg-2);
-  background-image: var(--sx-glow-r);
-}
-
-
-
-#main-content.sx-page .sx-sig--banking-finance.sx-band {
-  background-color: var(--sx-bg-2);
-  background-image: var(--sx-glow-r);
-}
-
-
-
-#main-content.sx-page .sx-sig--aviation.sx-band {
   background-color: var(--sx-bg-2);
   background-image: var(--sx-glow-r);
 }
@@ -457,20 +436,15 @@ body  #main-content.sx-page .sx-band.sx-solutions {
 #main-content.sx-page .sx-card,
 #main-content.sx-page .sx-sector-card,
 #main-content.sx-page .sx-other-card,
-#main-content.sx-page .sx-aviation__stage,
-#main-content.sx-page .sx-banking-hero__card,
-#main-content.sx-page .sx-aviation-hero__card,
+#main-content.sx-page .sx-infrastructure-hero__card,
 #main-content.sx-page .sx-security-hero__card,
 #main-content.sx-page .sx-healthcare-hero__card,
-#main-content.sx-page .sx-events-hero__card,
 #main-content.sx-page .sx-manufacturing-hero__card,
 #main-content.sx-page .sx-agriculture-hero__card,
 #main-content.sx-page .sx-retail-hero__card,
 #main-content.sx-page .sx-security-wall__tile,
-#main-content.sx-page .sx-events-flow__stage,
 #main-content.sx-page .sx-manufacturing-line__station,
 #main-content.sx-page .sx-agriculture-stepper__stage,
-#main-content.sx-page .sx-sig-banking__detail,
 #main-content.sx-page .sx-healthcare-floor__detail,
 #main-content.sx-page .sx-infra-zone {
   background: var(--sx-card);

@@ -36,22 +36,6 @@ window.SITE_IMAGES = {
     width: 1600,
     height: 900
   },
-  'sector-banking': {
-    local: 'assets/img/photos/sector-banking.jpg',
-    alt: 'Modern bank interior with customer service counters',
-    keywords: 'bank',
-    lock: 3,
-    width: 800,
-    height: 450
-  },
-  'sector-aviation': {
-    local: 'assets/img/photos/sector-aviation.jpg',
-    alt: 'Passenger aircraft at an airport gate',
-    keywords: 'airplane',
-    lock: 4,
-    width: 800,
-    height: 450
-  },
   'sector-healthcare': {
     local: 'assets/img/photos/sector-healthcare.jpg',
     alt: 'Healthcare professionals in a modern clinical setting',
@@ -81,14 +65,6 @@ window.SITE_IMAGES = {
     alt: 'Urban traffic moving through a modern city intersection',
     keywords: 'skyline',
     lock: 8,
-    width: 800,
-    height: 450
-  },
-  'sector-events': {
-    local: 'assets/img/photos/sector-events.jpg',
-    alt: 'Event venue prepared for attendees',
-    keywords: 'event venue',
-    lock: 24,
     width: 800,
     height: 450
   },
@@ -231,9 +207,7 @@ window.SITE_IMAGES = {
 };
 
 [
-  ['sector-infrastructure', 'sector-smart-city'],
-  ['sector-security-surveillance', 'sector-security'],
-  ['sector-events-entertainment', 'sector-events']
+  ['sector-security-surveillance', 'sector-security']
 ].forEach(([alias, slot]) => {
   window.SITE_IMAGES[alias] = { ...window.SITE_IMAGES[slot], localSlot: slot };
 });
@@ -241,16 +215,11 @@ window.SITE_IMAGES = {
 window.PHOTO_ICONS = {
   'home-hero': 'cameraStill',
   'research-hero': 'cpu',
-  'sector-banking': 'bank',
-  'sector-aviation': 'airplane',
   'sector-healthcare': 'hospital',
   'sector-manufacturing': 'factory',
   'sector-security': 'shieldCheck',
   'sector-smart-city': 'city',
-  'sector-events': 'ticket',
-  'sector-infrastructure': 'city',
   'sector-security-surveillance': 'shieldCheck',
-  'sector-events-entertainment': 'ticket',
   'sector-retail': 'retail',
   'sector-agriculture': 'agriculture',
   'beejhealth-hero': 'leaf',

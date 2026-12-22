@@ -588,6 +588,15 @@
   transition: background 0.12s ease, color 0.12s ease;
 }
 
+.mega__icon--sector {
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  background: linear-gradient(145deg, rgba(124, 58, 237, 0.3), rgba(79, 70, 229, 0.18));
+  color: #e9ddff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
 
 
 
@@ -1366,6 +1375,22 @@
   color: #b8a3ff;
   font-size: 14px;
   flex-shrink: 0;
+}
+
+.mobile-menu__panel-link--sector {
+  grid-template-columns: 40px minmax(0, 1fr) 18px;
+}
+
+.mobile-menu__panel-link .drw__icon--sector {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(124, 58, 237, 0.3), rgba(79, 70, 229, 0.18));
+  color: #e9ddff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 

@@ -42,7 +42,7 @@ Opening `index.html` straight from the file system mostly works, but the browser
 
 ## Photos
 
-Photos live in `assets/img/photos/`. Each file is named after a slot in `assets/data/images.js`, for example `sector-banking.jpg`. Use JPGs around 1600 x 900 and keep them under 300 KB.
+Photos live in `assets/img/photos/`. Each file is named after a slot in `assets/data/images.js`, for example `sector-manufacturing.jpg`. Use JPGs around 1600 x 900 and keep them under 300 KB.
 
 After adding or removing a photo, run this from the project folder:
 
@@ -57,9 +57,6 @@ Fill this in before launch. Every photo needs its source and licence on record.
 | File | Source link | Photographer | Licence |
 |---|---|---|---|
 | gear-devboard.jpg | to add | to add | to add |
-| sector-aviation.jpg | to add | to add | to add |
-| sector-banking.jpg | to add | to add | to add |
-| sector-events.jpg | to add | to add | to add |
 | sector-healthcare.jpg | to add | to add | to add |
 | sector-manufacturing.jpg | to add | to add | to add |
 | sector-security.jpg | to add | to add | to add |

@@ -175,12 +175,12 @@
     const content = wrap(section);
     sectionHeading(content, 'COMPUTER VISION ACROSS SECTORS', 'Visual use cases');
     const tiles = [
-      { title: 'Venue operations', image: 'hub-tile-venue-operations' },
-      { title: 'Event safety', image: null },
-      { title: 'Safety & PPE', image: 'hub-tile-safety-ppe' },
-      { title: 'Hazard detection', image: 'hub-tile-hazard-detection' },
-      { title: 'Vehicle safety', image: 'hub-tile-vehicle-safety' },
-      { title: 'Quality control', image: 'hub-tile-quality-control' }
+      { title: 'Quality control', image: 'hub-tile-quality-control' },
+      { title: 'Crop imagery review', image: 'agriculture-hero' },
+      { title: 'Intrusion, access, crowds', image: 'security-surveillance-hero' },
+      { title: 'Footfall, face attendance', image: 'retail-hero' },
+      { title: 'Traffic, helmets, ANPR', image: 'smart-city-hero' },
+      { title: 'Visual AI for clinics and labs', image: 'healthcare-hero' }
     ];
     const grid = node('div', 'sx-visual-grid');
     tiles.forEach((item) => {

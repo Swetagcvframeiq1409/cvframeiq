@@ -2389,10 +2389,10 @@
 
 /* ── MOBILE STORY: full-bleed pinned images (below 768px) ── */
 @media (max-width: 767px) {
-  /* Sticky full-viewport stage */
+  /* Sticky full-viewport stage — 3 beats × 50svh + stage = 250svh */
   .hs-story .hs-runway {
-    height: 300svh !important;
-    min-height: 300svh !important;
+    height: calc(100svh + 3 * 50svh) !important;
+    min-height: 0 !important;
   }
 
   .hs-story .hs-stage {
@@ -2905,7 +2905,7 @@
 
 .frameiq-home .home-band.home-trusted {
   min-height: 0;
-  margin: 32px 0 56px;
+  margin: 32px 0 32px;
   padding-block: 0 !important;
 }
 

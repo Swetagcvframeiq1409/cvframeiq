@@ -35,7 +35,8 @@
     const priority = opts && opts.priority ? ' fetchpriority="high"' : '';
     const imgStyle = meta && meta.pos ? ' style="object-position:' + meta.pos + '; object-fit: cover;"' : ' style="object-fit: cover;"';
     const dimensions = ' width="' + meta.w + '" height="' + meta.h + '"';
-    const image = '<img src="' + source + (meta.variants ? '-800.webp' : '.webp') + '"' + dimensions +
+    const imageSrc = meta.file ? `${getBasePath()}/${meta.file}`.replace(/\/+/g, '/') : source + (meta.variants ? '-800.webp' : '.webp');
+    const image = '<img src="' + imageSrc + '"' + dimensions +
       ' alt="' + altText.replace(/"/g, '&quot;') + '" loading="' + loading + '" decoding="async"' + priority + imgStyle;
     if (!meta.variants) return image + '>';
 

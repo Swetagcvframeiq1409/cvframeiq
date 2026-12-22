@@ -91,47 +91,24 @@
     breadcrumb.append(home, document.createTextNode(' / '), sectorsLink, document.createTextNode(` / ${sector.name}`));
     copy.appendChild(breadcrumb);
     copy.appendChild(node('p', 'sx-eyebrow', 'INDUSTRY'));
-    const title = ui.signature === 'healthcare-medical'
+    const title = ui.signature === 'manufacturing'
       ? (() => {
-        const healthcareTitle = node('h1', '');
-        healthcareTitle.appendChild(node('em', '', 'Healthcare'));
-        healthcareTitle.appendChild(document.createTextNode(' & Medical'));
-        return healthcareTitle;
+        const manufacturingTitle = node('h1', '');
+        manufacturingTitle.appendChild(node('em', '', 'Manufacturing'));
+        return manufacturingTitle;
       })()
-      : ui.signature === 'events-entertainment'
-        ? (() => {
-          const eventsTitle = node('h1', '');
-          eventsTitle.appendChild(document.createTextNode('Events & '));
-          eventsTitle.appendChild(node('em', '', 'Entertainment'));
-          return eventsTitle;
-        })()
-      : ui.signature === 'manufacturing'
-        ? (() => {
-          const manufacturingTitle = node('h1', '');
-          manufacturingTitle.appendChild(node('em', '', 'Manufacturing'));
-          return manufacturingTitle;
-        })()
       : ui.signature === 'agriculture'
         ? (() => {
           const agricultureTitle = node('h1', '');
           agricultureTitle.appendChild(node('em', '', 'Agriculture'));
           return agricultureTitle;
         })()
-      : titleWithEmphasis(sector.name);
-    if (ui.signature === 'aviation') title.appendChild(document.createTextNode(' Use Cases'));
+        : titleWithEmphasis(sector.name);
     copy.appendChild(title);
     copy.appendChild(node('p', 'sx-hero__lede', sector.summary));
     const actions = node('div', 'sx-actions');
-    const bankingFinance = ui.signature === 'banking-finance';
-    const aviation = ui.signature === 'aviation';
-    const enquiry = bankingFinance || aviation;
-    const primary = node('a', 'sx-button sx-button--primary', enquiry ? 'Enquire' : 'Book a Demo');
+    const primary = node('a', 'sx-button sx-button--primary', 'Book a Demo');
     primary.href = '../../pages/contact.html';
-    if (enquiry) {
-      primary.href += `?sector=${encodeURIComponent(sector.slug)}`;
-      primary.setAttribute('aria-label', `Enquire about ${sector.name}`);
-    }
-    if (aviation) primary.appendChild(icon('bi bi-arrow-right'));
     const secondary = node('a', 'sx-button sx-button--secondary', 'All sectors');
     secondary.href = '../sectors.html';
     actions.append(primary, secondary);
@@ -140,30 +117,10 @@
     const panel = node('div', 'sx-hero__panel');
     panel.setAttribute('role', 'group');
     panel.setAttribute('aria-label', `${sector.name} capabilities`);
-    if (aviation) {
-      const cardGrid = node('div', 'sx-aviation-hero__cards');
-      panel.classList.add('sx-aviation-hero__panel');
-      panel.style.setProperty('--sx-tint', ui.tint);
-      const capabilities = [
-        { icon: 'bi-airplane', label: sector.groups[2]?.title },
-        { icon: 'bi-person-badge', label: sector.groups[0]?.title },
-        { icon: 'bi-luggage', label: sector.groups[1]?.title },
-        { icon: 'bi-camera-video', label: sector.groups[3]?.title },
-        { icon: 'bi-eye', label: sector.groups[0]?.items[1] }
-      ];
-      capabilities.filter((item) => item.label).forEach((item) => {
-        const card = node('div', 'sx-aviation-hero__card');
-        card.append(icon(`bi ${item.icon}`), node('span', '', item.label));
-        cardGrid.appendChild(card);
-      });
-      panel.appendChild(cardGrid);
-      content.append(copy, panel);
-      return;
-    }
     const infrastructure = ui.signature === 'infrastructure';
     if (infrastructure) {
-      const cardGrid = node('div', 'sx-aviation-hero__cards');
-      panel.classList.add('sx-aviation-hero__panel');
+      const cardGrid = node('div', 'sx-infrastructure-hero__cards');
+      panel.classList.add('sx-infrastructure-hero__panel');
       panel.style.setProperty('--sx-tint', ui.tint);
       const capabilities = [
         { icon: 'bi-stoplights', label: sector.groups[0]?.title },
@@ -173,27 +130,7 @@
         { icon: 'bi-exclamation-triangle', label: sector.groups[3]?.items[0] }
       ];
       capabilities.filter((item) => item.label).forEach((item) => {
-        const card = node('div', 'sx-aviation-hero__card');
-        card.append(icon(`bi ${item.icon}`), node('span', '', item.label));
-        cardGrid.appendChild(card);
-      });
-      panel.appendChild(cardGrid);
-      content.append(copy, panel);
-      return;
-    }
-    if (bankingFinance) {
-      const cardGrid = node('div', 'sx-banking-hero__cards');
-      panel.classList.add('sx-banking-hero__panel');
-      panel.style.setProperty('--sx-tint', ui.tint);
-      const capabilities = [
-        { icon: 'bi-bank', label: sector.groups[2]?.title },
-        { icon: 'bi-shield-lock', label: sector.groups[0]?.title },
-        { icon: 'bi-person-vcard', label: sector.groups[1]?.title },
-        { icon: 'bi-credit-card', label: sector.groups[3]?.title },
-        { icon: 'bi-camera-video', label: sector.groups[0]?.items[0] }
-      ];
-      capabilities.filter((item) => item.label).forEach((item) => {
-        const card = node('div', 'sx-banking-hero__card');
+        const card = node('div', 'sx-infrastructure-hero__card');
         card.append(icon(`bi ${item.icon}`), node('span', '', item.label));
         cardGrid.appendChild(card);
       });
@@ -233,25 +170,6 @@
         ['bi-shield-lock', sector.groups[0]?.items[2]]
       ].filter((item) => item[1]).forEach(([iconName, label]) => {
         const card = node('div', 'sx-healthcare-hero__card');
-        card.append(icon(`bi ${iconName}`), node('span', '', label));
-        cardGrid.appendChild(card);
-      });
-      panel.appendChild(cardGrid);
-      content.append(copy, panel);
-      return;
-    }
-    if (ui.signature === 'events-entertainment') {
-      const cardGrid = node('div', 'sx-events-hero__cards');
-      panel.classList.add('sx-events-hero__panel');
-      panel.style.setProperty('--sx-tint', ui.tint);
-      [
-        ['bi-ticket-perforated', sector.groups[0]?.title],
-        ['bi-people', sector.groups[1]?.title],
-        ['bi-music-note-beamed', sector.groups[2]?.title],
-        ['bi-camera-video', sector.groups[3]?.title],
-        ['bi-door-open', sector.groups[0]?.items[0]]
-      ].filter((item) => item[1]).forEach(([iconName, label]) => {
-        const card = node('div', 'sx-events-hero__card');
         card.append(icon(`bi ${iconName}`), node('span', '', label));
         cardGrid.appendChild(card);
       });
@@ -358,7 +276,6 @@
         chips.scrollLeft = Math.max(0, Math.min(maximum, target));
       };
       alignActiveChip();
-      if (ui.signature === 'aviation') window.addEventListener('resize', alignActiveChip);
     }
   }
 
@@ -426,161 +343,6 @@
     });
     if (!order) list.appendChild(pendingCard());
     content.append(title, list);
-  }
-
-  function sig_banking_finance(ui) {
-    const section = band('sx-signature', ui.heroTone, 'sx-signature sx-sig--banking-finance');
-    const content = wrap(section);
-    const groups = sector.groups;
-    heading(content, groups[3]?.title.toUpperCase() || '', groups[3]?.title || sector.name);
-
-    const layout = node('div', 'sx-sig-banking__layout');
-    const list = node('ol', 'sx-sig-banking__points');
-    const detail = node('aside', 'sx-sig-banking__detail');
-    detail.setAttribute('aria-label', groups[3]?.title || sector.name);
-    detail.setAttribute('aria-live', 'polite');
-    const detailTitle = node('h3', 'sx-sig-banking__detail-title');
-    const detailItems = node('ul', 'sx-sig-banking__detail-items');
-    detail.append(detailTitle, detailItems);
-
-    const icons = ['bi-shield-lock', 'bi-person-vcard', 'bi-bank', 'bi-credit-card'];
-    const setActive = (group) => {
-      detailTitle.textContent = group.title;
-      detailItems.replaceChildren(...group.items.map((item) => node('li', '', item)));
-      list.querySelectorAll('[data-sx-sig-point]').forEach((point) => {
-        point.classList.toggle('is-active', point.dataset.sxSigPoint === group.title);
-      });
-    };
-
-    groups.forEach((group, index) => {
-      const point = node('li', 'sx-sig-banking__point');
-      point.dataset.sxSigPoint = group.title;
-      const iconChip = node('span', 'sx-icon-chip');
-      iconChip.style.setProperty('--sx-tint', ui.tint);
-      iconChip.appendChild(icon(`bi ${icons[index] || 'bi-bank'}`));
-      const copy = node('div', 'sx-sig-banking__point-copy');
-      copy.append(node('h3', '', group.title), node('p', '', group.items[0] || ''));
-      const status = node('span', 'sx-sig-banking__status', sector.status === 'draft' ? 'Coming soon' : sector.status);
-      point.append(iconChip, copy, status);
-      list.appendChild(point);
-    });
-
-    if (groups.length) {
-      setActive(groups[0]);
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((observations) => {
-          const visible = observations
-            .filter((observation) => observation.isIntersecting)
-            .sort((left, right) => left.boundingClientRect.top - right.boundingClientRect.top);
-          const activePoint = visible[0]?.target;
-          const activeGroup = groups.find((group) => group.title === activePoint?.dataset.sxSigPoint);
-          if (activeGroup) setActive(activeGroup);
-        }, { rootMargin: '-32% 0px -52% 0px', threshold: 0 });
-        list.querySelectorAll('[data-sx-sig-point]').forEach((point) => observer.observe(point));
-      } else {
-        const updateActive = () => {
-          const marker = window.innerHeight * 0.4;
-          const activePoint = [...list.querySelectorAll('[data-sx-sig-point]')]
-            .filter((point) => point.getBoundingClientRect().top <= marker)
-            .pop();
-          const activeGroup = groups.find((group) => group.title === activePoint?.dataset.sxSigPoint);
-          if (activeGroup) setActive(activeGroup);
-        };
-        window.addEventListener('scroll', updateActive, { passive: true });
-        updateActive();
-      }
-    }
-
-    layout.append(list, detail);
-    content.appendChild(layout);
-  }
-
-  function sig_aviation(ui) {
-    const section = band('sx-signature', ui.heroTone, 'sx-signature sx-sig--aviation');
-    const content = wrap(section);
-    const pin = node('div', 'sx-aviation__pin');
-    heading(pin, 'USE CASES', 'Use cases to discuss');
-    const timeline = node('div', 'sx-aviation__timeline');
-    timeline.setAttribute('role', 'group');
-    timeline.setAttribute('aria-label', `${sector.name} use cases`);
-    const progress = node('div', 'sx-aviation__progress');
-    progress.setAttribute('aria-hidden', 'true');
-    progress.appendChild(node('span', 'sx-aviation__progress-fill'));
-    const viewport = node('div', 'sx-aviation__viewport');
-    const track = node('ol', 'sx-aviation__track');
-    const stages = [sector.groups[3], sector.groups[0], sector.groups[1], sector.groups[2]].filter(Boolean);
-
-    stages.forEach((group, index) => {
-      const stage = node('li', 'sx-aviation__stage');
-      stage.dataset.sxAviationStage = String(index);
-      const indexLabel = node('span', 'sx-aviation__stage-index', String(index + 1).padStart(2, '0'));
-      const title = node('h3', '', group.title);
-      const status = node('span', 'sx-aviation__stage-status', sector.status === 'draft' ? 'Coming soon' : sector.status);
-      const items = node('ul', 'sx-aviation__stage-items');
-      group.items.forEach((item) => items.appendChild(node('li', '', item)));
-      stage.append(indexLabel, title, status, items);
-      track.appendChild(stage);
-    });
-
-    viewport.appendChild(track);
-    timeline.append(progress, viewport);
-    pin.appendChild(timeline);
-    content.appendChild(pin);
-
-    const mediaQuery = window.matchMedia('(max-width: 900px), (prefers-reduced-motion: reduce)');
-    const updateTimeline = () => {
-      const horizontal = !mediaQuery.matches;
-      const stageNodes = [...track.querySelectorAll('[data-sx-aviation-stage]')];
-      if (!stageNodes.length) return;
-
-      let activeIndex = 0;
-      if (horizontal) {
-        const sidePadding = Math.max(0, (viewport.clientWidth - stageNodes[0].offsetWidth) / 2);
-        track.style.paddingInline = `${sidePadding}px`;
-        const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-        const pinHeight = pin.getBoundingClientRect().height;
-        const stickyTop = Number.parseFloat(getComputedStyle(pin).top) || 0;
-        const scrollRange = Math.max(1, section.offsetHeight - pinHeight);
-        const progressValue = Math.min(1, Math.max(0, (window.scrollY - sectionTop + stickyTop) / scrollRange));
-        const stagePositions = stageNodes.map((stage) => stage.offsetLeft - (viewport.clientWidth - stage.offsetWidth) / 2);
-        const scaledIndex = progressValue * (stageNodes.length - 1);
-        const lowerIndex = Math.floor(scaledIndex);
-        const upperIndex = Math.min(stageNodes.length - 1, lowerIndex + 1);
-        const fraction = scaledIndex - lowerIndex;
-        const offset = stagePositions[lowerIndex] + ((stagePositions[upperIndex] - stagePositions[lowerIndex]) * fraction);
-        track.style.transform = `translate3d(${-offset}px, 0, 0)`;
-        progress.querySelector('.sx-aviation__progress-fill').style.transform = `scaleX(${progressValue})`;
-        activeIndex = Math.round(scaledIndex);
-      } else {
-        track.style.paddingInline = '';
-        track.style.transform = '';
-        progress.querySelector('.sx-aviation__progress-fill').style.transform = '';
-        const marker = window.innerHeight * 0.42;
-        const visibleStage = stageNodes
-          .filter((stage) => stage.getBoundingClientRect().top <= marker)
-          .pop();
-        if (visibleStage) activeIndex = Number(visibleStage.dataset.sxAviationStage);
-      }
-
-      stageNodes.forEach((stage, index) => {
-        stage.classList.toggle('is-active', index === activeIndex);
-        if (index === activeIndex) stage.setAttribute('aria-current', 'step');
-        else stage.removeAttribute('aria-current');
-      });
-    };
-
-    let frame = 0;
-    const scheduleUpdate = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        updateTimeline();
-      });
-    };
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate);
-    mediaQuery.addEventListener?.('change', scheduleUpdate);
-    updateTimeline();
   }
 
   function sig_infrastructure(ui) {
@@ -713,38 +475,6 @@
     }
   }
 
-  function sig_events_entertainment(ui) {
-    const section = band('sx-signature', ui.heroTone, 'sx-signature sx-sig--events-entertainment');
-    section.style.setProperty('--sx-tint', ui.tint);
-    const content = wrap(section);
-    heading(content, 'CROWD FLOW', 'Follow the flow through the venue');
-    const strip = node('ol', 'sx-events-flow');
-    strip.setAttribute('aria-label', `${sector.name} crowd flow stages`);
-    sector.groups.forEach((group, index) => {
-      const stage = node('li', `sx-events-flow__stage${index === 0 ? ' is-active' : ''}`);
-      stage.append(
-        node('span', 'sx-events-flow__number', String(index + 1).padStart(2, '0')),
-        node('h3', '', group.title),
-        node('p', '', group.items[0] || '')
-      );
-      strip.appendChild(stage);
-    });
-    content.appendChild(strip);
-    const stages = [...strip.querySelectorAll('.sx-events-flow__stage')];
-    const setActive = (stage) => {
-      stages.forEach((candidate) => candidate.classList.toggle('is-active', candidate === stage));
-    };
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((observations) => {
-        const visible = observations
-          .filter((observation) => observation.isIntersecting)
-          .sort((left, right) => left.boundingClientRect.top - right.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target);
-      }, { rootMargin: '-35% 0px -45% 0px', threshold: 0 });
-      stages.forEach((stage) => observer.observe(stage));
-    }
-  }
-
   function sig_manufacturing(ui) {
     const section = band('sx-signature', ui.heroTone, 'sx-signature sx-sig--manufacturing');
     section.style.setProperty('--sx-tint', ui.tint);
@@ -855,14 +585,6 @@
   }
 
   function buildSignature(ui) {
-    if (ui.signature === 'banking-finance') {
-      sig_banking_finance(ui);
-      return;
-    }
-    if (ui.signature === 'aviation') {
-      sig_aviation(ui);
-      return;
-    }
     if (ui.signature === 'infrastructure') {
       sig_infrastructure(ui);
       return;
@@ -873,10 +595,6 @@
     }
     if (ui.signature === 'healthcare-medical') {
       sig_healthcare_medical(ui);
-      return;
-    }
-    if (ui.signature === 'events-entertainment') {
-      sig_events_entertainment(ui);
       return;
     }
     if (ui.signature === 'manufacturing') {
@@ -932,7 +650,6 @@
   }
 
   function buildStack(ui) {
-    const aviation = ui.signature === 'aviation';
     const categories = new Set(sector.relatedCategories || []);
     const products = (window.AI_PRODUCTS || []).filter((product) => categories.has(product.category));
     const feature = Number.isInteger(ui.featureIndex) ? window.FEATURES?.pillars?.[ui.featureIndex] : null;
@@ -942,7 +659,7 @@
     if (!collections.some((collection) => collection.items.length)) return;
     const section = band('sx-stack', 'light', 'sx-stack');
     const content = wrap(section);
-    heading(content, aviation ? 'AI STORE' : 'RELATED CAPABILITIES', aviation ? 'Related AI Store products' : 'Explore related capabilities');
+    heading(content, 'RELATED CAPABILITIES', 'Explore related capabilities');
 
     if (collections.length > 1) {
       const tabs = node('div', 'sx-tabs');
@@ -979,18 +696,7 @@
     if (collections.length === 1) {
       const list = node('ul', 'sx-stack__list');
       collections[0].items.forEach((item) => {
-        const entry = node('li', '', '');
-        if (aviation) {
-          const product = products.find((candidate) => candidate.name === item.title);
-          const title = node('strong', 'sx-aviation__product-name', item.title);
-          const link = node('a', 'sx-aviation__product-link', 'View product');
-          link.href = `../../pages/ai-store.html#${encodeURIComponent(product?.category.toLowerCase() || '')}`;
-          link.appendChild(icon('bi bi-arrow-up-right'));
-          entry.append(title, link);
-        } else {
-          entry.textContent = item.title;
-        }
-        list.appendChild(entry);
+        list.appendChild(node('li', '', item.title));
       });
       content.appendChild(list);
       return;
@@ -1032,8 +738,7 @@
   function buildOthers(ui) {
     const section = band('sx-others', 'light', 'sx-others');
     const content = wrap(section);
-    const aviation = ui.signature === 'aviation';
-    heading(content, aviation ? 'EXPLORE SECTORS' : 'EXPLORE MORE', aviation ? 'Other sectors' : 'Explore other sectors');
+    heading(content, 'EXPLORE MORE', 'Explore other sectors');
     const list = node('div', 'sx-others__list');
     entries.filter(([, item]) => item !== ui).forEach(([, item]) => {
       const other = (window.SECTORS || []).find((sectorItem) => sectorItem.slug === item.sourceSlug);
@@ -1054,21 +759,10 @@
     const copy = node('div', 'sx-cta__copy');
     copy.append(node('p', 'sx-eyebrow', 'START A CONVERSATION'), node('h2', '', "Don't see your industry?"));
     copy.appendChild(node('p', '', 'Tell us what you want to detect and the FrameIQ team can review your enquiry.'));
-    const bankingFinance = match[1].signature === 'banking-finance';
-    const aviation = match[1].signature === 'aviation';
-    const action = node('a', 'sx-button sx-button--primary', bankingFinance || aviation ? 'Start a project' : 'Book a Demo');
+    const action = node('a', 'sx-button sx-button--primary', 'Book a Demo');
     action.href = '../../pages/contact.html';
-    if (bankingFinance || aviation) {
-      action.appendChild(icon('bi bi-arrow-right'));
-    }
     const actions = node('div', 'sx-cta__actions');
     actions.appendChild(action);
-    if (bankingFinance || aviation) {
-      const store = node('a', 'sx-button sx-button--secondary', 'Browse AI Store');
-      store.href = '../../pages/ai-store.html';
-      store.appendChild(icon('bi bi-arrow-right'));
-      actions.appendChild(store);
-    }
     const contact = node('div', 'sx-cta__contact');
     const phone = window.SITE_CONTACT?.phone;
     const phoneHref = window.SITE_CONTACT?.phoneHref;
@@ -1084,18 +778,6 @@
       contact.appendChild(emailLink);
     }
     content.append(copy, actions, contact);
-    if (bankingFinance || aviation) {
-      const existingCta = node('div', `sx-sig-banking__existing-cta${aviation ? ' sx-aviation__existing-cta' : ''}`);
-      existingCta.append(
-        node('p', 'sx-eyebrow', aviation ? 'Talk to us' : 'TALK TO US'),
-        node('h3', '', 'Start a conversation'),
-        node('p', '', 'Tell us about your use case and the FrameIQ team can review your enquiry.')
-      );
-      const contactLink = node('a', 'sx-button sx-button--secondary', 'Contact FrameIQ');
-      contactLink.href = '../../pages/contact.html';
-      existingCta.appendChild(contactLink);
-      content.appendChild(existingCta);
-    }
   }
 
   function renderNotFound() {

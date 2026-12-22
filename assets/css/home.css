@@ -2838,6 +2838,11 @@ body .frameiq-home .home-band[data-tone="dark"] {
 /* override home-band base padding for trusted strip */
 .home-band.home-trusted{padding-block:0!important}
 
+/* Story section: no extra gap after Early Partners card */
+.hs-story {
+  margin-top: 0;
+}
+
 /* ── Hero console sizing and framing ── */
 @media (min-width:768px){
   .frameiq-home #hero.home-hero{
@@ -2941,7 +2946,8 @@ body .frameiq-home .home-band[data-tone="dark"] {
 
 .home-band.home-trusted{
   min-height:0;
-  margin:32px 0 56px;
+  /* reduce bottom margin so gap before story is ≤56px */
+  margin:32px 0 32px;
   padding-block:0!important
 }
 

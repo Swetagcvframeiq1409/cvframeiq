@@ -34,12 +34,9 @@
   <url><loc>https://example.invalid/pages/sectors.html</loc></url>
   <url><loc>https://example.invalid/pages/terms.html</loc></url>
   <url><loc>https://example.invalid/pages/sectors/agriculture.html</loc></url>
-  <url><loc>https://example.invalid/pages/sectors/aviation.html</loc></url>
-  <url><loc>https://example.invalid/pages/sectors/banking.html</loc></url>
   <url><loc>https://example.invalid/pages/sectors/healthcare.html</loc></url>
   <url><loc>https://example.invalid/pages/sectors/manufacturing.html</loc></url>
   <url><loc>https://example.invalid/pages/sectors/retail.html</loc></url>
   <url><loc>https://example.invalid/pages/sectors/security-surveillance.html</loc></url>
   <url><loc>https://example.invalid/pages/sectors/smart-city.html</loc></url>
-  <url><loc>https://example.invalid/pages/sectors/events-entertainment.html</loc></url>
 </urlset>

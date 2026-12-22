@@ -38,14 +38,11 @@ const FILE_MAP = {
   'pages/blog.html': 'pages/blog.html',
   'pages/about.html': 'pages/about.html',
   'pages/sectors/agriculture.html': 'pages/sectors/agriculture.html',
-  'pages/sectors/aviation.html': 'pages/sectors/aviation.html',
-  'pages/sectors/banking.html': 'pages/sectors/banking.html',
   'pages/sectors/healthcare.html': 'pages/sectors/healthcare.html',
   'pages/sectors/manufacturing.html': 'pages/sectors/manufacturing.html',
   'pages/sectors/retail.html': 'pages/sectors/retail.html',
   'pages/sectors/security-surveillance.html': 'pages/sectors/security-surveillance.html',
   'pages/sectors/smart-city.html': 'pages/sectors/smart-city.html',
-  'pages/sectors/events-entertainment.html': 'pages/sectors/events-entertainment.html',
   'pages/pcb-guardian.html': 'pages/pcb-guardian.html',
   'pages/beejhealth.html': 'pages/beejhealth.html',
   'pages/autolabel.html': 'pages/autolabel.html',
@@ -123,9 +120,6 @@ function ensureRouteData() {
       '/responsible-ai': 'pages/responsible-ai.html',
       '/sectors': 'pages/sectors.html',
       '/sectors/agriculture': 'pages/sectors/agriculture.html',
-      '/sectors/aviation': 'pages/sectors/aviation.html',
-      '/sectors/banking': 'pages/sectors/banking.html',
-      '/sectors/events-entertainment': 'pages/sectors/events-entertainment.html',
       '/sectors/healthcare': 'pages/sectors/healthcare.html',
       '/sectors/manufacturing': 'pages/sectors/manufacturing.html',
       '/sectors/retail': 'pages/sectors/retail.html',
@@ -234,19 +228,6 @@ function renderNavLink(item, root, className = 'nav__link') {
 function renderNavGroup(label, id, links, root, active = false) {
   /* Per-item icon map — Bootstrap Icons only, all verified present */
   const ITEM_ICONS = {
-    'All sectors': 'bi-grid-3x3-gap',
-    'Agriculture': 'bi-leaf',
-    'Aviation': 'bi-airplane',
-    'Banking': 'bi-bank',
-    'Banking & Finance': 'bi-bank',
-    'Healthcare': 'bi-hospital',
-    'Healthcare & Medical': 'bi-heart-pulse',
-    'Manufacturing': 'bi-tools',
-    'Retail': 'bi-shop',
-    'Security & Surveillance': 'bi-shield-check',
-    'Smart City': 'bi-buildings',
-    'Infrastructure': 'bi-building-gear',
-    'Events & Entertainment': 'bi-stars',
     'AI Store': 'bi-bag',
     'PCB Guardian': 'bi-cpu',
     'BeejHealth': 'bi-leaf',
@@ -288,11 +269,14 @@ function renderNavGroup(label, id, links, root, active = false) {
 
   const linksMarkup = links.map((item, idx) => {
     const description = typeof item.description === 'string' ? item.description.trim() : '';
-    const icon = ITEM_ICONS[item.label] || (console.warn('[FrameIQ] no icon for', item.label), 'bi-grid');
+    const badge = label === 'Solutions' ? item.badge : '';
+    const icon = badge ? '' : ITEM_ICONS[item.label] || (console.warn('[FrameIQ] no icon for', item.label), 'bi-grid');
     const spanLast = isOdd && idx === links.length - 1 ? ' mega__item--span' : '';
     const isCurrent = isCurrentPath(item.href);
     return `<a class="mega__item${spanLast}" href="${getPageHref(item.href, root)}"${isCurrent ? ' aria-current="page"' : ''} style="--row-i:${idx}">
-      <span class="mega__icon" aria-hidden="true"><i class="bi ${icon}"></i></span>
+      ${badge
+        ? `<span class="mega__icon mega__icon--sector" aria-hidden="true">${badge}</span>`
+        : `<span class="mega__icon" aria-hidden="true"><i class="bi ${icon}"></i></span>`}
       <span class="mega__copy">
         <span class="mega__title">${item.label}${isCurrent ? '<span class="mega__current-dot" aria-hidden="true"></span>' : ''}</span>${description ? `<span class="mega__desc">${description}</span>` : ''}
       </span>
@@ -322,7 +306,7 @@ function renderNavGroup(label, id, links, root, active = false) {
   `;
   }
 
-  const strip = `
+  const strip = label === 'Solutions' ? '' : `
     <div class="mega__strip">
       <a class="mega__strip-demo" href="${getPageHref('pages/contact.html', root)}">Book a Demo <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
     </div>`;
@@ -358,12 +342,7 @@ function renderHeader(root = getRootPath()) {
     const expanded = entries.some((entry) => isCurrentPath(entry.href));
     const id = `mobile-${group.label.toLowerCase()}`;
     const ITEM_ICONS = {
-      'All sectors': 'bi-grid-3x3-gap', 'Agriculture': 'bi-leaf', 'Aviation': 'bi-airplane',
-      'Banking': 'bi-bank', 'Banking & Finance': 'bi-bank',
-      'Healthcare': 'bi-hospital', 'Healthcare & Medical': 'bi-heart-pulse', 'Manufacturing': 'bi-tools',
-      'Retail': 'bi-shop', 'Security & Surveillance': 'bi-shield-check',
-      'Smart City': 'bi-buildings', 'Infrastructure': 'bi-building-gear',
-      'Events & Entertainment': 'bi-stars', 'AI Store': 'bi-bag', 'PCB Guardian': 'bi-cpu',
+      'AI Store': 'bi-bag', 'PCB Guardian': 'bi-cpu',
       'BeejHealth': 'bi-leaf', 'AutoLabel': 'bi-layers', 'PPE Safety': 'bi-shield-check',
       'Gear (all hardware)': 'bi-box-seam', 'Edge Starter Kit': 'bi-hdd-network',
       'Smart Factory Kit': 'bi-gear', 'Request a Hardware Quote': 'bi-calculator',
@@ -379,8 +358,13 @@ function renderHeader(root = getRootPath()) {
       <button class="mobile-menu__group${expanded ? ' is-active' : ''}" type="button" aria-expanded="${expanded}" aria-controls="${id}">${group.label}<i class="bi bi-chevron-down" aria-hidden="true"></i></button>
       <ul class="mobile-menu__panel" id="${id}"${expanded ? '' : ' hidden'}><div class="mobile-menu__panel-inner">${entries.map((entry) => {
         const description = typeof entry.description === 'string' ? entry.description.trim() : '';
-        const icon = ITEM_ICONS[entry.label] || (console.warn('[FrameIQ] no mobile icon for', entry.label), 'bi-grid');
-        return `<li><a class="mobile-menu__panel-link" href="${getPageHref(entry.href, root)}"${isCurrentPath(entry.href) ? ' aria-current="page"' : ''}><span class="drw__icon" aria-hidden="true"><i class="bi ${icon}"></i></span><span><strong>${entry.label}</strong>${description ? `<small>${description}</small>` : ''}</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a></li>`;
+        const badge = group.label === 'Solutions' ? entry.badge : '';
+        const icon = badge ? '' : ITEM_ICONS[entry.label] || (console.warn('[FrameIQ] no mobile icon for', entry.label), 'bi-grid');
+        const sectorClass = badge ? ' mobile-menu__panel-link--sector' : '';
+        const iconMarkup = badge
+          ? `<span class="drw__icon drw__icon--sector" aria-hidden="true">${badge}</span>`
+          : `<span class="drw__icon" aria-hidden="true"><i class="bi ${icon}"></i></span>`;
+        return `<li><a class="mobile-menu__panel-link${sectorClass}" href="${getPageHref(entry.href, root)}"${isCurrentPath(entry.href) ? ' aria-current="page"' : ''}>${iconMarkup}<span><strong>${entry.label}</strong>${description ? `<small>${description}</small>` : ''}</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a></li>`;
       }).join('')}</div></ul>`;
   }).join('');
   const announcement = ANNOUNCEMENT.enabled && ANNOUNCEMENT.text

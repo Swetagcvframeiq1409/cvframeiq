@@ -2,10 +2,15 @@
   position: relative;
   background: #08090d;
   color: #f5f6fb;
+  /* overflow-x:clip here only — does NOT break sticky because .hs-stage is a direct child */
+  overflow-x: clip;
+  /* close gap after Early Partners card */
+  margin-top: 0;
 }
 
 .hs-runway {
-  height: calc(100svh + 300svh);
+  /* 100svh stage + 3 beats × 55svh = 265svh — each beat gets ~55vh of scroll travel */
+  height: calc(100svh + 3 * 55svh);
   position: relative;
 }
 
@@ -15,7 +20,7 @@
   --hs-y: 24%;
   position: sticky;
   top: 0;
-  height: 100vh;
+  /* use svh so address-bar resize on mobile doesn't cause jumps */
   height: 100svh;
   display: grid;
   place-items: center;

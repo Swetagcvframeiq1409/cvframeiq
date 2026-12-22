@@ -1,45 +1,10 @@
 window.SECTORS = [
   {
-    slug: 'banking',
-    name: 'Banking & Finance',
-    capabilityIndex: 2,
-    media: { hero: 'banking-hero', helps: null },
-    icon: 'bank',
-    summary: 'Explore computer vision use cases for reviewing activity in selected banking environments. Data access, privacy considerations and scope are discussed on enquiry.',
-    groups: [
-      { title: 'Fraud detection', items: ['Review selected visual events for staff assessment', 'Flag configured activity for human review', 'Discuss camera placement and review workflows'] },
-      { title: 'KYC & onboarding', items: ['Review document capture areas', 'Discuss image-quality review steps', 'Consider visual checks within an onboarding workflow'] },
-      { title: 'Branch operations', items: ['Review movement in configured branch areas', 'Observe queue and counter activity', 'Discuss branch-specific reporting needs'] },
-      { title: 'Records review', items: ['Organize selected visual events for review', 'Discuss retention and access requirements', 'Consider record formats for an enquiry scope'] }
-    ],
-    relatedCategories: [],
-    playgroundScene: '',
-    status: 'draft'
-  },
-  {
-    slug: 'aviation',
-    capabilityIndex: 2,
-    media: { hero: 'aviation-hero', helps: null },
-    imageSlot: 'sector-aviation',
-    name: 'Aviation',
-    icon: 'airplane',
-    summary: 'Consider computer vision use cases for selected airport and airside camera views. Site requirements, safety procedures and operational scope are confirmed on enquiry.',
-    groups: [
-      { title: 'Security & access', items: ['Review configured entry areas', 'Identify presence for staff review', 'Discuss access-zone camera coverage'] },
-      { title: 'Baggage operations', items: ['Review selected baggage-handling views', 'Observe configured movement zones', 'Discuss image review and reporting needs'] },
-      { title: 'Runway/airside monitoring', items: ['Review configured airside areas', 'Flag selected visual events for review', 'Discuss camera placement and operating conditions'] },
-      { title: 'Passenger flow', items: ['Review movement through selected public areas', 'Observe configured queue zones', 'Discuss privacy and reporting requirements'] }
-    ],
-    relatedCategories: ['Traffic'],
-    playgroundScene: 'traffic',
-    status: 'draft'
-  },
-  {
     slug: 'healthcare',
     capabilityIndex: 2,
     media: { hero: 'healthcare-hero', helps: null },
     imageSlot: 'sector-healthcare',
-    name: 'Healthcare & Medical',
+    name: 'Healthcare',
     icon: 'hospital',
     summary: 'Explore visual use cases for selected care and facility environments. Any proposed use is scoped with attention to site needs, privacy and staff review.',
     groups: [
@@ -100,8 +65,8 @@ window.SECTORS = [
     slug: 'smart-city',
     capabilityIndex: 2,
     media: { hero: 'smart-city-hero', helps: 'smart-city-helps', extra: 'infrastructure-pump-station' },
-    imageSlot: 'sector-infrastructure',
-    name: 'Infrastructure',
+    imageSlot: 'sector-smart-city',
+    name: 'Smart City',
     icon: 'city',
     summary: 'Explore computer vision use cases for selected public and infrastructure camera views. Deployment scope and operating requirements are confirmed on enquiry.',
     groups: [
@@ -148,24 +113,6 @@ window.SECTORS = [
     ],
     relatedCategories: ['Agriculture'],
     playgroundScene: 'crop',
-    status: 'draft'
-  },
-  {
-    slug: 'events-entertainment',
-    capabilityIndex: 2,
-    media: { hero: 'events-entertainment-hero', helps: null },
-    imageSlot: 'sector-events-entertainment',
-    name: 'Events & Entertainment',
-    icon: 'ticket',
-    summary: 'Consider computer vision use cases for selected event and entertainment venues. Crowd-flow context, camera placement, privacy needs and staff review workflows are use cases to discuss; suitability and scope are confirmed on enquiry.',
-    groups: [
-      { title: 'Entry & queue review', items: ['Review configured entry and queue areas', 'Observe selected movement patterns for staff assessment', 'Discuss venue layout and camera coverage'] },
-      { title: 'Crowd-flow context', items: ['Review activity in selected venue views', 'Organize observations for event staff review', 'Discuss operating context and privacy needs'] },
-      { title: 'Venue operations', items: ['Review selected public and back-of-house areas', 'Flag configured visual events for human review', 'Discuss reporting and escalation workflows'] },
-      { title: 'Event safety', items: ['Consider use cases to discuss with venue teams', 'Review camera placement and operating requirements', 'Confirm suitability and scope on enquiry'] }
-    ],
-    relatedCategories: [],
-    playgroundScene: '',
     status: 'draft'
   }
 ];
