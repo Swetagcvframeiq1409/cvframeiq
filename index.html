@@ -396,92 +396,89 @@
           </div>
         </div>
       </section>
-
+      
       <!-- Why FrameIQ -->
-      <section class="home-band home-band--dark home-why" id="why" data-tone="dark" style="scroll-margin-top:var(--header-h,74px)">
+      <section id="why-frameiq" class="home-band home-band--dark why-frameiq" data-tone="dark" aria-labelledby="why-title" style="scroll-margin-top:96px">
         <div class="home-container">
-          <span class="home-section-anchor" id="why-frameiq" aria-hidden="true"></span>
-          <header class="home-section-heading" data-reveal>
-            <p class="home-eyebrow">Client Results</p>
-            <h2>Real Impact, Real Clients</h2>
-            <p>From factory floors to farm fields, here's what early FrameIQ partners are saying.</p>
+          <header class="why-frameiq__header" data-why-reveal>
+            <div class="why-frameiq__heading">
+              <p class="why-frameiq__eyebrow">Why FrameIQ</p>
+              <h2 id="why-title"><span>Built Different.</span><span class="why-frameiq__gradient">Built for Results.</span></h2>
+            </div>
+            <p class="why-frameiq__lead">We don’t sell dashboards. We build AI systems that change how your business operates.</p>
           </header>
-          <div class="home-why__grid" data-reveal>
-            <article class="home-why__card">
-              <strong class="home-why__value">40+</strong>
-              <span class="home-why__label">models in production</span>
+          <!-- verify these figures before launch -->
+          <div class="why-frameiq__viewport" role="region" aria-roledescription="carousel" aria-label="Why FrameIQ reasons" tabindex="0" data-why-reveal>
+            <article class="why-frameiq__reason">
+              <span class="why-frameiq__index" aria-hidden="true">01</span>
+              <strong class="why-frameiq__stat" aria-label="40 plus models in production" data-why-count="40+">40+</strong>
+              <span class="why-frameiq__label">models in production</span>
               <h3>Cutting-Edge Models</h3>
+              <p>YOLO, SAM, Vision Transformers: we pick the best architecture for your exact use case, not a one-size-fits-all platform.</p>
             </article>
-            <article class="home-why__card">
-              <strong class="home-why__value">7+</strong>
-              <span class="home-why__label">sectors served</span>
+            <article class="why-frameiq__reason">
+              <span class="why-frameiq__index" aria-hidden="true">02</span>
+              <strong class="why-frameiq__stat" aria-label="7 plus sectors served" data-why-count="7+">7+</strong>
+              <span class="why-frameiq__label">sectors served</span>
               <h3>India-First Approach</h3>
+              <p>Models trained on Indian data, optimised for local infrastructure, with Hindi support for real-world conditions.</p>
             </article>
-            <article class="home-why__card">
-              <strong class="home-why__value">100%</strong>
-              <span class="home-why__label">data ownership</span>
+            <article class="why-frameiq__reason">
+              <span class="why-frameiq__index" aria-hidden="true">03</span>
+              <strong class="why-frameiq__stat" aria-label="100 percent data ownership" data-why-count="100%">100%</strong>
+              <span class="why-frameiq__label">data ownership</span>
               <h3>End-to-End Ownership</h3>
+              <p>From data annotation to edge deployment. You own your models, data and pipeline. No vendor lock-in.</p>
             </article>
-            <article class="home-why__card">
-              <strong class="home-why__value">2&ndash;6 wk</strong>
-              <span class="home-why__label">go-live</span>
+            <article class="why-frameiq__reason">
+              <span class="why-frameiq__index" aria-hidden="true">04</span>
+              <strong class="why-frameiq__stat" aria-label="2 to 6 weeks go-live" data-why-count="2–6 wk">2–6 wk</strong>
+              <span class="why-frameiq__label">go-live</span>
               <h3>Weeks Not Months</h3>
+              <p>A working defect detection system can be live in 2 weeks. Prototype fast, validate faster, deploy with confidence.</p>
             </article>
-            <article class="home-why__card">
-              <strong class="home-why__value">MIT</strong>
-              <span class="home-why__label">core license</span>
+            <article class="why-frameiq__reason">
+              <span class="why-frameiq__index" aria-hidden="true">05</span>
+              <strong class="why-frameiq__stat" aria-label="MIT core license">MIT</strong>
+              <span class="why-frameiq__label">core license</span>
               <h3>Open-Source Core</h3>
+              <p>Built on PyTorch, OpenCV, FastAPI and Hugging Face. No black boxes: inspect, audit and extend everything.</p>
             </article>
-            <article class="home-why__card">
-              <strong class="home-why__value">Now</strong>
-              <span class="home-why__label">onboarding</span>
+            <article class="why-frameiq__reason">
+              <span class="why-frameiq__index" aria-hidden="true">06</span>
+              <strong class="why-frameiq__stat" aria-label="Now onboarding">Now</strong>
+              <span class="why-frameiq__label">onboarding</span>
               <h3>Early Partner Benefits</h3>
+              <p>Priority support, co-development, preferential pricing and a seat at our roadmap table.</p>
             </article>
           </div>
-          <div class="home-why__cta" data-reveal>
-            <p>Ready to see FrameIQ in action?</p>
-            <a class="home-button home-button--primary" href="pages/contact.html">Book Free Call <span class="home-arrow-square"><i class="bi bi-arrow-right" aria-hidden="true"></i></span></a>
+          <div class="why-frameiq__controls" data-why-reveal>
+            <div class="why-frameiq__pagination" role="group" aria-label="Choose a reason">
+              <button type="button" aria-label="Show reason 1: Cutting-Edge Models" aria-pressed="true"><span></span></button>
+              <button type="button" aria-label="Show reason 2: India-First Approach" aria-pressed="false"><span></span></button>
+              <button type="button" aria-label="Show reason 3: End-to-End Ownership" aria-pressed="false"><span></span></button>
+              <button type="button" aria-label="Show reason 4: Weeks Not Months" aria-pressed="false"><span></span></button>
+              <button type="button" aria-label="Show reason 5: Open-Source Core" aria-pressed="false"><span></span></button>
+              <button type="button" aria-label="Show reason 6: Early Partner Benefits" aria-pressed="false"><span></span></button>
+            </div>
+            <div class="why-frameiq__arrows">
+              <button type="button" class="why-frameiq__arrow why-frameiq__arrow--previous" aria-label="Previous reasons" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>
+              </button>
+              <button type="button" class="why-frameiq__arrow why-frameiq__arrow--next" aria-label="Next reasons">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>
+              </button>
+            </div>
           </div>
-        </div>
-      </section>
-
-      <!-- Blog -->
-      <section class="home-band home-band--dark home-blog-band" id="blog" data-tone="dark">
-        <div class="home-container">
-          <header class="home-blog-heading" data-reveal>
-            <p class="home-eyebrow">IDEAS FROM THE ENGINEERING FRONTLINE</p>
-            <h2>From the blog</h2>
-          </header>
-          <div class="home-blog-grid" id="homeBlogGrid"><!-- filled by home.js --></div>
-        </div>
-      </section>
-
-      <!-- Client Results -->
-      <section class="home-band home-band--dark home-client-results" id="client-results" data-tone="dark" style="scroll-margin-top:var(--header-h,74px)">
-        <div class="home-container">
-          <header class="home-section-heading" data-reveal>
-            <p class="home-eyebrow">Client Results</p>
-            <h2>Real Impact, Real Clients</h2>
-            <p>From factory floors to farm fields, here's what early FrameIQ partners are saying.</p>
-          </header>
-          <div class="home-results-stats-row" id="homeResultsStatic" data-reveal>
-            <article class="home-result-stat" data-reveal>
-              <strong class="home-result-stat__value"><span class="gk-draft">Draft - pending content</span></strong>
-              <span class="home-result-stat__label">Avg. Incident Reduction</span>
-            </article>
-            <article class="home-result-stat" data-reveal>
-              <strong class="home-result-stat__value home-result-stat__value--range"><span class="gk-draft">Draft - pending content</span></strong>
-              <span class="home-result-stat__label">Typical Go-Live</span>
-            </article>
-            <article class="home-result-stat" data-reveal>
-              <strong class="home-result-stat__value"><span class="gk-draft">Draft - pending content</span></strong>
-              <span class="home-result-stat__label">Model Accuracy</span>
-            </article>
-            <article class="home-result-stat" data-reveal>
-              <strong class="home-result-stat__value"><span class="gk-draft">Draft - pending content</span></strong>
-              <span class="home-result-stat__label">Sectors Deployed</span>
-            </article>
-          </div>
+          <aside class="why-frameiq__cta" data-why-reveal>
+            <div class="why-frameiq__cta-copy">
+              <h3>Ready to see FrameIQ in action?</h3>
+              <p>Book a free 30-min consultation. No commitment, no sales pitch, just your use case and our honest assessment.</p>
+            </div>
+            <a class="why-frameiq__book" href="pages/contact.html">Book Free Call
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>
+            </a>
+          </aside>
         </div>
       </section>
 
@@ -506,6 +503,17 @@
               <div id="home-faq-list" aria-label="Frequently asked questions"></div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- Blog -->
+      <section class="home-band home-band--dark home-blog-band" id="blog" data-tone="dark">
+        <div class="home-container">
+          <header class="home-blog-heading" data-reveal>
+            <p class="home-eyebrow">IDEAS FROM THE ENGINEERING FRONTLINE</p>
+            <h2>From the blog</h2>
+          </header>
+          <div class="home-blog-grid" id="homeBlogGrid"><!-- filled by home.js --></div>
         </div>
       </section>
 

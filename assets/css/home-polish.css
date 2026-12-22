@@ -753,8 +753,7 @@
   left: 0;
 }
 
-.home-process,
-.home-why {
+.home-process {
   position: relative;
 }
 
@@ -1478,11 +1477,11 @@
   padding: 22px;
 }
 
-.frameiq-home #main-content .home-results-card .home-why__value {
+.frameiq-home #main-content .home-results-card .home-results-card__value {
   font-size: clamp(1.8rem, 3vw, 2.5rem);
 }
 
-.frameiq-home #main-content .home-results-card .home-why__label {
+.frameiq-home #main-content .home-results-card .home-results-card__label {
   margin-bottom: 0;
   color: rgba(255, 255, 255, .72);
   line-height: 1.5;
@@ -1598,7 +1597,7 @@
   color: #fff;
 }
 
-.frameiq-home #main-content .home-why__label,
+.frameiq-home #main-content .home-results-card__label,
 .frameiq-home #main-content .home-tech-grid span,
 .frameiq-home #main-content .home-results-stat > span,
 .frameiq-home #main-content .home-results-slide__role,

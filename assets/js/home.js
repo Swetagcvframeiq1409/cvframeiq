@@ -29,12 +29,12 @@
     carryoverHome.impactStats.slice(0, 4).forEach(function (stat) {
       if (!stat || !stat.value || !stat.label) return;
       var card = document.createElement('article');
-      card.className = 'home-why__card home-results-card';
+      card.className = 'home-results-card';
       var value = document.createElement('strong');
-      value.className = 'home-why__value';
+      value.className = 'home-results-card__value';
       value.textContent = stat.value === '2 3 wk' ? '2–3 wk' : stat.value;
       var label = document.createElement('span');
-      label.className = 'home-why__label';
+      label.className = 'home-results-card__label';
       label.textContent = stat.label;
       card.append(value, label);
       homeResultsGrid.appendChild(card);
@@ -819,11 +819,318 @@
   }
 })();
 
+/* Why FrameIQ carousel */
+(function () {
+  'use strict';
 
+  var section = document.getElementById('why-frameiq');
+  if (!section) return;
+
+  var viewport = section.querySelector('.why-frameiq__viewport');
+  var items = Array.prototype.slice.call(viewport.querySelectorAll('.why-frameiq__reason'));
+  var dashes = Array.prototype.slice.call(section.querySelectorAll('.why-frameiq__pagination button'));
+  var previous = section.querySelector('.why-frameiq__arrow--previous');
+  var next = section.querySelector('.why-frameiq__arrow--next');
+  var revealTargets = Array.prototype.slice.call(section.querySelectorAll('[data-why-reveal]'));
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var sectionVisible = false;
+  var hovered = false;
+  var focused = false;
+  var manuallyStopped = false;
+  var hasCounted = false;
+  var pendingCount = false;
+  var autoTimer = 0;
+  var scrollFrame = 0;
+  var countFrame = 0;
+  var countStates = [];
+  var countLastTime = null;
+
+  function visibleCount() {
+    if (window.matchMedia('(min-width: 1000px)').matches) return 3;
+    if (window.matchMedia('(min-width: 700px)').matches) return 2;
+    return 1;
+  }
+
+  function maxStartIndex() {
+    return Math.max(0, items.length - visibleCount());
+  }
+
+  function clampStartIndex(index) {
+    return Math.max(0, Math.min(index, maxStartIndex()));
+  }
+
+  function itemLeft(index) {
+    var viewportRect = viewport.getBoundingClientRect();
+    var itemRect = items[index].getBoundingClientRect();
+    return viewport.scrollLeft + itemRect.left - viewportRect.left;
+  }
+
+  function currentStartIndex() {
+    var nearest = 0;
+    var distance = Infinity;
+    var viewportLeft = viewport.getBoundingClientRect().left;
+    items.forEach(function (item, index) {
+      var currentDistance = Math.abs(item.getBoundingClientRect().left - viewportLeft);
+      if (currentDistance < distance) {
+        nearest = index;
+        distance = currentDistance;
+      }
+    });
+    return clampStartIndex(nearest);
+  }
+
+  function updateControls() {
+    scrollFrame = 0;
+    if (!items.length) return;
+    var current = currentStartIndex();
+    var view = viewport.getBoundingClientRect();
+    dashes.forEach(function (dash, index) {
+      var item = items[index].getBoundingClientRect();
+      var isVisible = item.right > view.left + 1 && item.left < view.right - 1;
+      dash.classList.toggle('is-visible', isVisible);
+      dash.classList.toggle('is-current', index === current);
+      dash.setAttribute('aria-pressed', index === current ? 'true' : 'false');
+      if (index === current) dash.setAttribute('aria-current', 'true');
+      else dash.removeAttribute('aria-current');
+    });
+    previous.disabled = current <= 0;
+    next.disabled = current >= maxStartIndex();
+  }
+
+  function requestControlsUpdate() {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(updateControls);
+  }
+
+  function stopAutoplayForManualInput() {
+    if (manuallyStopped) return;
+    manuallyStopped = true;
+    window.clearTimeout(autoTimer);
+    autoTimer = 0;
+  }
+
+  function scrollToIndex(index, manual) {
+    if (manual) stopAutoplayForManualInput();
+    var target = clampStartIndex(index);
+    viewport.scrollTo({
+      left: itemLeft(target),
+      behavior: reduceMotion.matches ? 'auto' : 'smooth'
+    });
+  }
+
+  function scheduleAutoplay() {
+    window.clearTimeout(autoTimer);
+    autoTimer = 0;
+    if (!sectionVisible || hovered || focused || manuallyStopped || reduceMotion.matches ||
+        document.visibilityState === 'hidden') return;
+    autoTimer = window.setTimeout(function () {
+      var current = currentStartIndex();
+      var target = current >= maxStartIndex() ? 0 : current + 1;
+      scrollToIndex(target, false);
+      scheduleAutoplay();
+    }, 6000);
+  }
+
+  function formatCounter(value, progress) {
+    return value.replace(/\d+/g, function (digits) {
+      return String(Math.round(parseInt(digits, 10) * progress));
+    });
+  }
+
+  function updateCounters(time) {
+    countFrame = 0;
+    if (document.visibilityState === 'hidden') {
+      countLastTime = null;
+      return;
+    }
+    if (countLastTime === null) countLastTime = time;
+    else {
+      var elapsed = time - countLastTime;
+      countLastTime = time;
+      countStates.forEach(function (counter) {
+        counter.elapsed += elapsed;
+        var progress = Math.min(counter.elapsed / 700, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        counter.element.textContent = formatCounter(counter.value, eased);
+      });
+    }
+    countStates = countStates.filter(function (counter) {
+      if (counter.elapsed < 700) return true;
+      counter.element.textContent = counter.value;
+      return false;
+    });
+    if (countStates.length) countFrame = window.requestAnimationFrame(updateCounters);
+    else countLastTime = null;
+  }
+
+  function beginCounters() {
+    if ((hasCounted && !pendingCount) || reduceMotion.matches) return;
+    hasCounted = true;
+    if (document.visibilityState === 'hidden') {
+      pendingCount = true;
+      return;
+    }
+    pendingCount = false;
+    countStates = items.map(function (item) {
+      var element = item.querySelector('[data-why-count]');
+      var value = element && element.getAttribute('data-why-count');
+      if (!element || !/\d/.test(value)) return null;
+      element.textContent = formatCounter(value, 0);
+      return { element: element, value: value, elapsed: 0 };
+    }).filter(Boolean);
+    if (countStates.length) {
+      countLastTime = null;
+      countFrame = window.requestAnimationFrame(updateCounters);
+    }
+  }
+
+  function updatePauseState() {
+    var paused = hovered || focused || document.visibilityState === 'hidden';
+    if (paused) {
+      window.clearTimeout(autoTimer);
+      autoTimer = 0;
+    } else {
+      scheduleAutoplay();
+    }
+  }
+
+  viewport.addEventListener('scroll', requestControlsUpdate, { passive: true });
+  viewport.addEventListener('pointerdown', stopAutoplayForManualInput, { passive: true });
+  viewport.addEventListener('touchstart', stopAutoplayForManualInput, { passive: true });
+  viewport.addEventListener('wheel', stopAutoplayForManualInput, { passive: true });
+  viewport.addEventListener('keydown', function (event) {
+    if (event.target !== viewport || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+    event.preventDefault();
+    stopAutoplayForManualInput();
+    var direction = event.key === 'ArrowRight' ? 1 : -1;
+    viewport.scrollBy({
+      left: (itemLeft(1) - itemLeft(0)) * direction,
+      behavior: reduceMotion.matches ? 'auto' : 'smooth'
+    });
+  });
+
+  dashes.forEach(function (dash, index) {
+    dash.addEventListener('click', function () {
+      scrollToIndex(index, true);
+    });
+  });
+
+  previous.addEventListener('click', function () {
+    stopAutoplayForManualInput();
+    viewport.scrollBy({
+      left: -(itemLeft(1) - itemLeft(0)),
+      behavior: reduceMotion.matches ? 'auto' : 'smooth'
+    });
+  });
+
+  next.addEventListener('click', function () {
+    stopAutoplayForManualInput();
+    viewport.scrollBy({
+      left: itemLeft(1) - itemLeft(0),
+      behavior: reduceMotion.matches ? 'auto' : 'smooth'
+    });
+  });
+
+  section.addEventListener('mouseenter', function () {
+    hovered = true;
+    updatePauseState();
+  });
+  section.addEventListener('mouseleave', function () {
+    hovered = false;
+    updatePauseState();
+  });
+  section.addEventListener('focusin', function () {
+    focused = true;
+    updatePauseState();
+  });
+  section.addEventListener('focusout', function () {
+    window.setTimeout(function () {
+      focused = section.contains(document.activeElement);
+      updatePauseState();
+    }, 0);
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') {
+      window.clearTimeout(autoTimer);
+      autoTimer = 0;
+      if (countFrame) window.cancelAnimationFrame(countFrame);
+      countFrame = 0;
+      countLastTime = null;
+      return;
+    }
+    if (pendingCount) beginCounters();
+    else if (countStates.length && !countFrame) countFrame = window.requestAnimationFrame(updateCounters);
+    updatePauseState();
+  });
+
+  function onMotionPreferenceChange() {
+    if (reduceMotion.matches) {
+      window.clearTimeout(autoTimer);
+      autoTimer = 0;
+      if (countFrame) window.cancelAnimationFrame(countFrame);
+      countFrame = 0;
+      countLastTime = null;
+      countStates.forEach(function (counter) { counter.element.textContent = counter.value; });
+      countStates = [];
+      pendingCount = false;
+      section.classList.remove('is-reveal-ready');
+      revealTargets.forEach(function (target) { target.classList.add('is-visible'); });
+    } else {
+      if (sectionVisible && !hasCounted) beginCounters();
+      scheduleAutoplay();
+    }
+  }
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', onMotionPreferenceChange);
+  else reduceMotion.addListener(onMotionPreferenceChange);
+
+  window.addEventListener('resize', requestControlsUpdate, { passive: true });
+  requestControlsUpdate();
+
+  if ('IntersectionObserver' in window) {
+    if (!reduceMotion.matches) {
+      section.classList.add('is-reveal-ready');
+      revealTargets.forEach(function (target, index) {
+        target.style.setProperty('--why-delay', (index * 80) + 'ms');
+      });
+      var revealObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.12 });
+      revealTargets.forEach(function (target) { revealObserver.observe(target); });
+    } else {
+      revealTargets.forEach(function (target) { target.classList.add('is-visible'); });
+    }
+
+    var sectionObserver = new IntersectionObserver(function (entries) {
+      sectionVisible = entries[0].isIntersecting;
+      section.classList.toggle('is-in-view', sectionVisible);
+      if (sectionVisible) {
+        beginCounters();
+        scheduleAutoplay();
+      } else {
+        window.clearTimeout(autoTimer);
+        autoTimer = 0;
+      }
+    }, { threshold: 0 });
+    sectionObserver.observe(section);
+  } else {
+    revealTargets.forEach(function (target) { target.classList.add('is-visible'); });
+    var rect = section.getBoundingClientRect();
+    sectionVisible = rect.bottom > 0 && rect.top < window.innerHeight;
+    if (sectionVisible) {
+      beginCounters();
+      scheduleAutoplay();
+    }
+  }
+})();
   /* spotlight + reveal for new sections */
   (function () {
-    /* spotlight on process and why cards */
-    document.querySelectorAll('.home-process__card, .home-why__card').forEach(function (card) {
+    /* spotlight on process and result cards */
+    document.querySelectorAll('.home-process__card, .home-results-card').forEach(function (card) {
       card.addEventListener('mousemove', function (e) {
         var r = card.getBoundingClientRect();
         card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
@@ -840,7 +1147,7 @@
           o.unobserve(e.target);
         });
       }, { threshold: 0.12 });
-      document.querySelectorAll('.home-process__steps[data-reveal], .home-why__grid[data-reveal], .home-trusted__inner[data-reveal], .home-process__pill[data-reveal], .home-why__cta[data-reveal]').forEach(function (el) {
+      document.querySelectorAll('.home-process__steps[data-reveal], .home-trusted__inner[data-reveal], .home-process__pill[data-reveal]').forEach(function (el) {
         obs.observe(el);
       });
     }
