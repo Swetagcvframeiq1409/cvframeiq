@@ -226,94 +226,63 @@ function renderNavLink(item, root, className = 'nav__link') {
 }
 
 function renderNavGroup(label, id, links, root, active = false) {
-  /* Per-item icon map — Bootstrap Icons only, all verified present */
+  /* Guard: no children → plain link (should not happen for About/Sector/Products) */
+  if (!links || links.length === 0) {
+    if (typeof console !== 'undefined') console.warn('[FrameIQ] renderNavGroup called with 0 items for', label);
+    return '';
+  }
+
   const ITEM_ICONS = {
-    'AI Store': 'bi-bag',
-    'PCB Guardian': 'bi-cpu',
-    'BeejHealth': 'bi-leaf',
-    'AutoLabel': 'bi-layers',
-    'PPE Safety': 'bi-shield-check',
-    'Gear (all hardware)': 'bi-box-seam',
-    'Edge Starter Kit': 'bi-hdd-network',
-    'Smart Factory Kit': 'bi-gear',
-    'Request a Hardware Quote': 'bi-calculator',
-    'Book a Hardware Demo': 'bi-play-circle',
-    'Playground': 'bi-play-circle',
-    'PCB Guardian ROI calculator': 'bi-cpu',
-    'PPE Safety ROI calculator': 'bi-shield-check',
-    'Blog': 'bi-book',
-    'Docs': 'bi-file-text',
-    'Research': 'bi-search',
-    'Glossary': 'bi-file-earmark-text',
-    'Compare approaches': 'bi-bar-chart',
-    'About Us': 'bi-building',
-    'Culture': 'bi-people',
-    'Team': 'bi-person-badge',
-    'Join Us': 'bi-briefcase',
-    'How We Work': 'bi-diagram-3',
-    'Security': 'bi-shield-lock',
-    'Security & Compliance': 'bi-lock'
+    'About Us': 'bi-building', 'Culture': 'bi-people', 'Team': 'bi-person-badge',
+    'Join Us': 'bi-briefcase', 'How We Work': 'bi-diagram-3', 'Security': 'bi-shield-lock',
+    'PCB Guardian': 'bi-cpu', 'Leak Test Vision': 'bi-droplet', 'PPE Safety Monitor': 'bi-shield-check',
+    'Retail Vision': 'bi-bag', 'BeejHealth': 'bi-leaf', 'AutoLabel': 'bi-layers'
   };
 
-  const canonicalHref = links[0]?.href || '';
   const useTwoCols = links.length >= 4;
   const isOdd = useTwoCols && (links.length % 2 !== 0);
 
   const itemClasses = [
-    'nav__item',
-    'nav__item--mega',
+    'nav__item', 'nav__item--mega',
     ...(links.length < 4 ? ['nav__item--mega-compact'] : []),
-    ...(label === 'Hardware' ? ['nav__item--hardware'] : []),
     ...(active ? ['has-current'] : [])
   ].filter(Boolean).join(' ');
 
   const linksMarkup = links.map((item, idx) => {
     const description = typeof item.description === 'string' ? item.description.trim() : '';
-    const badge = label === 'Solutions' ? item.badge : '';
-    const icon = badge ? '' : ITEM_ICONS[item.label] || (console.warn('[FrameIQ] no icon for', item.label), 'bi-grid');
+    const isSector = label === 'Sector';
     const spanLast = isOdd && idx === links.length - 1 ? ' mega__item--span' : '';
     const isCurrent = isCurrentPath(item.href);
+    const statusChip = item.status ? `<span class="mega__status">${item.status}</span>` : '';
+    let iconHtml;
+    if (isSector && item.badge) {
+      const grad = item.badgeGrad || 'linear-gradient(135deg,#7C3AED,#6366F1)';
+      iconHtml = `<span class="mega__icon mega__icon--sector" style="background:${grad}" aria-hidden="true">${item.badge}</span>`;
+    } else {
+      const icon = ITEM_ICONS[item.label] || 'bi-grid';
+      iconHtml = `<span class="mega__icon" aria-hidden="true"><i class="bi ${icon}"></i></span>`;
+    }
     return `<a class="mega__item${spanLast}" href="${getPageHref(item.href, root)}"${isCurrent ? ' aria-current="page"' : ''} style="--row-i:${idx}">
-      ${badge
-        ? `<span class="mega__icon mega__icon--sector" aria-hidden="true">${badge}</span>`
-        : `<span class="mega__icon" aria-hidden="true"><i class="bi ${icon}"></i></span>`}
+      ${iconHtml}
       <span class="mega__copy">
-        <span class="mega__title">${item.label}${isCurrent ? '<span class="mega__current-dot" aria-hidden="true"></span>' : ''}</span>${description ? `<span class="mega__desc">${description}</span>` : ''}
+        <span class="mega__title">${item.label}${statusChip}${isCurrent ? '<span class="mega__current-dot" aria-hidden="true"></span>' : ''}</span>${description ? `<span class="mega__desc">${description}</span>` : ''}
       </span>
       <i class="bi bi-arrow-right mega__arrow" aria-hidden="true"></i>
     </a>`;
   }).join('');
 
-  if (label === 'Demos') {
-    const bookHref = getPageHref('pages/contact.html', root);
-    return `
-    <div class="${itemClasses}">
-      <button type="button" class="nav__button${active ? ' has-current' : ''}" data-active="${active ? 'true' : 'false'}"${isCurrentPath(canonicalHref) ? ' data-current="true" aria-current="page"' : ''} aria-expanded="false" aria-controls="${id}" aria-haspopup="true">${label}<i class="bi bi-chevron-down mega__chevron" aria-hidden="true"></i></button>
-      <div class="mega nav-mega--demos" id="${id}" role="menu" aria-label="${label}">
-        <div class="mega__body mega__demos-layout">
-          <div class="mega__demos-list">${linksMarkup}</div>
-          <div class="mega__demos-card">
-            <div class="mega__demos-card__inner">
-              <span class="mega__demos-card__eyebrow">Ready to explore?</span>
-              <p class="mega__demos-card__label">Book a Demo</p>
-              <p class="mega__demos-card__sub">Draft - pending content</p>
-              <a class="mega__demos-card__cta" href="${bookHref}">Book a Demo <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
+  /* Per-group panel footer — only About and Sector get one; Products only if hub exists */
+  let strip = '';
+  if (label === 'About') {
+    strip = `<div class="mega__strip"><a class="mega__strip-link" href="${getPageHref('pages/contact.html', root)}">Get in touch <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>`;
+  } else if (label === 'Sector') {
+    strip = `<div class="mega__strip"><a class="mega__strip-link" href="${getPageHref('pages/sectors.html', root)}">All sectors <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>`;
   }
-
-  const strip = label === 'Solutions' ? '' : `
-    <div class="mega__strip">
-      <a class="mega__strip-demo" href="${getPageHref('pages/contact.html', root)}">Book a Demo <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-    </div>`;
+  /* Products: no hub page confirmed → no strip */
 
   return `
     <div class="${itemClasses}">
-      <button type="button" class="nav__button${active ? ' has-current' : ''}" data-active="${active ? 'true' : 'false'}"${isCurrentPath(canonicalHref) ? ' data-current="true" aria-current="page"' : ''} aria-expanded="false" aria-controls="${id}" aria-haspopup="true">${label}<i class="bi bi-chevron-down mega__chevron" aria-hidden="true"></i></button>
+      <button type="button" class="nav__button${active ? ' has-current' : ''}" aria-expanded="false" aria-controls="${id}" aria-haspopup="true">${label}<i class="bi bi-chevron-down mega__chevron" aria-hidden="true"></i></button>
       <div class="mega" id="${id}" role="menu" aria-label="${label}">
         <div class="mega__body mega__right mega__right--${useTwoCols ? '2col' : '1col'}">${linksMarkup}</div>
         ${strip}
@@ -330,40 +299,54 @@ function renderHeader(root = getRootPath()) {
   const pageHref = (path) => getPageHref(path, root);
   const isLoginPage = currentPage === 'login.html';
   const navGroups = window.NAV_DATA?.groups || {};
-  const navMarkup = (window.NAV_DATA?.main || []).map((group) => {
-    if (group.label === 'Home') return renderNavLink(group, root);
-    const entries = navGroups[group.label] || [];
+
+  /* Dropdowns: only items that have a non-empty group in NAV_DATA.groups */
+  const DROPDOWN_LABELS = new Set(['About', 'Sector', 'Products']);
+
+  const navMarkup = (window.NAV_DATA?.main || []).map((item) => {
+    if (!DROPDOWN_LABELS.has(item.label)) {
+      /* Plain link — no caret, no panel */
+      return renderNavLink(item, root);
+    }
+    const entries = navGroups[item.label] || [];
+    if (entries.length === 0) {
+      if (typeof console !== 'undefined') console.warn('[FrameIQ] nav group', item.label, 'has 0 entries — rendering as plain link');
+      return renderNavLink(item, root);
+    }
     const active = entries.some((entry) => isCurrentPath(entry.href));
-    return renderNavGroup(group.label, `nav-${group.label.toLowerCase()}`, entries, root, active);
+    return renderNavGroup(item.label, `nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`, entries, root, active);
   }).join('');
-  const mobileGroups = (window.NAV_DATA?.main || []).map((group) => {
-    if (group.label === 'Home') return renderNavLink(group, root, 'mobile-menu__link');
-    const entries = navGroups[group.label] || [];
+
+  const MOBILE_ITEM_ICONS = {
+    'About Us': 'bi-building', 'Culture': 'bi-people', 'Team': 'bi-person-badge',
+    'Join Us': 'bi-briefcase', 'How We Work': 'bi-diagram-3', 'Security': 'bi-shield-lock',
+    'PCB Guardian': 'bi-cpu', 'Leak Test Vision': 'bi-droplet', 'PPE Safety Monitor': 'bi-shield-check',
+    'Retail Vision': 'bi-bag', 'BeejHealth': 'bi-leaf', 'AutoLabel': 'bi-layers'
+  };
+
+  const mobileGroups = (window.NAV_DATA?.main || []).map((item) => {
+    if (!DROPDOWN_LABELS.has(item.label)) {
+      /* Plain link in drawer — no accordion */
+      return renderNavLink(item, root, 'mobile-menu__link');
+    }
+    const entries = navGroups[item.label] || [];
+    if (entries.length === 0) return renderNavLink(item, root, 'mobile-menu__link');
     const expanded = entries.some((entry) => isCurrentPath(entry.href));
-    const id = `mobile-${group.label.toLowerCase()}`;
-    const ITEM_ICONS = {
-      'AI Store': 'bi-bag', 'PCB Guardian': 'bi-cpu',
-      'BeejHealth': 'bi-leaf', 'AutoLabel': 'bi-layers', 'PPE Safety': 'bi-shield-check',
-      'Gear (all hardware)': 'bi-box-seam', 'Edge Starter Kit': 'bi-hdd-network',
-      'Smart Factory Kit': 'bi-gear', 'Request a Hardware Quote': 'bi-calculator',
-      'Book a Hardware Demo': 'bi-play-circle', 'Playground': 'bi-play-circle',
-      'PCB Guardian ROI calculator': 'bi-cpu', 'PPE Safety ROI calculator': 'bi-shield-check',
-      'Blog': 'bi-book', 'Docs': 'bi-file-text', 'Research': 'bi-search',
-      'Glossary': 'bi-file-earmark-text', 'Compare approaches': 'bi-bar-chart',
-      'About Us': 'bi-building', 'Culture': 'bi-people', 'Team': 'bi-person-badge',
-      'Join Us': 'bi-briefcase', 'How We Work': 'bi-diagram-3',
-      'Security': 'bi-shield-lock', 'Security & Compliance': 'bi-lock'
-    };
+    const id = `mobile-${item.label.toLowerCase().replace(/\s+/g, '-')}`;
+    const isSector = item.label === 'Sector';
     return `
-      <button class="mobile-menu__group${expanded ? ' is-active' : ''}" type="button" aria-expanded="${expanded}" aria-controls="${id}">${group.label}<i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+      <button class="mobile-menu__group${expanded ? ' is-active' : ''}" type="button" aria-expanded="${expanded}" aria-controls="${id}">${item.label}<i class="bi bi-chevron-down" aria-hidden="true"></i></button>
       <ul class="mobile-menu__panel" id="${id}"${expanded ? '' : ' hidden'}><div class="mobile-menu__panel-inner">${entries.map((entry) => {
         const description = typeof entry.description === 'string' ? entry.description.trim() : '';
-        const badge = group.label === 'Solutions' ? entry.badge : '';
-        const icon = badge ? '' : ITEM_ICONS[entry.label] || (console.warn('[FrameIQ] no mobile icon for', entry.label), 'bi-grid');
-        const sectorClass = badge ? ' mobile-menu__panel-link--sector' : '';
-        const iconMarkup = badge
-          ? `<span class="drw__icon drw__icon--sector" aria-hidden="true">${badge}</span>`
-          : `<span class="drw__icon" aria-hidden="true"><i class="bi ${icon}"></i></span>`;
+        let iconMarkup;
+        if (isSector && entry.badge) {
+          const grad = entry.badgeGrad || 'linear-gradient(135deg,#7C3AED,#6366F1)';
+          iconMarkup = `<span class="drw__icon drw__icon--sector" style="background:${grad}" aria-hidden="true">${entry.badge}</span>`;
+        } else {
+          const icon = MOBILE_ITEM_ICONS[entry.label] || 'bi-grid';
+          iconMarkup = `<span class="drw__icon" aria-hidden="true"><i class="bi ${icon}"></i></span>`;
+        }
+        const sectorClass = (isSector && entry.badge) ? ' mobile-menu__panel-link--sector' : '';
         return `<li><a class="mobile-menu__panel-link${sectorClass}" href="${getPageHref(entry.href, root)}"${isCurrentPath(entry.href) ? ' aria-current="page"' : ''}>${iconMarkup}<span><strong>${entry.label}</strong>${description ? `<small>${description}</small>` : ''}</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a></li>`;
       }).join('')}</div></ul>`;
   }).join('');
@@ -386,7 +369,7 @@ function renderHeader(root = getRootPath()) {
           </div>
           <div class="header-actions">
             <a class="nav-login header-login${isLoginPage ? ' is-active' : ''}" href="${pageHref('pages/login.html')}"${isLoginPage ? ' aria-current="page"' : ''}>Login</a>
-            <a class="btn btn--primary header-start" href="${pageHref('pages/contact.html')}"><span>Contact Us</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn header-start header-get-started" href="${pageHref('pages/contact.html')}">Get Started</a>
           </div>
         </nav>
       </div>
@@ -398,7 +381,7 @@ function renderHeader(root = getRootPath()) {
       </nav>
       <div class="mobile-menu__footer">
         <a class="mobile-menu__login" href="${pageHref('pages/login.html')}"${isLoginPage ? ' aria-current="page"' : ''}>Login</a>
-        <a class="mobile-menu__contact" href="${pageHref('pages/contact.html')}">Contact Us</a>
+        <a class="mobile-menu__contact" href="${pageHref('pages/contact.html')}">Get Started</a>
       </div>
     </aside>
   `;
