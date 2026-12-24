@@ -62,6 +62,7 @@ const FILE_MAP = {
   'pages/how-we-work.html': 'pages/how-we-work.html',
   'pages/security.html': 'pages/security.html',
   'pages/contact.html': 'pages/contact.html',
+  'pages/getstarted.html': 'pages/getstarted.html',
   'pages/login.html': 'pages/login.html',
   'pages/privacy.html': 'pages/privacy.html',
   'pages/terms.html': 'pages/terms.html',
@@ -220,6 +221,16 @@ const LOGO_HTML = renderBrand;
 window.FrameIQLogo = LOGO_HTML;
 const ANNOUNCEMENT = { enabled: false, text: '', href: '' };
 
+function renderThemeToggle(theme) {
+  const icon = theme === 'dark'
+    ? '<path d="M20.8 14.2A8.5 8.5 0 0 1 9.8 3.3 8.5 8.5 0 1 0 20.8 14.2Z"/>'
+    : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+  const target = theme === 'dark' ? 'light' : 'dark';
+  return `<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to ${target} theme" title="Switch to ${target} theme" aria-pressed="${theme === 'light'}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg>
+  </button>`;
+}
+
 function renderNavLink(item, root, className = 'nav__link') {
   const current = isCurrentPath(item.href);
   return `<a class="${className}" href="${getPageHref(item.href, root)}"${current ? ' aria-current="page"' : ''}>${item.label}</a>`;
@@ -324,12 +335,14 @@ function renderHeader(root = getRootPath()) {
   const currentPage = currentPath.split('/').pop() || 'index.html';
   const pageHref = (path) => getPageHref(path, root);
   const isLoginPage = currentPage === 'login.html';
+  const currentTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
   const navGroups = window.NAV_DATA?.groups || {};
+  const primaryItems = window.NAV_DATA?.main || [];
 
   /* All items with dropdown: true get a mega panel */
-  const navMarkup = (window.NAV_DATA?.main || []).map((item) => {
+  const navMarkup = primaryItems.map((item) => {
     if (!item.dropdown) return renderNavLink(item, root);
-    const entries = navGroups[item.label] || [];
+    const entries = navGroups[item.group || item.label] || [];
     if (entries.length === 0) {
       if (typeof console !== 'undefined') console.warn('[FrameIQ] nav group', item.label, 'has 0 entries');
       return renderNavLink(item, root);
@@ -351,13 +364,13 @@ function renderHeader(root = getRootPath()) {
     'Glossary': 'bi-file-earmark-text', 'Compare approaches': 'bi-bar-chart'
   };
 
-  const mobileGroups = (window.NAV_DATA?.main || []).map((item) => {
+  const mobileGroups = primaryItems.map((item) => {
     if (!item.dropdown) return renderNavLink(item, root, 'mobile-menu__link');
-    const entries = navGroups[item.label] || [];
+    const entries = navGroups[item.group || item.label] || [];
     if (entries.length === 0) return renderNavLink(item, root, 'mobile-menu__link');
     const expanded = entries.some((entry) => isCurrentPath(entry.href));
     const id = `mobile-${item.label.toLowerCase().replace(/\s+/g, '-')}`;
-    const isSolutions = item.label === 'Solutions';
+    const isSolutions = (item.group || item.label) === 'Solutions';
     return `
       <button class="mobile-menu__group${expanded ? ' is-active' : ''}" type="button" aria-expanded="${expanded}" aria-controls="${id}">${item.label}<i class="bi bi-chevron-down" aria-hidden="true"></i></button>
       <ul class="mobile-menu__panel" id="${id}"${expanded ? '' : ' hidden'}><div class="mobile-menu__panel-inner">${entries.map((entry) => {
@@ -392,20 +405,25 @@ function renderHeader(root = getRootPath()) {
             ${navMarkup}
           </div>
           <div class="header-actions">
+            ${renderThemeToggle(currentTheme)}
             <a class="nav-login header-login${isLoginPage ? ' is-active' : ''}" href="${pageHref('pages/login.html')}"${isLoginPage ? ' aria-current="page"' : ''}>Login</a>
-            <a class="btn btn--primary header-start" href="${pageHref('pages/contact.html')}"><span>Contact Us</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn btn--primary header-start" href="${pageHref('pages/contact.html')}"><span>Get Started</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
           </div>
         </nav>
       </div>
     </header>
     <div class="mobile-overlay" data-mobile-overlay></div>
     <aside class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true" inert>
+      <div class="mobile-menu__header">
+        <span>Appearance</span>
+        ${renderThemeToggle(currentTheme)}
+      </div>
       <nav class="mobile-menu__nav" aria-label="Mobile primary navigation">
         ${mobileGroups}
       </nav>
       <div class="mobile-menu__footer">
         <a class="mobile-menu__login" href="${pageHref('pages/login.html')}"${isLoginPage ? ' aria-current="page"' : ''}>Login</a>
-        <a class="mobile-menu__contact" href="${pageHref('pages/contact.html')}">Contact Us</a>
+        <a class="mobile-menu__contact" href="${pageHref('pages/contact.html')}">Get Started <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
       </div>
     </aside>
   `;
@@ -486,7 +504,6 @@ function renderFooter(root = getRootPath()) {
     { title: 'Legal', items: window.NAV_DATA?.footer?.legal || [] }
   ];
   const socials = Array.isArray(window.FOOTER_SOCIALS) ? window.FOOTER_SOCIALS : [];
-  const siteContact = window.SITE_CONTACT;
   const hardwarePage = document.querySelector('main[data-hardware-gear], main[data-hardware-edge], main[data-hardware-factory], main[data-hardware-quote], main[data-hardware-demo]');
   const hardwareCtaActions = hardwarePage
     ? document.querySelector('main[data-hardware-quote]')
@@ -517,19 +534,14 @@ function renderFooter(root = getRootPath()) {
   const ctaBand = (isNotFound || hasOwnCta) ? '' : `
     <section class="footer-cta" data-tone="dark"${enterpriseCtaId} aria-labelledby="footer-cta-title">
       <div class="footer-cta__inner">
-        <div class="footer-cta__copy">
-          <p class="footer-cta__eyebrow"><span aria-hidden="true"></span>Let's Build Something That Sees the World Differently.</p>
+        <div class="footer-cta__card">
+          <p class="footer-cta__eyebrow"><span aria-hidden="true"></span>FREE 30-MINUTE STRATEGY CALL</p>
           <h2 id="footer-cta-title">Ready to Deploy AI That <span class="footer-cta__accent">Actually Works?</span></h2>
-          <p class="footer-cta__sub">Free 30-minute strategy call: use-case review, a live demo, and a timeline and cost estimate.</p>
+          <p class="footer-cta__sub">Get a use-case review, a live demo, and a clear timeline and cost estimate.</p>
           <div class="footer-cta__actions">
             ${ctaActionsMarkup}
           </div>
         </div>
-        <address class="footer-cta__contact">
-          <a href="${siteContact.phoneHref}"><span class="footer-cta__icon"><i class="bi bi-telephone" aria-hidden="true"></i></span><span class="footer-cta__value">${siteContact.phone}</span></a>
-          <a href="mailto:${siteContact.email}"><span class="footer-cta__icon"><i class="bi bi-envelope" aria-hidden="true"></i></span><span class="footer-cta__value">${siteContact.email}</span></a>
-          <span class="footer-cta__location"><span class="footer-cta__icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span><span class="footer-cta__value">${siteContact.location}</span></span>
-        </address>
       </div>
     </section>`;
 
@@ -638,32 +650,18 @@ function renderFooter(root = getRootPath()) {
 
   /* CTA reveal: fade+slide up 24px on viewport entry */
   const ctaEl = footerHost.querySelector('.footer-cta');
-  if (ctaEl && 'IntersectionObserver' in window) {
+  if (ctaEl) {
     const prefersMotion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
-    if (prefersMotion) {
-      const revealCta = () => {
+    if (!prefersMotion || !('IntersectionObserver' in window)) {
+      ctaEl.classList.add('is-visible');
+    } else {
+      ctaEl.classList.add('js-ready');
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
         ctaEl.classList.add('is-visible');
-        ctaEl.querySelector('.footer-cta__copy')?.classList.add('is-visible');
-        ctaEl.querySelector('.footer-cta__contact')?.classList.add('is-visible');
-      };
-      if (ctaEl.getBoundingClientRect().top < window.innerHeight) {
-        revealCta();
-      } else {
-        ctaEl.classList.add('js-ready');
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            revealCta();
-            observer.unobserve(entry.target);
-            window.clearTimeout(fallback);
-          });
-        }, { threshold: 0.01, rootMargin: '-5% 0px' });
-        const fallback = window.setTimeout(() => {
-          revealCta();
-          observer.disconnect();
-        }, 1500);
-        observer.observe(ctaEl);
-      }
+        observer.unobserve(ctaEl);
+      }, { threshold: 0.12 });
+      observer.observe(ctaEl);
     }
   }
 

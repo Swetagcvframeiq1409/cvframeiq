@@ -11,7 +11,7 @@ function initMegaMenus() {
   let suppressFocusOpen = false; // prevent focusin re-opening after Escape
 
   const syncOverlay = () => {
-    const shouldShow = window.matchMedia('(min-width: 1025px)').matches && openMenu !== null;
+    const shouldShow = window.matchMedia('(min-width: 1080px)').matches && openMenu !== null;
     overlay?.classList.toggle('is-open', shouldShow);
   };
 
@@ -24,7 +24,7 @@ function initMegaMenus() {
   };
 
   const positionPanel = (item) => {
-    if (!window.matchMedia('(min-width: 1025px)').matches) return;
+    if (!window.matchMedia('(min-width: 1080px)').matches) return;
     const trigger = item.querySelector('.nav__button');
     const panel = panelFor(item);
     if (!trigger || !panel) return;
@@ -99,7 +99,7 @@ function initMegaMenus() {
 
     item.addEventListener('focusin', () => {
       if (suppressFocusOpen) return;
-      if (window.matchMedia('(min-width: 1025px)').matches) openItem(item);
+      if (window.matchMedia('(min-width: 1080px)').matches) openItem(item);
     });
 
     // Click: toggle open/close. Only fires on actual pointer clicks, not keyboard Enter (which fires keydown).
@@ -225,7 +225,7 @@ function initMobileMenu() {
   toggle.setAttribute('aria-controls', 'mobile-menu');
   toggle.setAttribute('aria-expanded', 'false');
   toggle.innerHTML = `<i class="${window.iconClass('menu')}" aria-hidden="true"></i>`;
-  actions.prepend(toggle);
+  actions.appendChild(toggle);
 
   /* Scroll-lock without layout shift */
   let savedScrollY = 0;
@@ -373,9 +373,9 @@ function initMobileMenu() {
     link.addEventListener('click', () => closeMenu(false));
   });
 
-  /* Close when viewport grows past 1100px */
+  /* Close when the desktop navigation returns */
   window.addEventListener('resize', () => {
-    if (window.innerWidth >= 1101 && menu.classList.contains('is-open')) closeMenu(false);
+    if (window.innerWidth >= 1080 && menu.classList.contains('is-open')) closeMenu(false);
   });
 }
 
@@ -506,6 +506,53 @@ function initCursorGlow() {
   }
 }
 
+function initThemeToggle() {
+  const root = document.documentElement;
+  const buttons = Array.from(document.querySelectorAll('[data-theme-toggle]'));
+
+  const setTheme = (theme, persist = false) => {
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+    if (document.body) document.body.dataset.theme = theme;
+
+    const target = theme === 'dark' ? 'light' : 'dark';
+    const icon = theme === 'dark'
+      ? '<path d="M20.8 14.2A8.5 8.5 0 0 1 9.8 3.3 8.5 8.5 0 1 0 20.8 14.2Z"/>'
+      : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+    buttons.forEach((button) => {
+      button.setAttribute('aria-label', `Switch to ${target} theme`);
+      button.setAttribute('title', `Switch to ${target} theme`);
+      button.setAttribute('aria-pressed', String(theme === 'light'));
+      button.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg>`;
+    });
+
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    themeColor?.setAttribute('content', theme === 'light' ? '#FFFFFF' : '#07061A');
+    document.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
+
+    if (persist) {
+      try {
+        localStorage.setItem('frameiq-theme', theme);
+      } catch (error) {
+        console.warn('Theme preference could not be saved.', error);
+      }
+    }
+  };
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      setTheme(root.dataset.theme === 'light' ? 'dark' : 'light', true);
+    });
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key !== 'frameiq-theme') return;
+    setTheme(event.newValue === 'light' ? 'light' : 'dark');
+  });
+
+  setTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
+}
+
 function initPagePolish() {
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.body.classList.add('page-fade-in');
   const progress = document.createElement('div');
@@ -535,9 +582,6 @@ function initPagePolish() {
     const ratio = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
     progress.style.transform = `scaleX(${ratio})`;
     backToTop.classList.toggle('is-visible', window.scrollY > 600);
-    if (header) {
-      header.classList.toggle('is-scrolled', window.scrollY > 24);
-    }
     ticking = false;
   };
   window.addEventListener('scroll', () => {
@@ -546,6 +590,20 @@ function initPagePolish() {
     requestAnimationFrame(update);
   }, { passive: true });
   update();
+  if (header) {
+    const sentinel = document.querySelector('#nav-scroll-sentinel');
+    if (sentinel && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        header.classList.toggle('is-scrolled', !entry.isIntersecting);
+      });
+      observer.observe(sentinel);
+    } else {
+      header.classList.toggle('is-scrolled', window.scrollY > 80);
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 80);
+      }, { passive: true });
+    }
+  }
 }
 
 function initSiteContact() {
@@ -592,6 +650,7 @@ function initSiteContact() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
   try {
     initMegaMenus();
   } catch (error) {

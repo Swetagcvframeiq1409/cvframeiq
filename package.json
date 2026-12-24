@@ -7,6 +7,9 @@
     "test": "playwright test",
     "start": "node server.js"
   },
+  "dependencies": {
+    "playwright": "^1.66.1"
+  },
   "devDependencies": {
     "@playwright/test": "^1.65.1"
   },
@@ -24,8 +27,5 @@
   "bugs": {
     "url": "https://github.com/Swetagcvframeiq1409/cvframeiq/issues"
   },
-  "homepage": "https://github.com/Swetagcvframeiq1409/cvframeiq#readme",
-  "dependencies": {
-    "playwright": "^1.65.1"
-  }
+  "homepage": "https://github.com/Swetagcvframeiq1409/cvframeiq#readme"
 }

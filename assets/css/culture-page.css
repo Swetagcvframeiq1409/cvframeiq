@@ -19,7 +19,7 @@ body.page-culture {
   --cu-border: rgba(17, 17, 17, .08);
   --cu-accent: #6542c8;
   --cu-paper: #f8f7f4;
-  --header-h: 76px;
+  --header-h: 80px;
   background: #fff;
   color: var(--cu-text);
 }

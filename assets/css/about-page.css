@@ -3488,11 +3488,6 @@ html.ab-reveal-ready.js .ab-added [data-reveal].is-in { opacity: 1; transform: n
 body.about-page {
   --ab-page-container: var(--container);
 }
-body.about-page #site-header .site-header,
-body.about-page #site-header .site-header.is-scrolled {
-  border-bottom: 0;
-  box-shadow: none;
-}
 .gk-www__pin,
 .gk-www__detail,
 .ab-statement,

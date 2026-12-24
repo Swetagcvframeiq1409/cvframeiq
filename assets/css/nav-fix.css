@@ -1,21 +1,18 @@
 ﻿/* nav-fix.css â€” FrameIQ desktop header and mega menu.
    All rules scoped to .site-header or .mega. No !important wars.
-   Breakpoint: desktop nav visible at 1025px and wider. */
+   Breakpoint: desktop nav visible at 1080px and wider. */
 
 /* â”€â”€ Header tokens â”€â”€ */
 .site-header {
-  --hdr-bg: rgba(14, 14, 16, 0.97);
-  --hdr-border: rgba(255, 255, 255, 0.1);
-  --hdr-text: rgba(248, 248, 248, 0.72);
-  --hdr-text-active: #f8f8f8;
-  --hdr-surface: rgba(255, 255, 255, 0.07);
+  --hdr-text-active: var(--hdr-text-strong);
+  --hdr-surface: var(--hdr-hover);
   --hdr-accent: #6542c8;
-  --mega-bg: #111113;
-  --mega-border: #262628;
-  --mega-item-hover: #1a1a1c;
-  --mega-muted: #c8c8cc;
-  --mega-icon-bg: rgba(101, 66, 200, 0.14);
-  --mega-icon-color: #b8a3ff;
+  --mega-bg: var(--hdr-panel-bg);
+  --mega-border: var(--hdr-panel-border);
+  --mega-item-hover: var(--hdr-hover);
+  --mega-muted: var(--hdr-description);
+  --mega-icon-bg: var(--hdr-icon-bg);
+  --mega-icon-color: var(--hdr-icon-color);
 }
 
 
@@ -242,10 +239,12 @@
 
 
 
-/* Active section: 2px purple underline only, no background */
+/* Keep the current section distinct in both themes. */
 .site-header .nav__button.has-current,
 .site-header .nav__link[aria-current="page"] {
   color: var(--hdr-text-active);
+  background: var(--hdr-active-bg);
+  box-shadow: inset 0 0 0 1px var(--hdr-active-border);
 }
 
 
@@ -411,8 +410,8 @@
   border: 1px solid var(--mega-border);
   border-radius: 0 0 16px 16px;
   /* Solid opaque background â€” no ghosting through transparent bg */
-  background: #111113;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
+  background: var(--hdr-panel-bg);
+  box-shadow: var(--hdr-shadow);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -1515,17 +1514,15 @@
 
 
 /* â”€â”€ Breakpoints â”€â”€ */
-@media (min-width: 1025px) {
+@media (min-width: 1080px) {
   
   .mobile-menu__toggle { display: none; }
 }
 
 
 
-/* â”€â”€ Mobile bar: 64px at 1024px and narrower â”€â”€ */
-@media (max-width: 1024px) {
-  
-  :root { --header-h: 64px; }
+/* â”€â”€ Mobile/tablet navigation below 1080px â”€â”€ */
+@media (max-width: 1079px) {
   
   .site-header .nav,
   .site-header .header-login { display: none; }
@@ -1543,9 +1540,7 @@
   
   .mega-overlay { display: none; }
   
-  .site-header {
-    height: 64px;
-  }
+  .site-header { height: 80px; }
   
   /* Ensure the menu button meets 44px tap target */
   .mobile-menu__toggle {
@@ -1558,23 +1553,6 @@
     width: 44px;
     height: 44px;
   }
-}
-
-@media (min-width: 1025px) and (max-width: 1100px) {
-  :root { --header-h: 64px; }
-
-  .site-header { height: 64px; }
-  .site-header .nav,
-  .site-header .header-login,
-  .site-header .header-start { display: none !important; }
-  .mobile-menu__toggle { display: inline-flex; }
-  .header-actions .mobile-menu__toggle {
-    display: inline-flex;
-    width: 44px;
-    height: 44px;
-  }
-  .header-actions { margin-left: auto; }
-  .navbar { justify-content: space-between; }
 }
 
 @media (max-width: 767px) {
@@ -1612,8 +1590,6 @@
     transition: none;
     animation: none;
   }
-
-  
 
   .mega {
     transform: translateY(0);
@@ -1884,3 +1860,243 @@ html.theme-light .nav-mega--demos .mega__desc {
     animation: none;
   }
 }
+
+
+  /* Shared header surfaces follow the active site theme. */
+  .site-header {
+    height: 80px;
+    background: var(--hdr-bg);
+    border-bottom-color: var(--hdr-border);
+    color: var(--hdr-text-strong);
+    box-shadow: none;
+  }
+
+  .site-header.is-scrolled {
+    height: 68px;
+    background: var(--hdr-bg);
+    border-bottom-color: var(--hdr-border);
+    box-shadow: var(--hdr-shadow);
+  }
+
+  .site-header .brand,
+  .site-header .nav__button,
+  .site-header .nav__link,
+  .site-header .header-login {
+    color: var(--hdr-text-strong);
+  }
+
+  .site-header .brand {
+    font-size: 20px;
+  }
+
+  .site-header .nav__button,
+  .site-header .nav__link {
+    color: var(--hdr-text);
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .site-header .header-login { font-size: 16px; }
+
+  .site-header .nav__item.is-open > .nav__button,
+  .site-header .nav__link:hover,
+  .site-header .nav__button:hover {
+    background: var(--hdr-hover);
+    color: var(--hdr-text-strong);
+  }
+
+  .site-header .header-start,
+  .site-header .header-start:link,
+  .site-header .header-start:visited {
+    background: var(--hdr-button-bg);
+    border-color: transparent;
+    box-shadow: var(--hdr-button-shadow);
+    color: #FFFFFF;
+  }
+
+  .site-header .header-start:hover,
+  .site-header .header-start:focus-visible {
+    background: var(--hdr-button-bg);
+    box-shadow: var(--hdr-button-shadow-hover);
+    color: #FFFFFF;
+  }
+
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    padding: 0;
+    border: 1px solid var(--hdr-toggle-border);
+    border-radius: 50%;
+    background: var(--hdr-toggle-bg);
+    color: var(--hdr-text-strong);
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .theme-toggle:hover {
+    background: var(--hdr-hover);
+  }
+
+  .theme-toggle svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .mega {
+    background: var(--hdr-panel-bg);
+    border-color: var(--hdr-panel-border);
+    box-shadow: var(--hdr-shadow);
+    color: var(--hdr-text-strong);
+  }
+
+  .mega__item {
+    color: var(--hdr-text);
+  }
+
+  .mega__item:hover,
+  .mega__item:focus-visible {
+    background: var(--hdr-hover);
+  }
+
+  .mega__title,
+  .mega__item[aria-current="page"] .mega__title {
+    color: var(--hdr-text-strong);
+  }
+
+  .mega__desc,
+  .mega__arrow {
+    color: var(--hdr-description);
+  }
+
+  .mega__icon {
+    background: var(--hdr-icon-bg);
+    color: var(--hdr-icon-color);
+  }
+
+  .mega__strip {
+    background: var(--hdr-panel-bg);
+    border-color: var(--hdr-panel-border);
+  }
+
+  .mega__strip-demo {
+    color: var(--hdr-text-strong);
+  }
+
+  .mega__strip-demo:hover,
+  .mega__strip-demo:focus-visible {
+    background: var(--hdr-hover);
+  }
+
+  .mega-overlay,
+  .mobile-overlay {
+    background: var(--hdr-overlay);
+  }
+
+  .mobile-menu {
+    background: var(--hdr-panel-bg);
+    color: var(--hdr-text-strong);
+  }
+
+  .mobile-menu__header {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--hdr-panel-border);
+    color: var(--hdr-text-strong);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .mobile-menu__group,
+  .mobile-menu__link,
+  .mobile-menu__panel-link {
+    border-color: var(--hdr-border);
+    color: var(--hdr-text);
+  }
+
+  .mobile-menu__group:hover,
+  .mobile-menu__link:hover,
+  .mobile-menu__panel-link:hover {
+    background: var(--hdr-hover);
+    color: var(--hdr-text-strong);
+  }
+
+  .mobile-menu__panel-link .drw__icon {
+    background: var(--hdr-icon-bg);
+    color: var(--hdr-icon-color);
+  }
+
+  .mobile-menu__panel-link small,
+  .mobile-menu__panel-link > .bi {
+    color: var(--hdr-description);
+  }
+
+  .mobile-menu__footer {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    border-top-color: var(--hdr-panel-border);
+    background: var(--hdr-panel-bg);
+  }
+
+  .mobile-menu__login {
+    border-color: var(--hdr-toggle-border);
+    color: var(--hdr-text-strong);
+  }
+
+  .mobile-menu__contact {
+    background: var(--hdr-button-bg);
+    box-shadow: var(--hdr-button-shadow);
+    color: #FFFFFF;
+  }
+
+  .mobile-menu__contact:hover {
+    background: var(--hdr-button-bg);
+    box-shadow: var(--hdr-button-shadow-hover);
+  }
+
+  .mobile-menu a:focus-visible,
+  .mobile-menu button:focus-visible,
+  .site-header a:focus-visible,
+  .site-header button:focus-visible {
+    outline-color: var(--hdr-icon-color);
+  }
+
+  #nav-scroll-sentinel {
+    height: 1px;
+    pointer-events: none;
+  }
+
+  .subnav {
+    border-bottom-color: var(--hdr-border);
+    background: var(--hdr-bg);
+  }
+
+  .subnav__title,
+  .subnav__links a:hover,
+  .subnav__links a[aria-current="location"] {
+    color: var(--hdr-text-strong);
+  }
+
+  .subnav__links a {
+    color: var(--hdr-text);
+  }
+
+  @media (min-width: 1080px) {
+    .mobile-menu__toggle { display: none; }
+  }
+
+  @media (max-width: 1079px) {
+    .site-header { height: 80px; }
+    .site-header.is-scrolled { height: 68px; }
+    .site-header .nav,
+    .site-header .header-login,
+    .site-header .header-start { display: none !important; }
+    .mobile-menu__toggle { display: inline-flex; }
+    .navbar { justify-content: space-between; }
+    .site-header__inner { width: 100%; padding-inline: 16px; }
+  }

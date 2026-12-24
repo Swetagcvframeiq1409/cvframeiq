@@ -4,7 +4,7 @@ html.js-motion { overflow-x: clip; }
 
 
 
-#site-header .is-scrolled, .site-header.is-scrolled { background: #121212 !important; box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+#site-header .is-scrolled, .site-header.is-scrolled { background: var(--hdr-bg) !important; box-shadow: var(--hdr-shadow); }
 
 
 
