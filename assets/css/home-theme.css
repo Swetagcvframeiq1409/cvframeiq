@@ -98,7 +98,16 @@ html[data-theme="light"] body.frameiq-home #main-content .faq-item.is-open .faq-
   color: #fff;
 }
 
-html[data-theme="light"] body.frameiq-home #main-content .roi-results :is(p, span, a) {
+html[data-theme="light"] body.frameiq-home #main-content .roi-results :is(p, span) {
+  color: #fff;
+}
+
+html[data-theme="light"] body.frameiq-home #main-content .roi-results .roi-cta {
+  background: #fff;
+  color: #4C1D95;
+}
+
+html[data-theme="light"] body.frameiq-home .footer-cta :is(.footer-cta__eyebrow, .footer-cta__sub) {
   color: #fff;
 }
 

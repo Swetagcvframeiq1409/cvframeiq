@@ -48,6 +48,24 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+html[data-theme="light"] body {
+  background-color: #F7F5FF;
+  color: #14102B;
+  color-scheme: light;
+}
+
+html[data-theme="light"] {
+  background: #F7F5FF;
+  color: #14102B;
+  color-scheme: light;
+}
+
+html[data-theme="light"] body::before {
+  background-image:
+    linear-gradient(rgba(109,40,217,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(109,40,217,0.035) 1px, transparent 1px);
+}
+
 
 
 

@@ -29,11 +29,11 @@
 
 
 /* 2. section rhythm: more air, hairline between sections */
-#main-content > section:not(.hero):not([class*="story"]):not([class*="stack"]):not([class*="bento"]){padding-block:var(--gk-pad)}
+#main-content:not(.ct-contact) > section:not(.hero):not([class*="story"]):not([class*="stack"]):not([class*="bento"]){padding-block:var(--gk-pad)}
 
 
 
-#main-content > section + section{border-top:1px solid var(--gk-line)}
+#main-content:not(.ct-contact) > section + section{border-top:1px solid var(--gk-line)}
 
 
 
@@ -91,5 +91,5 @@
 
 /* 9. sticky page sub-nav (chip bars) get a frosted look */
 #main-content [class*="subnav"],#main-content [class*="chip-bar"]{backdrop-filter:blur(14px)}
-@media(max-width:700px){#main-content > section:not(.hero){padding-block:64px}}
+@media(max-width:700px){#main-content:not(.ct-contact) > section:not(.hero){padding-block:64px}}
 @media(prefers-reduced-motion:reduce){.gk-r{opacity:1;transform:none;transition:none}}

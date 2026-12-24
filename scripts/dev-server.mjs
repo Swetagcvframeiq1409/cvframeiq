@@ -24,7 +24,6 @@ const routeMap = {
   '/gear': 'pages/gear.html',
   '/gear-product': 'pages/gear-product.html',
   '/glossary': 'pages/glossary.html',
-  '/hardware': 'pages/hardware/gear.html',
   '/hardware/edge-starter-kit': 'pages/hardware/edge-starter-kit.html',
   '/hardware/smart-factory-kit': 'pages/hardware/smart-factory-kit.html',
   '/how-we-work': 'pages/how-we-work.html',
@@ -45,6 +44,12 @@ const routeMap = {
   '/team': 'pages/team.html',
   '/terms': 'pages/terms.html',
   '/404': '404.html'
+};
+
+const legacyRedirects = {
+  '/hardware': '/pages/gear.html',
+  '/hardware/gear': '/pages/gear.html',
+  '/pages/hardware/gear': '/pages/gear.html'
 };
 
 const mimeTypes = {
@@ -93,6 +98,17 @@ function resolveFile(requestPath) {
 const server = http.createServer(async (req, res) => {
   const requestPath = req.url || '/';
   const pathname = normalizeUrl(requestPath);
+  const redirect = legacyRedirects[pathname.replace(/\.html$/, '')];
+  if (redirect) {
+    const query = new URL(requestPath, 'http://127.0.0.1').search;
+    res.writeHead(301, {
+      'Location': `${redirect}${query}`,
+      'Cache-Control': 'no-store'
+    });
+    res.end();
+    console.log(`301 ${pathname} -> ${redirect}`);
+    return;
+  }
   const file = resolveFile(pathname);
   try {
     await fs.access(file);

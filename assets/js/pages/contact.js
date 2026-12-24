@@ -1,28 +1,29 @@
 (() => {
   'use strict';
 
-  const WHATSAPP_URL = '';
-  const CALENDAR_URL = '';
-
   const COMPANY_FACTS = {
     entity: 'FrameIQ AI',
-    registrationLabel: window.SITE_CONTACT.registration.label,
     registrationValue: window.SITE_CONTACT.registration.value,
     incorporated: 'June 2025',
-    location: window.SITE_CONTACT.location,
-    hours: window.SITE_CONTACT.hours,
-    phone: window.SITE_CONTACT.phone,
+    location: 'Panvel, Maharashtra, IN',
   };
 
-  const SECTORS = Object.fromEntries((Array.isArray(window.SECTORS) ? window.SECTORS : []).map((sector) => [
-    sector.slug,
-    {
-      label: sector.name,
-      placeholder: `Tell us what you would like to discuss for ${sector.name}.`,
-      hint: `Share the environment, visual inputs and use case you would like to discuss for ${sector.name}.`
-    }
-  ]));
-  Object.assign(SECTORS, {
+  const SECTORS = {
+    manufacturing: {
+      label: 'Industry / Manufacturing',
+      placeholder: 'Tell us what you would like to discuss for Industry / Manufacturing.',
+      hint: 'Share the environment, visual inputs and use case you would like to discuss for Industry / Manufacturing.'
+    },
+    agriculture: {
+      label: 'Smart Agriculture',
+      placeholder: 'Tell us what you would like to discuss for Smart Agriculture.',
+      hint: 'Share the environment, visual inputs and use case you would like to discuss for Smart Agriculture.'
+    },
+    'security-surveillance': {
+      label: 'Security & Surveillance',
+      placeholder: 'Tell us what you would like to discuss for Security & Surveillance.',
+      hint: 'Share the environment, visual inputs and use case you would like to discuss for Security & Surveillance.'
+    },
     agents: {
       label: 'AI Vision Agents',
       placeholder: 'Tell us about the workflow you want to automate and the systems involved.',
@@ -33,7 +34,7 @@
       placeholder: 'Tell us what you would like to discuss, ask, or explore with FrameIQ.',
       hint: 'Share enough context for us to route your enquiry to the right person.'
     }
-  });
+  };
 
   const BUDGETS = [
     'Under ₹5,00,000',
@@ -52,6 +53,7 @@
 
   const form = document.querySelector('#contact-form');
   if (!form) return;
+  const sectorInput = form.querySelector('#selected-sector');
 
   const stepPanels = Array.from(form.querySelectorAll('.ct-step-panel'));
   const stepIndicators = Array.from(document.querySelectorAll('[data-step-indicator]'));
@@ -87,50 +89,17 @@
     }
   }
 
-  function getSectorInput(value) {
-    return form.querySelector(`input[name="sector"][value="${value}"]`);
-  }
-
-  function addSectorChoices() {
-    const grid = form.querySelector('.ct-sector-grid');
-    if (!grid || !Array.isArray(window.SECTORS)) return;
-    window.SECTORS.forEach((sector) => {
-      if (getSectorInput(sector.slug)) return;
-      const label = document.createElement('label');
-      label.className = `ct-sector-option ct-sector-option--${sector.slug}`;
-      label.htmlFor = `sector-${sector.slug}`;
-      const radio = document.createElement('input');
-      radio.id = `sector-${sector.slug}`;
-      radio.type = 'radio';
-      radio.name = 'sector';
-      radio.value = sector.slug;
-      const tile = document.createElement('span');
-      tile.className = 'ct-sector-option__tile';
-      tile.setAttribute('aria-hidden', 'true');
-      const sectorIcon = document.createElement('i');
-      sectorIcon.className = window.iconClass(sector.icon);
-      sectorIcon.setAttribute('aria-hidden', 'true');
-      tile.appendChild(sectorIcon);
-      const content = document.createElement('span');
-      content.className = 'ct-sector-option__content';
-      const title = document.createElement('span');
-      title.className = 'ct-sector-option__title';
-      title.textContent = sector.name;
-      const description = document.createElement('span');
-      description.className = 'ct-sector-option__desc';
-      description.textContent = 'Discuss computer vision use cases for this sector';
-      content.append(title, description);
-      const chevron = document.createElement('span');
-      chevron.className = 'ct-sector-option__chevron';
-      chevron.setAttribute('aria-hidden', 'true');
-      chevron.textContent = '›';
-      label.append(radio, tile, content, chevron);
-      grid.insertBefore(label, grid.querySelector('.ct-sector-option--agents'));
-    });
-  }
-
   function getSelectedSector() {
-    return form.querySelector('input[name="sector"]:checked')?.value || '';
+    return sectorInput?.value || '';
+  }
+
+  function setSelectedSector(value) {
+    if (!sectorInput || !Object.prototype.hasOwnProperty.call(SECTORS, value)) return false;
+    sectorInput.value = value;
+    form.querySelectorAll('[data-sector-choice]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.sectorChoice === value));
+    });
+    return true;
   }
 
   function goToStep(stepNumber, options = {}) {
@@ -368,7 +337,16 @@
       }
     });
     if (typeof draft.cameraCount === 'string') form.elements.namedItem('cameraCount').value = draft.cameraCount;
-    if (SECTORS[draft.sector]) getSectorInput(draft.sector).checked = true;
+    const savedSector = typeof draft.sector === 'string' ? draft.sector : '';
+    if (!setSelectedSector(savedSector) && savedSector) {
+      const legacySector = Array.isArray(window.SECTORS)
+        ? window.SECTORS.find((sector) => sector.slug === savedSector)
+        : null;
+      if (legacySector) {
+        setSelectedSector('general');
+        if (projectDetails && !projectDetails.value.trim()) projectDetails.value = `Sector: ${legacySector.name}\nUse case: `;
+      }
+    }
     if (BUDGETS.includes(draft.budget)) setChoice('budget', draft.budget);
     if (['As soon as possible', 'Within 1 month', '1 to 3 months', 'Just exploring'].includes(draft.timeline)) setChoice('timeline', draft.timeline);
     if (['Email', 'Phone', 'WhatsApp'].includes(draft.preferredContact)) setChoice('contactMethod', draft.preferredContact);
@@ -382,23 +360,6 @@
       const fact = COMPANY_FACTS[element.dataset.fact];
       if (fact) element.textContent = fact;
     });
-    const schemaScript = document.querySelector('#organization-jsonld');
-    if (schemaScript) {
-      const schema = JSON.parse(schemaScript.textContent);
-      Object.assign(schema.mainEntity, {
-        telephone: window.SITE_CONTACT.phone,
-        email: window.SITE_CONTACT.email,
-        openingHours: 'Mo-Fr 09:00-18:00',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: 'Panvel',
-          addressLocality: 'Panvel',
-          addressRegion: 'Maharashtra',
-          addressCountry: 'IN'
-        }
-      });
-      schemaScript.textContent = JSON.stringify(schema);
-    }
 
     function isHttpsUrl(value) {
       if (typeof value !== 'string' || !value.trim()) return false;
@@ -409,45 +370,29 @@
       }
     }
 
-    function renderOptionalContactLinks() {
-      const host = document.querySelector('[data-contact-actions]');
-      if (!host) return;
-
-      const links = [
-        { href: WHATSAPP_URL, label: 'Chat on WhatsApp' },
-        { href: CALENDAR_URL, label: 'Book a call' }
-      ].filter((item) => isHttpsUrl(item.href));
-
-      host.replaceChildren(...links.map((item) => {
-        const link = document.createElement('a');
-        link.className = 'ct-side-action';
-        link.href = item.href;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = item.label;
-        return link;
-      }));
-
-      const talkStrip = host.closest('.ct-talk-strip');
-      if (talkStrip) {
-        talkStrip.hidden = links.length === 0;
-        talkStrip.style.display = links.length ? '' : 'none';
-      }
-    }
-
     function renderContactSocials() {
       const host = document.querySelector('[data-contact-socials]');
       if (!host) return;
 
+      const order = ['LinkedIn', 'Twitter', 'GitHub'];
       const socials = Array.isArray(window.FOOTER_SOCIALS) ? window.FOOTER_SOCIALS : [];
-      const links = socials.filter((item) => item && window.ICONS[item.icon] && isHttpsUrl(item.href));
+      const links = socials
+        .filter((item) => item && window.ICONS[item.icon] && isHttpsUrl(item.href))
+        .sort((first, second) => order.indexOf(first.label) - order.indexOf(second.label));
+      const contactLinks = [...links, {
+        href: `mailto:${window.SITE_CONTACT.email}`,
+        label: 'Email',
+        icon: 'email'
+      }];
 
-      host.replaceChildren(...links.map((item) => {
+      host.replaceChildren(...contactLinks.map((item) => {
         const link = document.createElement('a');
         link.href = item.href;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.setAttribute('aria-label', `FrameIQ on ${item.label} (opens in a new tab)`);
+        if (isHttpsUrl(item.href)) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+        link.setAttribute('aria-label', `FrameIQ on ${item.label}${isHttpsUrl(item.href) ? ' (opens in a new tab)' : ''}`);
 
         const icon = document.createElement('span');
         icon.className = 'ct-social-grid__icon';
@@ -462,27 +407,8 @@
         link.append(icon, label);
         return link;
       }));
-
-      const socialCard = host.closest('.ct-sidebar-card');
-      if (socialCard) {
-        socialCard.hidden = links.length === 0;
-        socialCard.style.display = links.length ? '' : 'none';
-      }
     }
 
-    const faqScript = document.querySelector('#faq-jsonld');
-    if (faqScript) {
-      const faqSchema = JSON.parse(faqScript.textContent);
-      const responseQuestion = faqSchema.mainEntity.find((entry) => entry.name === 'How fast do you respond?');
-      if (responseQuestion) {
-        responseQuestion.acceptedAnswer.text = `Response times have not been confirmed. Contact FrameIQ at ${window.SITE_CONTACT.email} or ${window.SITE_CONTACT.phone} during ${window.SITE_CONTACT.hours}.`;
-        faqScript.textContent = JSON.stringify(faqSchema);
-      }
-    }
-    const responseFaq = [...document.querySelectorAll('.ct-accordion-item')].find((item) => item.querySelector('.ct-accordion-trigger')?.textContent.includes('How fast do you respond?'));
-    const responseAnswer = responseFaq?.querySelector('.ct-accordion-panel p');
-    if (responseAnswer) responseAnswer.textContent = `Response times have not been confirmed. Contact FrameIQ at ${window.SITE_CONTACT.email} or ${window.SITE_CONTACT.phone} during ${window.SITE_CONTACT.hours}.`;
-    renderOptionalContactLinks();
     renderContactSocials();
   }
 
@@ -508,6 +434,7 @@
   function showFormNotice(message, { emailLink = false, isError = false } = {}) {
     if (!formMessage) return;
     formMessage.classList.remove('sr-only');
+    formMessage.classList.add('ct-form-message');
     formMessage.classList.toggle('ct-form-message--error', isError);
     formMessage.replaceChildren();
     const text = document.createElement('p');
@@ -620,7 +547,6 @@
 
   function initializeForm() {
     setCompanyFacts();
-    addSectorChoices();
     restoreDraft();
     goToStep(1, { focus: false });
     updateSummary();
@@ -631,8 +557,10 @@
       ? window.SECTORS.find((sector) => sector.slug === querySector)
       : null;
     if (selectedSector) {
-      const radio = getSectorInput(selectedSector.slug);
-      if (radio) radio.checked = true;
+      const choice = Object.prototype.hasOwnProperty.call(SECTORS, selectedSector.slug)
+        ? selectedSector.slug
+        : 'general';
+      setSelectedSector(choice);
       if (projectDetails) {
         projectDetails.value = `Sector: ${selectedSector.name}\nUse case: `;
         if (characterCount) characterCount.textContent = `${projectDetails.value.length} / 1000`;
@@ -643,8 +571,7 @@
     }
     const gearEnquiry = new URLSearchParams(window.location.search).get('gearEnquiry');
     if (gearEnquiry && projectDetails) {
-      const generalSector = getSectorInput('general');
-      if (generalSector) generalSector.checked = true;
+      setSelectedSector('general');
       projectDetails.value = gearEnquiry.slice(0, 1000);
       if (characterCount) characterCount.textContent = `${projectDetails.value.length} / 1000`;
       updateSectorPrompt();
@@ -658,8 +585,7 @@
       : null;
     if (selectedProduct && projectDetails) {
       if (!selectedSector) {
-        const generalSector = getSectorInput('general');
-        if (generalSector) generalSector.checked = true;
+        setSelectedSector('general');
       }
       projectDetails.value = selectedSector
         ? `I'm interested in: ${selectedProduct.name}\nSector: ${selectedSector.name}`
@@ -671,8 +597,7 @@
       projectDetails.focus();
     }
     if (params.get('interest') === 'hardware' && projectDetails) {
-      const generalSector = getSectorInput('general');
-      if (generalSector) generalSector.checked = true;
+      setSelectedSector('general');
       const hardwareProducts = new Map((window.HARDWARE || []).map((product) => [product.id, product]));
       const requestedIds = [
         ...(params.get('products') || '').split(','),
@@ -693,8 +618,7 @@
     const queryTopic = new URLSearchParams(window.location.search).get('topic');
     if (queryTopic === 'research' && projectDetails && !projectDetails.value.trim()) {
       if (!getSelectedSector()) {
-        const generalSector = getSectorInput('general');
-        if (generalSector) generalSector.checked = true;
+        setSelectedSector('general');
       }
       projectDetails.value = "I'd like to discuss: Computer vision research";
       if (characterCount) characterCount.textContent = `${projectDetails.value.length} / 1000`;
@@ -707,12 +631,6 @@
     form.addEventListener('change', (event) => {
       const target = event.target;
       if (!(target instanceof HTMLElement)) return;
-      if (target.matches('input[name="sector"]')) {
-        updateSectorPrompt();
-        updateSummary();
-        saveDraft();
-        scheduleSectorStep();
-      }
       if (target.matches('select')) saveDraft();
     });
 
@@ -746,10 +664,13 @@
       }
       button.addEventListener('click', () => setChoice(button.dataset.choice, button.dataset.value));
     });
-    document.querySelectorAll('.ct-sector-option').forEach((option) => {
-      option.addEventListener('click', () => {
-        const radio = option.querySelector('input[name="sector"]');
-        if (radio?.checked) scheduleSectorStep();
+    document.querySelectorAll('[data-sector-choice]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (!setSelectedSector(button.dataset.sectorChoice)) return;
+        updateSectorPrompt();
+        updateSummary();
+        saveDraft();
+        scheduleSectorStep();
       });
     });
 
@@ -769,9 +690,7 @@
 
     document.querySelectorAll('[data-sector].ct-sidebar-row').forEach((button) => {
       button.addEventListener('click', () => {
-        const radio = getSectorInput(button.dataset.sector);
-        if (!radio) return;
-        radio.checked = true;
+        if (!setSelectedSector(button.dataset.sector)) return;
         updateSectorPrompt();
         updateSummary();
         saveDraft();
@@ -780,24 +699,8 @@
       });
     });
 
-    document.querySelectorAll('[data-copy], [data-company-phone-copy]').forEach((button) => {
+    document.querySelectorAll('[data-copy]').forEach((button) => {
       button.addEventListener('click', () => copyText(button.dataset.copy));
-    });
-
-    document.querySelectorAll('.ct-side-action[aria-disabled="true"]').forEach((button) => {
-      button.addEventListener('click', (event) => event.preventDefault());
-    });
-
-    document.querySelectorAll('.ct-accordion-trigger').forEach((button) => {
-      const panel = button.closest('.ct-accordion-item')?.querySelector('.ct-accordion-panel');
-      if (panel) panel.hidden = !button.getAttribute('aria-expanded').includes('true');
-      button.addEventListener('click', () => {
-        const item = button.closest('.ct-accordion-item');
-        const open = button.getAttribute('aria-expanded') !== 'true';
-        button.setAttribute('aria-expanded', String(open));
-        item?.classList.toggle('is-open', open);
-        if (panel) panel.hidden = !open;
-      });
     });
 
     const contactMethodButtons = Array.from(document.querySelectorAll('[data-choice="contactMethod"]'));
@@ -811,20 +714,6 @@
         next.click();
     });
 
-    let pointerFramePending = false;
-    let pointerPosition = null;
-    document.addEventListener('pointermove', (event) => {
-      if (event.pointerType === 'touch' || REDUCED_MOTION.matches) return;
-      if (window.innerWidth < 1024) return;
-      pointerPosition = { x: event.clientX, y: event.clientY };
-      if (pointerFramePending) return;
-      pointerFramePending = true;
-      window.requestAnimationFrame(() => {
-        document.documentElement.style.setProperty('--ct-pointer-x', `${pointerPosition.x}px`);
-        document.documentElement.style.setProperty('--ct-pointer-y', `${pointerPosition.y}px`);
-        pointerFramePending = false;
-      });
-    }, { passive: true });
   }
 
   initializeForm();

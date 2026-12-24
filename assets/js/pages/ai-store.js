@@ -1,21 +1,78 @@
 (() => {
   'use strict';
 
+  /* ── Product data ── */
   const allProducts = Array.isArray(window.AI_PRODUCTS) ? window.AI_PRODUCTS : [];
   const products = allProducts.filter(p => p.status !== 'demo scene only');
 
-  const sceneBySlug = {
-    'ppe-compliance-monitor':            { hash: 'ppe',     label: 'PPE' },
-    'pcb-inspection':                    { hash: 'pcb',     label: 'PCB inspection' },
-    'crop-disease-detection':            { hash: 'crop',    label: 'Crop disease' },
-    'traffic-violation-detection-system':{ hash: 'traffic', label: 'Traffic' }
+  /* ── Illustration data (product slug → config) ── */
+  const ILLUS = {
+    'traffic-violation-detection-system': {
+      cssVar: '--as-box-traffic',
+      label: 'no helmet',
+      category: 'Traffic',
+      scene: 'M10 160H310M30 176h40M130 176h40M230 176h40M120 130a20 20 0 1 0 .1 0M200 130a20 20 0 1 0 .1 0M120 150l30-35h30l20 35M160 115l-8-40M152 75l28 20M152 55a11 11 0 1 0 .1 0',
+      box:   'M128 36h48v36h-48z'
+    },
+    'ppe-compliance-monitor': {
+      cssVar: '--as-box-ppe',
+      label: 'helmet · vest',
+      category: 'Safety',
+      scene: 'M160 66a14 14 0 1 0 .1 0M135 160v-55q25-22 50 0v55M135 115l-22 32M185 115l22 32M144 62q16-28 32 0zM148 98l12 40 12-40',
+      box:   'M132 28h56v44h-56zM130 92h60v54h-60z'
+    },
+    'retail-analytics-system': {
+      cssVar: '--as-box-retail',
+      label: 'in / out',
+      category: 'Retail',
+      scene: 'M30 40h70v30H30zM220 40h70v30h-70zM30 110h70v30H30zM220 110h70v30h-70zM130 60a10 10 0 1 0 .1 0M118 110q12-42 24 0M180 90a10 10 0 1 0 .1 0M168 140q12-42 24 0',
+      box:   'M110 50h40v66h-40zM160 80h40v66h-40z'
+    },
+    'restricted-zone-intrusion-alert': {
+      cssVar: '--as-box-zone',
+      label: 'in restricted zone',
+      category: 'Safety',
+      scene: 'M20 160H300M70 160l40-80h120l50 80M185 70a10 10 0 1 0 .1 0M185 90v35M185 125l-14 28M185 125l14 28M170 105h30',
+      box:   'M157 52h56v110h-56z'
+    },
+    'product-defect-detection': {
+      cssVar: '--as-box-defect',
+      label: 'defect',
+      category: 'Industry',
+      scene: 'M70 45h180v100H70zM90 65h40v25H90zM190 110h40v20h-40zM90 120h50M140 65h35v35M200 65h30M95 45v-12M130 45v-12M165 45v-12M200 45v-12',
+      box:   'M152 92h38v34h-38zM163 102l16 14'
+    },
+    'patient-fall-detection': {
+      cssVar: '--as-box-fall',
+      label: 'fall',
+      category: 'Health',
+      scene: 'M20 150H300M90 130a13 13 0 1 0 .1 0M103 137l55 6M158 143l40-22 30 27M158 143l45 5 42 0M120 139l15-30M40 150V90h40',
+      box:   'M70 100h185v58H70z'
+    },
+    'crop-disease-detection': {
+      cssVar: '--as-box-crop',
+      label: 'leaf spot',
+      category: 'Agriculture',
+      scene: 'M70 100q70-85 180-20q-70 85-180 20zM70 100q90-12 180-20M120 93l20-25M160 89l25-24M135 93l25 24M180 86l30 18',
+      box:   'M150 98h34v26h-34zM196 62h28v22h-28z'
+    },
+    'shelf-stock-monitoring': {
+      cssVar: '--as-box-shelf',
+      label: 'empty shelf',
+      category: 'Retail',
+      scene: 'M40 30v135M280 30v135M40 75h240M40 125h240M55 45h22v30H55zM85 40h22v35H85zM115 50h22v25h-22zM55 95h22v30H55zM85 95h22v30H85zM225 95h22v30h-22zM255 100h18v25h-18z',
+      box:   'M130 86h80v39h-80z'
+    }
   };
 
-  const categoryOrder = ['Safety','Retail','Traffic','Health','Industry','Agriculture'];
-  const categorySlugs = new Map(categoryOrder.map(c => [c.toLowerCase(), c]));
+  /* Read a CSS variable from the page element */
+  const pageEl = document.querySelector('.ais-page');
+  function cssVar(name) {
+    return getComputedStyle(pageEl).getPropertyValue(name).trim();
+  }
 
-  // Icon map per product icon key
-  const iconMap = {
+  /* ── Icon map ── */
+  const ICON_MAP = {
     traffic:    'cone-striped',
     shield:     'shield-check',
     retail:     'shop',
@@ -25,463 +82,225 @@
     circuit:    'cpu'
   };
 
-  // Sector icon map
-  const sectorIconMap = {
-    bank:       'bank',
-    airplane:   'airplane',
-    hospital:   'hospital',
-    factory:    'tools',
-    security:   'shield-check',
-    city:       'buildings',
-    retail:     'shop',
-    agriculture:'leaf',
-    ticket:     'ticket'
-  };
+  /* ── Category order ── */
+  const CAT_ORDER = ['All','Safety','Retail','Traffic','Health','Industry','Agriculture'];
 
-  const grid          = document.querySelector('#ais-product-grid');
-  const chipsHost     = document.querySelector('#ais-filter-chips');
-  const searchInput   = document.querySelector('#ais-search');
-  const resultCount   = document.querySelector('#ais-result-count');
-  const productTotal  = document.querySelector('#ais-product-total');
-  const emptyState    = document.querySelector('#ais-empty');
-  const dialog        = document.querySelector('#ais-detail-dialog');
-  const dialogClose   = document.querySelector('#ais-dialog-close');
-  const dialogTitle   = document.querySelector('#ais-dialog-title');
-  const dialogCat     = document.querySelector('#ais-dialog-category');
-  const dialogSummary = document.querySelector('#ais-dialog-summary');
-  const dialogCaps    = document.querySelector('#ais-dialog-capabilities');
-  const dialogEnquire = document.querySelector('#ais-dialog-enquire');
-  const playgroundLinks = document.querySelector('#ais-playground-links');
-  const sortSelect    = document.querySelector('#ais-sort');
-  const compareDialog = document.querySelector('#ais-compare-dialog');
-  const compareContent= document.querySelector('#ais-compare-content');
-  const compareOpen   = document.querySelector('#ais-compare-open');
-  const compareCount  = document.querySelector('#ais-compare-count');
-  const compareStatus = document.querySelector('#ais-compare-status');
-  const tray          = document.querySelector('#ais-tray');
-  const trayCount     = document.querySelector('#ais-tray-count');
-  const sectorsGrid   = document.querySelector('#ais-sectors-grid');
+  /* ── DOM refs ── */
+  const filtersEl   = document.getElementById('as-filters');
+  const gridEl      = document.getElementById('as-grid');
+  const emptyEl     = document.getElementById('as-empty');
+  const countEl     = document.getElementById('as-result-count');
+  const heroSearch  = document.getElementById('as-hero-search');
+  const exploreBtn  = document.getElementById('as-search-explore');
+  const clearBtn    = document.getElementById('as-clear');
+  const barEl       = document.getElementById('as-enquiry-bar');
+  const barLabel    = document.getElementById('as-bar-label');
+  const barSend     = document.getElementById('as-bar-send');
+  const productCountEl = document.getElementById('as-product-count');
+  const catCountEl     = document.getElementById('as-cat-count');
 
-  if (!grid || !chipsHost || !searchInput || !resultCount || !emptyState || !dialog) return;
+  if (!filtersEl || !gridEl || !emptyEl || !countEl) return;
 
-  const compareSelection = new Set();
+  /* ── State ── */
   let activeCategory = 'All';
-  let lastTrigger = null;
-  let firstRender = true;
+  let searchQuery    = '';
+  const shortlist    = new Map(); // slug → name
 
-  // ── Reveal system ──────────────────────────────────────────────
-  function initReveal() {
-    const items = document.querySelectorAll('.ais-reveal');
-    if (!items.length) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.documentElement.classList.add('ais-motion-enabled');
-    if (reduced || !('IntersectionObserver' in window)) {
-      items.forEach(el => el.classList.add('is-visible'));
-      return;
-    }
-    items.forEach(el => {
-      const r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight) { el.classList.add('is-visible'); return; }
-    });
-    const obs = new IntersectionObserver((entries, o) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        o.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
-    items.forEach(el => {
-      if (!el.classList.contains('is-visible')) {
-        obs.observe(el);
-        setTimeout(() => { el.classList.add('is-visible'); obs.unobserve(el); }, 1200);
-      }
-    });
-  }
+  /* ── Computed counts ── */
+  const uniqueCats = new Set(products.map(p => p.category));
+  if (productCountEl) productCountEl.textContent = String(products.length);
+  if (catCountEl)     catCountEl.textContent     = String(uniqueCats.size);
 
-  // ── Sectors grid ───────────────────────────────────────────────
-  function buildSectors() {
-    if (!sectorsGrid || !Array.isArray(window.SECTORS)) return;
-    const sectors = window.SECTORS.filter(s => s.status !== 'hidden');
-    sectorsGrid.replaceChildren();
-    sectors.forEach(function (sector) {
-      if (!sector || typeof sector !== 'object') {
-        console.warn('AI Store: skipping non-object sector entry');
-        return;
-      }
-      if (!sector.name) {
-        console.warn('AI Store: sector missing "name" field, skipping:', sector.slug || '(no slug)');
-        return;
-      }
-      if (!sector.summary) {
-        console.warn('AI Store: sector missing "summary" field:', sector.name);
-      }
-      const iconClass = sectorIconMap[sector.icon] || 'building-gear';
-      const a = document.createElement('a');
-      a.className = 'ais-sector-card ais-reveal';
-      a.href = `sectors/${sector.slug}.html`;
-      a.innerHTML = `
-        <span class="ais-sector-icon" aria-hidden="true"><i class="bi bi-${iconClass}"></i></span>
-        <span class="ais-sector-copy">
-          <strong>${sector.name}</strong>
-          <span>${(sector.summary || '').slice(0, 60).replace(/\.$/, '')}...</span>
-        </span>
-        <i class="bi bi-arrow-right ais-sector-arrow" aria-hidden="true"></i>`;
-      sectorsGrid.appendChild(a);
-    });
-    // Re-observe new elements
-    initReveal();
-  }
-
-  // ── Filter chips ───────────────────────────────────────────────
-  function buildChips() {
-    const inData = new Set(products.map(p => p.category).filter(c => categorySlugs.has(c.toLowerCase())));
-    const cats = ['All', ...categoryOrder.filter(c => inData.has(c))];
-    chipsHost.replaceChildren();
-    cats.forEach(cat => {
+  /* ── Build filter pills ── */
+  function buildFilters() {
+    const available = CAT_ORDER.filter(c => c === 'All' || uniqueCats.has(c));
+    filtersEl.replaceChildren();
+    available.forEach(cat => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'ais-chip';
+      btn.className = 'as-filter-pill';
       btn.textContent = cat;
-      btn.dataset.category = cat;
-      btn.dataset.aisCategory = cat;
       btn.setAttribute('aria-pressed', String(cat === activeCategory));
-      btn.addEventListener('click', () => setCategory(cat, true));
-      chipsHost.appendChild(btn);
+      btn.addEventListener('click', () => {
+        activeCategory = cat;
+        filtersEl.querySelectorAll('.as-filter-pill').forEach(b =>
+          b.setAttribute('aria-pressed', String(b.textContent === activeCategory))
+        );
+        render();
+      });
+      filtersEl.appendChild(btn);
     });
   }
 
-  // Card builder ───────────────────────────────────────────────
-  function makeCard(product, idx) {
-    const article = document.createElement('article');
-    article.className = 'ais-card';
-    article.dataset.category = (product.category || '').toLowerCase();
-    article.style.transitionDelay = `${(idx % 9) * 60}ms`;
+  /* ── Build detection label chip (replaces SVG illustration) ── */
+  function buildIllus(product) {
+    const cfg = ILLUS[product.slug];
+    const wrap = document.createElement('div');
+    wrap.className = 'as-card-illus';
 
-    // Thumbnail — try product image, fall back to category image, then icon
-    const thumb = document.createElement('div');
-    thumb.className = 'ais-card-thumb';
-    thumb.dataset.category = (product.category || '').toLowerCase();
-    const iconName = iconMap[product.icon] || 'camera-video';
-    const catSlug = product.category.toLowerCase();
-    const imgEl = document.createElement('img');
-    imgEl.src = `../assets/img/products/store-${catSlug}.webp`;
-    imgEl.alt = `${product.category} category illustration`;
-    imgEl.width = 400;
-    imgEl.height = 250;
-    imgEl.loading = 'lazy';
-    imgEl.className = 'ais-card-thumb-img';
-    const thumbIcon = document.createElement('i');
-    thumbIcon.className = `bi bi-${iconName} ais-card-thumb-icon`;
-    thumbIcon.setAttribute('aria-hidden', 'true');
-    imgEl.addEventListener('error', () => {
-      imgEl.style.display = 'none';
-      thumbIcon.style.display = '';
-    });
-    imgEl.addEventListener('load', () => {
-      thumbIcon.style.display = 'none';
-    });
-    thumb.appendChild(imgEl);
-    thumb.appendChild(thumbIcon);
+    if (cfg) {
+      const boxColor = cssVar(cfg.cssVar);
+
+      // Category badge top-left
+      const badge = document.createElement('span');
+      badge.className = 'as-illus-badge';
+      badge.style.color = boxColor;
+      badge.textContent = cfg.category;
+      wrap.appendChild(badge);
+
+      // Centred detection label
+      const lbl = document.createElement('span');
+      lbl.className = 'as-illus-label as-illus-label--center';
+      lbl.style.setProperty('--lbl-color', boxColor);
+      lbl.textContent = cfg.label;
+      wrap.appendChild(lbl);
+    }
+
+    return wrap;
+  }
+
+  /* ── Build card ── */
+  function makeCard(product) {
+    const article = document.createElement('article');
+    article.className = 'as-card';
+
+    // Illustration
+    article.appendChild(buildIllus(product));
 
     // Body
     const body = document.createElement('div');
-    body.className = 'ais-card-body';
+    body.className = 'as-card-body';
 
-    // Category chip with icon
-    const cat = document.createElement('span');
-    cat.className = 'ais-card-cat';
-    cat.innerHTML = `<i class="bi bi-${iconName}" aria-hidden="true"></i>${product.category}`;
+    // Icon + name
+    const header = document.createElement('div');
+    header.className = 'as-card-header';
+    const iconEl = document.createElement('div');
+    iconEl.className = 'as-card-icon';
+    iconEl.setAttribute('aria-hidden', 'true');
+    const iconName = ICON_MAP[product.icon] || 'camera-video';
+    iconEl.innerHTML = `<i class="bi bi-${iconName}"></i>`;
+    const nameEl = document.createElement('h3');
+    nameEl.className = 'as-card-name';
+    nameEl.textContent = product.name;
+    header.append(iconEl, nameEl);
+    body.appendChild(header);
 
-    // Title
-    const title = document.createElement('h3');
-    title.textContent = product.name;
-
-    // Description with read-more toggle
+    // Description (full)
     const desc = document.createElement('p');
-    desc.className = 'ais-card-desc';
+    desc.className = 'as-card-desc';
     desc.textContent = product.summary;
-    if (product.summary && product.summary.length > 90) {
-      desc.title = product.summary;
-    }
+    body.appendChild(desc);
 
-    const readMore = document.createElement('button');
-    readMore.type = 'button';
-    readMore.className = 'ais-read-more';
-    readMore.textContent = 'Read more';
-    readMore.setAttribute('aria-expanded', 'false');
-    readMore.addEventListener('click', () => {
-      const expanded = desc.classList.toggle('is-expanded');
-      readMore.textContent = expanded ? 'Read less' : 'Read more';
-      readMore.setAttribute('aria-expanded', String(expanded));
-    });
-
-    // Bullets — first 3 only
-    const list = document.createElement('ul');
-    list.className = 'ais-card-caps';
-    product.capabilities.slice(0, 3).forEach(cap => {
-      const li = document.createElement('li');
-      li.textContent = cap;
-      list.appendChild(li);
-    });
-
-    // Actions: Enquire (primary), View (secondary), Compare (icon-only)
-    const actions = document.createElement('div');
-    actions.className = 'ais-card-actions';
-
-    const enquireLink = document.createElement('a');
-    enquireLink.className = 'ais-btn ais-btn--primary';
-    enquireLink.href = `contact.html?product=${encodeURIComponent(product.slug)}`;
-    enquireLink.innerHTML = `Enquire <i class="bi bi-arrow-right" aria-hidden="true"></i>`;
-
-    const viewBtn = document.createElement('button');
-    viewBtn.type = 'button';
-    viewBtn.className = 'ais-btn ais-btn--secondary';
-    viewBtn.textContent = 'View';
-    viewBtn.addEventListener('click', () => openDetails(product, viewBtn));
-
-    const compareBtn = document.createElement('button');
-    compareBtn.type = 'button';
-    compareBtn.className = 'ais-btn ais-btn--icon';
-    compareBtn.setAttribute('aria-label', `Add to comparison: ${product.name}`);
-    compareBtn.setAttribute('aria-pressed', String(compareSelection.has(product.slug)));
-    compareBtn.dataset.aisCompare = '';
-    compareBtn.innerHTML = `<i class="bi bi-arrow-left-right" aria-hidden="true"></i>`;
-    if (compareSelection.has(product.slug)) {
-      compareBtn.setAttribute('aria-pressed', 'true');
-      compareBtn.setAttribute('aria-label', `Remove from comparison: ${product.name}`);
-    }
-    compareBtn.addEventListener('click', () => {
-      if (compareSelection.has(product.slug)) {
-        compareSelection.delete(product.slug);
-        compareStatus.textContent = '';
-      } else if (compareSelection.size >= 3) {
-        compareStatus.textContent = 'Compare up to 3 products at a time.';
-        return;
-      } else {
-        compareSelection.add(product.slug);
-        compareStatus.textContent = '';
-      }
-      render();
-    });
-
-    actions.append(enquireLink, viewBtn, compareBtn);
-    body.append(cat, title, desc, readMore, list, actions);
-    article.append(thumb, body);
-    return article;
-  }
-
-  // ── Playground links ───────────────────────────────────────────
-  function renderPlaygroundLinks() {
-    if (!playgroundLinks) return;
-    playgroundLinks.replaceChildren();
-    allProducts.forEach(product => {
-      const scene = sceneBySlug[product.slug];
-      if (!scene) return;
-      const a = document.createElement('a');
-      a.className = 'ais-demo-link';
-      a.href = `playground.html#${scene.hash}`;
-      a.setAttribute('aria-label', `Try the ${scene.label} demo scene for ${product.name}`);
-      a.innerHTML = `
-        <span class="ais-demo-link-copy">
-          <strong>${scene.label}</strong>
-          <span>Try the demo scene</span>
-        </span>
-        <i class="bi bi-arrow-right" aria-hidden="true"></i>`;
-      playgroundLinks.appendChild(a);
-    });
-  }
-
-  // ── Render ─────────────────────────────────────────────────────
-  function matches(product, query) {
-    if (!query) return true;
-    return [product.name, product.summary, ...product.capabilities].join(' ').toLowerCase().includes(query);
-  }
-
-  function render() {
-    const query = searchInput.value.trim().toLowerCase();
-    let visible = products.filter(p =>
-      (activeCategory === 'All' || p.category === activeCategory) && matches(p, query)
-    );
-    if (sortSelect?.value === 'name-asc') visible.sort((a,b) => a.name.localeCompare(b.name));
-    if (sortSelect?.value === 'name-desc') visible.sort((a,b) => b.name.localeCompare(a.name));
-
-    // Fade out, swap, fade in
-    grid.style.opacity = '0';
-    grid.style.transition = 'opacity .15s ease';
-    setTimeout(() => {
-      grid.replaceChildren(...visible.map((p, i) => makeCard(p, i)));
-      grid.classList.toggle('is-list', document.querySelector('[data-ais-view="list"][aria-pressed="true"]') !== null);
-      grid.setAttribute('aria-busy', 'false');
-      grid.style.opacity = '';
-      grid.style.transition = '';
-      window.requestAnimationFrame(() => {
-        grid.querySelectorAll('.ais-card').forEach(c => c.classList.add('is-visible'));
-      });
-      if (firstRender) {
-        firstRender = false;
-        const hashCat = categorySlugs.get(window.location.hash.slice(1).toLowerCase());
-        if (hashCat) {
-          const catalog = document.querySelector('#catalog');
-          catalog?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-        }
-      }
-    }, 150);
-
-    resultCount.textContent = `Showing ${visible.length} of ${products.length} products`;
-    if (compareCount) compareCount.textContent = String(compareSelection.size);
-    if (trayCount) trayCount.textContent = String(compareSelection.size);
-    if (compareOpen) compareOpen.disabled = compareSelection.size < 2;
-    if (tray) tray.classList.toggle('is-visible', compareSelection.size > 0);
-    emptyState.hidden = visible.length > 0;
-  }
-
-  // ── Compare dialog ─────────────────────────────────────────────
-  function openComparison() {
-    const selected = products.filter(p => compareSelection.has(p.slug));
-    if (selected.length < 2) return;
-    const table = document.createElement('table');
-    table.className = 'ais-compare-table';
-    const head = document.createElement('thead');
-    const hRow = document.createElement('tr');
-    ['Product', ...selected.map(p => p.name)].forEach(label => {
-      const th = document.createElement('th');
-      th.scope = 'col';
-      th.textContent = label;
-      hRow.appendChild(th);
-    });
-    head.appendChild(hRow);
-    const body = document.createElement('tbody');
-    [
-      ['Category', p => p.category],
-      ['Summary',  p => p.summary],
-      ['Capabilities', p => p.capabilities.join('; ')]
-    ].forEach(([label, fn]) => {
-      const row = document.createElement('tr');
-      const th = document.createElement('th');
-      th.scope = 'row';
-      th.textContent = label;
-      row.appendChild(th);
-      selected.forEach(p => {
-        const td = document.createElement('td');
-        td.textContent = fn(p);
-        row.appendChild(td);
-      });
-      body.appendChild(row);
-    });
-    const eRow = document.createElement('tr');
-    const eTh = document.createElement('th');
-    eTh.scope = 'row';
-    eTh.textContent = 'Enquiry';
-    eRow.appendChild(eTh);
-    selected.forEach(p => {
-      const td = document.createElement('td');
-      const a = document.createElement('a');
-      a.href = `contact.html?product=${encodeURIComponent(p.slug)}`;
-      a.textContent = 'Enquire';
-      td.appendChild(a);
-      eRow.appendChild(td);
-    });
-    body.appendChild(eRow);
-    table.append(head, body);
-    compareContent.replaceChildren(table);
-    compareDialog.showModal();
-  }
-
-  // ── Category / hash ────────────────────────────────────────────
-  function setCategory(cat, updateHash, shouldRender = true) {
-    activeCategory = cat;
-    chipsHost.querySelectorAll('.ais-chip').forEach(chip => {
-      chip.setAttribute('aria-pressed', String(chip.dataset.category === activeCategory));
-    });
-    if (updateHash) {
-      const hash = cat === 'All' ? '' : `#${cat.toLowerCase()}`;
-      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${hash}`);
-    }
-    if (shouldRender) render();
-  }
-
-  function applyHashFilter(shouldRender = true) {
-    const slug = window.location.hash.slice(1).toLowerCase();
-    setCategory(categorySlugs.get(slug) || 'All', false, shouldRender);
-  }
-
-  // ── Detail dialog ──────────────────────────────────────────────
-  function openDetails(product, trigger) {
-    lastTrigger = trigger;
-    dialogTitle.textContent = product.name;
-    dialogCat.textContent = product.category;
-    dialogSummary.textContent = product.summary;
-    dialogCaps.replaceChildren();
+    // Bullets
+    const ul = document.createElement('ul');
+    ul.className = 'as-card-caps';
     product.capabilities.forEach(cap => {
       const li = document.createElement('li');
       li.textContent = cap;
-      dialogCaps.appendChild(li);
+      ul.appendChild(li);
     });
-    dialogEnquire.href = `contact.html?product=${encodeURIComponent(product.slug)}`;
-    dialog.showModal();
-    dialogClose.focus();
-    document.body.classList.add('ais-dialog-open');
+    body.appendChild(ul);
+
+    // Add to enquiry button
+    const enqBtn = document.createElement('button');
+    enqBtn.type = 'button';
+    enqBtn.className = 'as-btn as-card-enq';
+    const isAdded = shortlist.has(product.slug);
+    enqBtn.textContent = isAdded ? '✓ Added to enquiry' : 'Add to enquiry';
+    if (isAdded) enqBtn.classList.add('is-added');
+    enqBtn.setAttribute('aria-pressed', String(isAdded));
+    enqBtn.addEventListener('click', () => {
+      if (shortlist.has(product.slug)) {
+        shortlist.delete(product.slug);
+      } else {
+        shortlist.set(product.slug, product.name);
+      }
+      updateBar();
+      // Toggle this button without full re-render
+      const added = shortlist.has(product.slug);
+      enqBtn.textContent = added ? '✓ Added to enquiry' : 'Add to enquiry';
+      enqBtn.classList.toggle('is-added', added);
+      enqBtn.setAttribute('aria-pressed', String(added));
+    });
+    body.appendChild(enqBtn);
+
+    article.appendChild(body);
+    return article;
   }
 
-  function closeDetails() { if (dialog.open) dialog.close(); }
-
-  function handleDialogKeydown(e) {
-    if (e.key === 'Escape') { e.preventDefault(); closeDetails(); return; }
-    if (e.key !== 'Tab') return;
-    const focusable = Array.from(dialog.querySelectorAll('a[href], button:not([disabled])')).filter(el => el.getClientRects().length > 0);
-    if (!focusable.length) { e.preventDefault(); dialog.focus(); return; }
-    const first = focusable[0], last = focusable[focusable.length - 1];
-    if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  /* ── Update enquiry bar ── */
+  function updateBar() {
+    if (!barEl || !barLabel || !barSend) return;
+    const n = shortlist.size;
+    if (n === 0) {
+      barEl.hidden = true;
+      return;
+    }
+    barEl.hidden = false;
+    barLabel.textContent = `${n} product${n > 1 ? 's' : ''} shortlisted`;
+    const names = [...shortlist.values()].join('\n');
+    const subject = encodeURIComponent('Product enquiry');
+    const body = encodeURIComponent(names);
+    barSend.href = `mailto:official@cvframeiq.com?subject=${subject}&body=${body}`;
   }
 
-  // ── Event wiring ───────────────────────────────────────────────
-  searchInput.addEventListener('input', () => {
-    const url = new URL(window.location.href);
-    const q = searchInput.value.trim();
-    if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
-    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+  /* ── Filter + search ── */
+  function matches(p) {
+    const catOk = activeCategory === 'All' || p.category === activeCategory;
+    if (!catOk) return false;
+    if (!searchQuery) return true;
+    return [p.name, p.summary, ...p.capabilities]
+      .join(' ').toLowerCase().includes(searchQuery);
+  }
+
+  /* ── Render ── */
+  function render() {
+    const visible = products.filter(matches);
+    gridEl.replaceChildren(...visible.map(makeCard));
+    gridEl.setAttribute('aria-busy', 'false');
+    emptyEl.hidden = visible.length > 0;
+    countEl.textContent = `${visible.length} product${visible.length !== 1 ? 's' : ''}`;
+    updateBar();
+  }
+
+  /* ── Events ── */
+  heroSearch.addEventListener('input', () => {
+    searchQuery = heroSearch.value.trim().toLowerCase();
     render();
   });
-  sortSelect?.addEventListener('change', render);
-  document.querySelectorAll('[data-ais-view]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-ais-view]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-      render();
-    });
-  });
-  compareOpen?.addEventListener('click', openComparison);
-  document.querySelector('#ais-tray-compare')?.addEventListener('click', openComparison);
-  document.querySelector('#ais-compare-close')?.addEventListener('click', () => compareDialog?.close());
-  compareDialog?.querySelectorAll('[data-compare-close]').forEach(btn => btn.addEventListener('click', () => compareDialog.close()));
-  document.querySelector('#ais-clear-empty')?.addEventListener('click', () => {
-    searchInput.value = '';
-    setCategory('All', true);
-    searchInput.focus();
-  });
-  dialogClose?.addEventListener('click', closeDetails);
-  dialog.querySelectorAll('[data-close-dialog]').forEach(btn => btn.addEventListener('click', closeDetails));
-  dialog.addEventListener('click', e => { if (e.target === dialog) closeDetails(); });
-  dialog.addEventListener('keydown', handleDialogKeydown);
-  dialog.addEventListener('cancel', e => { e.preventDefault(); closeDetails(); });
-  dialog.addEventListener('close', () => {
-    document.body.classList.remove('ais-dialog-open');
-    lastTrigger?.focus();
-    lastTrigger = null;
-  });
-  window.addEventListener('hashchange', applyHashFilter);
-  window.addEventListener('popstate', () => {
-    searchInput.value = new URLSearchParams(window.location.search).get('q') || '';
-    applyHashFilter();
+
+  exploreBtn.addEventListener('click', () => {
+    searchQuery = heroSearch.value.trim().toLowerCase();
+    render();
+    const catalog = document.getElementById('catalog');
+    if (catalog) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      catalog.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    }
   });
 
-  // ── Init ───────────────────────────────────────────────────────
-  if (productTotal) productTotal.textContent = String(products.length);
-  searchInput.value = new URLSearchParams(window.location.search).get('q') || '';
-  buildChips();
-  buildSectors();
-  renderPlaygroundLinks();
-  applyHashFilter(false);
-  setTimeout(render, 180);
-  setTimeout(initReveal, 300);
+  heroSearch.addEventListener('keydown', e => {
+    if (e.key === 'Enter') exploreBtn.click();
+  });
+
+  clearBtn?.addEventListener('click', () => {
+    heroSearch.value = '';
+    searchQuery = '';
+    activeCategory = 'All';
+    filtersEl.querySelectorAll('.as-filter-pill').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.textContent === 'All'))
+    );
+    render();
+    heroSearch.focus();
+  });
+
+  /* ── Init ── */
+  buildFilters();
+  render();
+
+  /* Re-render SVG colours when theme toggles */
+  new MutationObserver(() => render()).observe(
+    document.documentElement,
+    { attributes: true, attributeFilter: ['data-theme'] }
+  );
 })();

@@ -273,8 +273,6 @@ body, [data-tone], [data-tone] :is(.card, .role-card, .pillar-card, .focus-card,
 
 
 
-.site-header.is-scrolled { backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,.08); }
-
 @media (prefers-reduced-motion: reduce) {
   
   

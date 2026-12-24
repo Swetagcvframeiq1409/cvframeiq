@@ -1,222 +1,201 @@
 (() => {
   'use strict';
 
-  /* ── helpers ─────────────────────────────────────────── */
-  const posts = Array.isArray(window.FRAMEIQ_BLOG_POSTS) ? window.FRAMEIQ_BLOG_POSTS : [];
-
-  /* Image map: slug -> { src, w, h, alt } */
-  const imgMap = {
-    'revolutionizing-traffic-management-with-ai': {
-      src: '../assets/img/revolutiontraffic.webp',
-      w: 1200, h: 800,
-      alt: 'AI-powered traffic management system monitoring city intersections'
+  /* ── Static article data ── */
+  const ARTICLES = [
+    {
+      slug:     'edge-vs-cloud-video-analytics',
+      category: 'Technology',
+      title:    "Edge vs Cloud Video Analytics: What's Right for You?",
+      desc:     'A comprehensive comparison of processing architectures to help you choose the best deployment strategy for your computer vision needs.',
+      author:   { initials: 'JW', name: 'James Wilson' },
+      date:     '1/28/2025',
+      readTime: '7 min read',
+      imgSrc:   '',
+      imgAlt:   'Edge and cloud AI video analytics architecture comparison',
+      href:     'blog-article.html?slug=edge-vs-cloud-video-analytics'
     },
-    'edge-vs-cloud-video-analytics': {
-      src: '../assets/img/edge-and-cloudai.webp',
-      w: 1200, h: 800,
-      alt: 'Edge and cloud AI video analytics architecture comparison'
+    {
+      slug:     'revolutionizing-traffic-management-with-ai',
+      category: 'Smart Cities',
+      title:    'Revolutionizing Traffic Management with AI',
+      desc:     'How computer vision is solving congestion, improving safety, and making cities smarter through real-time traffic analysis.',
+      author:   { initials: 'AT', name: 'Alex Thompson' },
+      date:     '2/1/2025',
+      readTime: '5 min read',
+      imgSrc:   '',
+      imgAlt:   'AI-powered traffic management system monitoring city intersections',
+      href:     'blog-article.html?slug=revolutionizing-traffic-management-with-ai'
     },
-    'ai-in-agriculture-monitoring-crops-from-above': {
-      src: '../assets/img/smartagriculture.webp',
-      w: 1200, h: 674,
-      alt: 'AI monitoring crops from above using drone imagery and deep learning'
+    {
+      slug:     'ai-in-agriculture-monitoring-crops-from-above',
+      category: 'Agriculture',
+      title:    'AI in Agriculture: Monitoring Crops from Above',
+      desc:     'Leveraging drone imagery and deep learning to optimize crop yields, detect diseases early, and automate farming operations.',
+      author:   { initials: 'PS', name: 'Priya Sharma' },
+      date:     '1/25/2025',
+      readTime: '6 min read',
+      imgSrc:   '',
+      imgAlt:   'AI monitoring crops from above using drone imagery and deep learning',
+      href:     'blog-article.html?slug=ai-in-agriculture-monitoring-crops-from-above'
     }
-  };
+  ];
 
-  /* Fallback for any post not in the map */
-  const fallbackImg = {
-    src: '../assets/img/agricultureai.webp',
-    w: 1200, h: 800,
-    alt: 'AI computer vision technology'
-  };
+  /* ── DOM refs ── */
+  const grid    = document.getElementById('bl-grid');
+  const emptyEl = document.getElementById('bl-empty');
+  const tabsEl  = document.getElementById('bl-tabs');
+  const clearBtn = document.getElementById('bl-clear');
 
-  const iconFor = (cat) => {
-    if (cat === 'Agriculture') return 'bi-flower1';
-    if (cat === 'Technology') return 'bi-cpu';
-    return 'bi-buildings';
-  };
+  if (!grid || !tabsEl) return;
 
-  const urlFor = (post) => `blog-article.html?slug=${encodeURIComponent(post.slug)}`;
+  /* ── State ── */
+  let activeCategory = 'All';
 
-  /* ── image figure (radius 20px, border, glow, object-fit cover) ── */
-  const makeFig = (post, isHero) => {
-    const img = imgMap[post.slug] || fallbackImg;
-    const fig = document.createElement('figure');
-    fig.className = 'rs-fig' + (isHero ? ' rs-fig--hero' : ' rs-fig--card');
-    if (isHero) {
-      fig.style.cssText = 'aspect-ratio:16/10;';
-    } else {
-      fig.style.cssText = 'aspect-ratio:16/10;';
+  /* ── Build image element; returns div with plain box if image missing ── */
+  function makeImgWrap(article, isFeatured) {
+    const wrap = document.createElement('div');
+    wrap.className = 'bl-card-img';
+
+    if (!article.imgSrc) {
+      wrap.classList.add('bl-card-img--empty');
+      wrap.setAttribute('role', 'img');
+      wrap.setAttribute('aria-label', article.imgAlt);
+      return wrap;
     }
 
-    const el = document.createElement('img');
-    el.src = img.src;
-    el.alt = img.alt;
-    el.width = img.w;
-    el.height = img.h;
-    el.decoding = 'async';
-    if (!isHero) el.loading = 'lazy';
-    el.className = 'rs-fig__img';
-    el.onerror = function () { this.dataset.failed = 'true'; };
-    fig.appendChild(el);
-    return fig;
-  };
+    const img = document.createElement('img');
+    img.src    = article.imgSrc;
+    img.alt    = article.imgAlt;
+    img.width  = 1200;
+    img.height = isFeatured ? 800 : 750;
+    img.decoding = 'async';
+    if (!isFeatured) img.loading = 'lazy';
 
-  /* ── featured card (55% media / 45% text, desktop) ─── */
-  const makeFeatured = (post) => {
-    const link = document.createElement('a');
-    link.className = 'rs-featured';
-    link.href = urlFor(post);
-    link.setAttribute('aria-label', `Featured: ${post.title}`);
-
-    link.appendChild(makeFig(post, true));
-
-    const body = document.createElement('div');
-    body.className = 'rs-featured__body';
-    body.innerHTML = `
-      <span class="rs-category">${post.category || ''}</span>
-      <h2 class="rs-featured__title">${post.title}</h2>
-      <p class="rs-featured__excerpt">${post.excerpt || 'Draft \u2014 pending content'}</p>
-      <div class="rs-featured__meta">
-        ${post.readTime ? `<span class="rs-meta">${post.readTime}</span>` : ''}
-        <span class="rs-status">Coming soon</span>
-      </div>
-      <span class="rs-link" aria-disabled="true" role="link" tabindex="-1">
-        Read article <i class="bi bi-arrow-right" aria-hidden="true"></i>
-      </span>`;
-    link.appendChild(body);
-    return link;
-  };
-
-  /* ── grid card ───────────────────────────────────────── */
-  const makeCard = (post, delay) => {
-    const link = document.createElement('a');
-    link.className = 'rs-card rs-reveal';
-    link.href = urlFor(post);
-    link.dataset.cat = post.category || '';
-    link.dataset.search = [post.title, post.category, post.excerpt, ...(post.tags || [])].join(' ');
-    if (delay) link.style.setProperty('--rs-delay', `${delay}ms`);
-
-    link.appendChild(makeFig(post, false));
-
-    const body = document.createElement('div');
-    body.className = 'rs-card__body';
-    body.innerHTML = `
-      <span class="rs-category">${post.category || ''}</span>
-      <h3 class="rs-card__title">${post.title}</h3>
-      <p class="rs-card__excerpt">${post.excerpt || 'Draft \u2014 pending content'}</p>
-      <div class="rs-card__foot">
-        ${post.readTime ? `<span class="rs-meta">${post.readTime}</span>` : ''}
-        <span class="rs-status">Coming soon</span>
-      </div>`;
-    link.appendChild(body);
-    return link;
-  };
-
-  /* ── boot ────────────────────────────────────────────── */
-  const root = document.getElementById('rs-blog');
-  if (!root || !posts.length) return;
-
-  /* featured */
-  const featuredEl = document.getElementById('rs-featured');
-  if (featuredEl) featuredEl.appendChild(makeFeatured(posts[0]));
-
-  /* grid — ALL posts */
-  const grid = document.getElementById('rs-grid');
-  if (grid) {
-    posts.forEach((post, i) => grid.appendChild(makeCard(post, i * 60)));
-  }
-
-  /* ── chip counts ─────────────────────────────────────── */
-  const chips = [...root.querySelectorAll('.rs-chip')];
-  const cards = [...(grid ? grid.querySelectorAll('.rs-card') : [])];
-
-  const countFor = (cat) => cat === 'All'
-    ? cards.length
-    : cards.filter((c) => c.dataset.cat === cat).length;
-
-  chips.forEach((chip) => {
-    const cat = chip.dataset.cat;
-    const n = countFor(cat);
-    chip.textContent = cat === 'All' ? `All ${n}` : `${cat} ${n}`;
-    chip.setAttribute('aria-pressed', chip.classList.contains('is-active') ? 'true' : 'false');
-  });
-
-  /* ── filter + search ─────────────────────────────────── */
-  const searchInput = document.getElementById('rs-search');
-  const countEl = document.getElementById('rs-count');
-  const emptyEl = document.getElementById('rs-empty');
-  const clearBtn = document.getElementById('rs-clear');
-
-  let activeCat = 'All';
-
-  /* restore hash on load */
-  const hashCat = decodeURIComponent(window.location.hash.slice(1)).toLowerCase();
-  if (hashCat) {
-    const match = chips.find((c) => c.dataset.cat.toLowerCase() === hashCat);
-    if (match) {
-      activeCat = match.dataset.cat;
-      chips.forEach((c) => {
-        const active = c === match;
-        c.classList.toggle('is-active', active);
-        c.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-    }
-  }
-
-  const render = () => {
-    const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
-    let visible = 0;
-
-    cards.forEach((card) => {
-      const catMatch = activeCat === 'All' || card.dataset.cat === activeCat;
-      const text = (card.dataset.search || card.textContent).toLowerCase();
-      const queryMatch = !query || query.split(/\s+/).filter(Boolean).every((w) => text.includes(w));
-      const show = catMatch && queryMatch;
-      card.hidden = !show;
-      if (show) visible += 1;
+    img.addEventListener('error', () => {
+      wrap.innerHTML = '';
+      wrap.classList.add('bl-card-img--empty');
+      const icon = document.createElement('i');
+      icon.className = 'bi bi-image';
+      icon.setAttribute('aria-hidden', 'true');
+      wrap.appendChild(icon);
     });
 
-    if (countEl) countEl.textContent = `${visible} ${visible === 1 ? 'article' : 'articles'}`;
-    if (emptyEl) emptyEl.hidden = visible !== 0;
-  };
+    wrap.appendChild(img);
+    return wrap;
+  }
 
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      activeCat = chip.dataset.cat;
-      chips.forEach((c) => {
-        const active = c === chip;
-        c.classList.toggle('is-active', active);
-        c.setAttribute('aria-pressed', active ? 'true' : 'false');
+  /* ── Build card body ── */
+  function makeBody(article, isFeatured) {
+    const body = document.createElement('div');
+    body.className = 'bl-card-body';
+
+    // Category pill
+    const pill = document.createElement('span');
+    pill.className = 'bl-pill';
+    pill.textContent = article.category;
+    body.appendChild(pill);
+
+    // Title
+    const h = document.createElement(isFeatured ? 'h2' : 'h3');
+    h.className = 'bl-card-title';
+    h.textContent = article.title;
+    body.appendChild(h);
+
+    // Description
+    const desc = document.createElement('p');
+    desc.className = 'bl-card-desc';
+    desc.textContent = article.desc;
+    body.appendChild(desc);
+
+    // Author row
+    const meta = document.createElement('div');
+    meta.className = 'bl-card-meta';
+
+    const avatar = document.createElement('span');
+    avatar.className = 'bl-avatar';
+    avatar.setAttribute('aria-hidden', 'true');
+    avatar.textContent = article.author.initials;
+    meta.appendChild(avatar);
+
+    const info = document.createElement('span');
+    info.className = 'bl-meta-info';
+    info.innerHTML =
+      `<span class="bl-meta-name">${article.author.name}</span>` +
+      `<span class="bl-meta-sub">${article.date} &middot; ${article.readTime}</span>`;
+    meta.appendChild(info);
+    body.appendChild(meta);
+
+    // Read more
+    const rm = document.createElement('span');
+    rm.className = 'bl-read-more';
+    rm.innerHTML = 'Read more <i class="bi bi-arrow-right" aria-hidden="true"></i>';
+    body.appendChild(rm);
+
+    return body;
+  }
+
+  /* ── Build a card element ── */
+  function makeCard(article, featured) {
+    const a = document.createElement('a');
+    a.href = article.href;
+    a.className = featured ? 'bl-card bl-card--featured' : 'bl-card';
+    a.dataset.cat = article.category;
+    a.setAttribute('aria-label', article.title);
+
+    if (!featured) a.appendChild(makeImgWrap(article, featured));
+    a.appendChild(makeBody(article, featured));
+    return a;
+  }
+
+  /* ── Render grid ── */
+  function render() {
+    const filtered = ARTICLES.filter(
+      a => activeCategory === 'All' || a.category === activeCategory
+    );
+
+    grid.replaceChildren();
+
+    if (filtered.length === 0) {
+      emptyEl.hidden = false;
+      return;
+    }
+    emptyEl.hidden = true;
+
+    // First article is featured (full-width, image-left) only when showing All
+    // or when the first filtered result is Technology. When a specific filter is
+    // active the Technology card uses the normal layout per spec.
+    filtered.forEach((article, i) => {
+      const isFeatured = activeCategory === 'All' && i === 0;
+      grid.appendChild(makeCard(article, isFeatured));
+    });
+  }
+
+  /* ── Tab wiring ── */
+  const tabs = [...tabsEl.querySelectorAll('.bl-tab')];
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      activeCategory = tab.dataset.cat;
+      tabs.forEach(t => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-pressed', String(active));
       });
-      const hash = activeCat === 'All' ? '' : `#${activeCat.toLowerCase().replace(/\s+/g, '-')}`;
-      history.replaceState(null, '', window.location.pathname + window.location.search + hash);
       render();
-    });
-
-    chip.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chip.click(); }
     });
   });
 
-  if (searchInput) searchInput.addEventListener('input', render);
-
-  if (clearBtn) {
-    clearBtn.addEventListener('click', () => {
-      if (searchInput) searchInput.value = '';
-      activeCat = 'All';
-      chips.forEach((c) => {
-        const active = c.dataset.cat === 'All';
-        c.classList.toggle('is-active', active);
-        c.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-      history.replaceState(null, '', window.location.pathname + window.location.search);
-      render();
+  clearBtn?.addEventListener('click', () => {
+    activeCategory = 'All';
+    tabs.forEach(t => {
+      const active = t.dataset.cat === 'All';
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-pressed', String(active));
     });
-  }
+    render();
+  });
 
+  /* ── Init ── */
   render();
-
-  /* ── reveal (below-fold only) ────────────────────────── */
-  if (window.RS && typeof window.RS.reveal === 'function') window.RS.reveal();
 })();

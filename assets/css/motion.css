@@ -4,7 +4,15 @@ html.js-motion { overflow-x: clip; }
 
 
 
-#site-header .is-scrolled, .site-header.is-scrolled { background: var(--hdr-bg) !important; box-shadow: var(--hdr-shadow); }
+:root[data-theme="dark"] .site-header.is-scrolled {
+  background: rgba(8, 9, 13, .88) !important;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .70);
+}
+
+:root[data-theme="light"] .site-header.is-scrolled {
+  background: rgba(255, 255, 255, .92) !important;
+  box-shadow: 0 24px 60px -24px rgba(40, 25, 100, .28);
+}
 
 
 
@@ -364,8 +372,14 @@ html.js-motion { overflow-x: clip; }
 
 
 
-.js-motion :is(.nav__link, .nav__button, .mobile-menu__link, .mobile-menu__group):is(:hover, :focus-visible)::after,
-.js-motion :is(.nav__link[aria-current="page"], .nav__button.has-current, .mobile-menu__link[aria-current="page"], .mobile-menu__group.is-active)::after { transform: scaleX(1); }
+.js-motion :is(.nav__link, .nav__button, .mobile-menu__link, .mobile-menu__group):is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+
+.js-motion :is(.nav__link[aria-current="page"], .nav__button.has-current, .mobile-menu__link[aria-current="page"], .mobile-menu__group.is-active)::after {
+  content: none;
+  transform: none;
+}
 
 
 

@@ -33,7 +33,7 @@ const FILE_MAP = {
   'index.html': 'index.html',
   'pages/sectors.html': 'pages/sectors.html',
   'pages/ai-store.html': 'pages/ai-store.html',
-  'pages/hardware/gear.html': 'pages/hardware/gear.html',
+  'pages/gear.html': 'pages/gear.html',
   'pages/playground.html': 'pages/playground.html',
   'pages/blog.html': 'pages/blog.html',
   'pages/about.html': 'pages/about.html',
@@ -109,7 +109,7 @@ function ensureRouteData() {
       '/gear': 'pages/gear.html',
       '/gear-product': 'pages/gear-product.html',
       '/glossary': 'pages/glossary.html',
-      '/hardware': 'pages/hardware/gear.html',
+      '/hardware': 'pages/gear.html',
       '/hardware/edge-starter-kit': 'pages/hardware/edge-starter-kit.html',
       '/hardware/smart-factory-kit': 'pages/hardware/smart-factory-kit.html',
       '/how-we-work': 'pages/how-we-work.html',
@@ -215,7 +215,7 @@ function isCurrentPath(href) {
 }
 
 function renderBrand(root = getRootPath()) {
-  return `<a class="brand" href="${getPageHref('index.html', root)}" aria-label="FrameIQ home">Frame<span class="brand__iq">IQ</span></a>`;
+  return `<a class="brand" href="${getPageHref('index.html', root)}" aria-label="FrameIQ home"><span class="brand__frame">Frame</span><span class="brand__iq">IQ</span></a>`;
 }
 const LOGO_HTML = renderBrand;
 window.FrameIQLogo = LOGO_HTML;
@@ -407,7 +407,7 @@ function renderHeader(root = getRootPath()) {
           <div class="header-actions">
             ${renderThemeToggle(currentTheme)}
             <a class="nav-login header-login${isLoginPage ? ' is-active' : ''}" href="${pageHref('pages/login.html')}"${isLoginPage ? ' aria-current="page"' : ''}>Login</a>
-            <a class="btn btn--primary header-start" href="${pageHref('pages/contact.html')}"><span>Get Started</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn btn--primary header-start" href="${pageHref('pages/contact.html')}"><span>Get Started</span></a>
           </div>
         </nav>
       </div>
@@ -504,42 +504,30 @@ function renderFooter(root = getRootPath()) {
     { title: 'Legal', items: window.NAV_DATA?.footer?.legal || [] }
   ];
   const socials = Array.isArray(window.FOOTER_SOCIALS) ? window.FOOTER_SOCIALS : [];
-  const hardwarePage = document.querySelector('main[data-hardware-gear], main[data-hardware-edge], main[data-hardware-factory], main[data-hardware-quote], main[data-hardware-demo]');
-  const hardwareCtaActions = hardwarePage
-    ? document.querySelector('main[data-hardware-quote]')
-      ? [
-          { label: 'Book a Hardware Demo', href: 'pages/hardware/book-demo.html' },
-          { label: 'Browse the Gear Store', href: 'pages/hardware/gear.html' }
-        ]
-      : document.querySelector('main[data-hardware-demo]')
-        ? [
-            { label: 'Request a Hardware Quote', href: 'pages/hardware/request-quote.html' },
-            { label: 'Browse the Gear Store', href: 'pages/hardware/gear.html' }
-          ]
-        : [
-            { label: 'Request a Hardware Quote', href: 'pages/hardware/request-quote.html' },
-            { label: 'Book a Hardware Demo', href: 'pages/hardware/book-demo.html' }
-          ]
-    : null;
-  const ctaActionsMarkup = hardwareCtaActions
-    ? hardwareCtaActions.map((action, index) => `<a class="btn ${index === 0 ? 'btn--primary' : 'btn--secondary'}" href="${getPageHref(action.href, root)}">${action.label} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>`).join('')
-    : `<a class="btn btn--primary" href="${getPageHref('pages/contact.html', root)}">Start a Project <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            <a class="btn btn--secondary" href="${getPageHref('pages/ai-store.html', root)}">Explore Solutions</a>`;
-
   /* CTA band — shown on every page except 404 and pages that opt out with data-no-footer-cta */
   const isNotFound = !!document.querySelector('main.not-found');
   const hasOwnCta = !!document.querySelector('main[data-no-footer-cta]');
   const isSolutionsPage = !!document.querySelector('main.sector-detail-page, main.sx-page');
   const enterpriseCtaId = isSolutionsPage ? ' id="ready-to-deploy"' : '';
+  const contactDetails = window.SITE_CONTACT;
+  if (!contactDetails?.phone || !contactDetails.phoneHref || !contactDetails.email) {
+    throw new Error('Shared phone and email are required to render the deployment CTA.');
+  }
   const ctaBand = (isNotFound || hasOwnCta) ? '' : `
     <section class="footer-cta" data-tone="dark"${enterpriseCtaId} aria-labelledby="footer-cta-title">
       <div class="footer-cta__inner">
         <div class="footer-cta__card">
-          <p class="footer-cta__eyebrow"><span aria-hidden="true"></span>FREE 30-MINUTE STRATEGY CALL</p>
-          <h2 id="footer-cta-title">Ready to Deploy AI That <span class="footer-cta__accent">Actually Works?</span></h2>
-          <p class="footer-cta__sub">Get a use-case review, a live demo, and a clear timeline and cost estimate.</p>
+          <p class="footer-cta__eyebrow"><span aria-hidden="true"></span>NOW ACCEPTING ENTERPRISE CLIENTS</p>
+          <h2 id="footer-cta-title">Ready to Deploy<br><span class="footer-cta__accent">AI That Actually Works?</span></h2>
+          <p class="footer-cta__sub">Book a free 30-min strategy call. We’ll review your use case, show you a live demo, and give you an honest timeline + cost estimate, no fluff.</p>
           <div class="footer-cta__actions">
-            ${ctaActionsMarkup}
+            <a class="btn btn--primary" href="${getPageHref('pages/contact.html', root)}">Start a Project <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn btn--secondary" href="${getPageHref('pages/sectors.html', root)}"><i class="bi bi-stars" aria-hidden="true"></i> Explore Solutions</a>
+          </div>
+          <div class="footer-cta__contact" aria-label="Contact us">
+            <a href="${contactDetails.phoneHref}"><i class="bi bi-telephone" aria-hidden="true"></i><span>${contactDetails.phone}</span></a>
+            <span class="footer-cta__contact-divider" aria-hidden="true"></span>
+            <a href="mailto:${contactDetails.email}"><i class="bi bi-envelope" aria-hidden="true"></i><span>${contactDetails.email}</span></a>
           </div>
         </div>
       </div>

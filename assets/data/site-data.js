@@ -27,7 +27,7 @@ window.SITE_PAGES = [
   'pages/compare.html',
   'pages/cookies.html',
   'pages/features.html',
-  'pages/hardware/gear.html',
+  'pages/gear.html',
   'pages/gear-product.html',
   'pages/hardware/edge-starter-kit.html',
   'pages/hardware/smart-factory-kit.html',
@@ -58,12 +58,13 @@ window.SITE_CONTACT = {
 window.NAV_DATA = {
   main: [
     { label: 'Home',      href: 'index.html' },
-    { label: 'Solutions', href: 'pages/sectors.html',       dropdown: true },
+    { label: 'About',     href: 'pages/about.html',         dropdown: true },
+    { label: 'Sector',    href: 'pages/sectors.html',       group: 'Solutions', dropdown: true },
+    { label: 'AI Store',  href: 'pages/ai-store.html' },
+    { label: 'Blog',      href: 'pages/blog.html' },
     { label: 'Products',  href: 'pages/ai-store.html',      dropdown: true },
-    { label: 'Hardware',  href: 'pages/hardware/gear.html', dropdown: true },
-    { label: 'Demos',     href: 'pages/playground.html',    dropdown: true },
-    { label: 'Resources', href: 'pages/blog.html',          dropdown: true },
-    { label: 'About',     href: 'pages/about.html',         dropdown: true }
+    { label: 'Gear',      href: 'pages/gear.html' },
+    { label: 'Contact',   href: 'pages/contact.html' }
   ],
   groups: {
     Solutions: [
@@ -75,14 +76,13 @@ window.NAV_DATA = {
       { label: 'Healthcare',              badge: 'HC', description: 'Visual AI for clinics and labs',                   href: 'pages/sectors/healthcare.html' }
     ],
     Products: [
-      { label: 'AI Store',    description: 'Explore FrameIQ computer vision products for industry use cases.',                                                          href: 'pages/ai-store.html' },
       { label: 'PCB Guardian',description: 'Discuss a computer-vision PCB inspection concept with FrameIQ.',                                                             href: 'pages/pcb-guardian.html' },
       { label: 'BeejHealth',  description: 'BeejHealth is an AI crop health advisory for Indian agriculture.',                                                           href: 'pages/beejhealth.html' },
       { label: 'AutoLabel',   description: 'Discuss image annotation and data preparation requirements with FrameIQ.',                                                   href: 'pages/autolabel.html' },
       { label: 'PPE Safety',  description: 'Explore the existing PPE Compliance Monitor listing and discuss workplace visual-review requirements.',                      href: 'pages/ppe-safety.html' }
     ],
     Hardware: [
-      { label: 'Gear (all hardware)',       description: 'Explore cameras, processing units, sensor kits and development boards.',                                      href: 'pages/hardware/gear.html' },
+      { label: 'Gear (all hardware)',       description: 'Explore cameras, processing units, sensor kits and development boards.',                                      href: 'pages/gear.html' },
       { label: 'Edge Starter Kit',          description: 'Discuss edge hardware options from the FrameIQ catalog.',                                                     href: 'pages/hardware/edge-starter-kit.html' },
       { label: 'Smart Factory Kit',         description: 'AI-powered defect detection, production line monitoring, and quality inspection built for Indian manufacturing.', href: 'pages/hardware/smart-factory-kit.html' },
       { label: 'Request a Hardware Quote',  description: 'Speak with FrameIQ AI about computer vision, AI automation, and smart monitoring',                            href: 'pages/hardware/request-quote.html' },
@@ -118,7 +118,7 @@ window.NAV_DATA = {
       { label: 'PPE Safety', href: 'pages/ppe-safety.html' }
     ],
     hardware: [
-      { label: 'Gear (all hardware)', href: 'pages/hardware/gear.html' },
+      { label: 'Gear (all hardware)', href: 'pages/gear.html' },
       { label: 'Edge Starter Kit', href: 'pages/hardware/edge-starter-kit.html' },
       { label: 'Smart Factory Kit', href: 'pages/hardware/smart-factory-kit.html' },
       { label: 'Request a Hardware Quote', href: 'pages/hardware/request-quote.html' },

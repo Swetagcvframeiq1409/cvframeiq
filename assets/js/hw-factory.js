@@ -2,10 +2,11 @@
   'use strict';
   const root = document.querySelector('[data-hardware-factory]');
   if (!root) return;
+  const gearHref = getPageHref('pages/gear.html');
   const products = (window.HARDWARE_PRODUCTS || []).filter((item) => ['industrial-cv-camera', 'ai-vision-pro-camera', 'multi-sensor-array-kit'].includes(item.id));
   const icons = { 'Vision Systems': 'bi-camera-video', 'Sensor Kits': 'bi-broadcast' };
   const money = (value) => `&#8377;${value.toLocaleString('en-IN')}`;
-  root.querySelector('[data-factory-products]').innerHTML = products.map((product) => `<article class="hw-factory-product gk-card hw-reveal"><i class="bi ${icons[product.category] || 'bi-box-seam'}" aria-hidden="true"></i><h3>${product.name}</h3><p>${product.category} <i class="bi bi-star-fill" aria-hidden="true"></i> ${product.rating}</p><strong class="hw-factory-product__meta">${money(product.price)}</strong>${product.stock === 'out' ? '<span class="hw-factory-stock">Out of Stock</span>' : ''}<a href="gear.html?cat=${product.category.toLowerCase().replace(/\s+/g, '-')}">View in Gear Store <i class="bi bi-arrow-right" aria-hidden="true"></i></a></article>`).join('');
+  root.querySelector('[data-factory-products]').innerHTML = products.map((product) => `<article class="hw-factory-product gk-card hw-reveal"><i class="bi ${icons[product.category] || 'bi-box-seam'}" aria-hidden="true"></i><h3>${product.name}</h3><p>${product.category} <i class="bi bi-star-fill" aria-hidden="true"></i> ${product.rating}</p><strong class="hw-factory-product__meta">${money(product.price)}</strong>${product.stock === 'out' ? '<span class="hw-factory-stock">Out of Stock</span>' : ''}<a href="${gearHref}?cat=${product.category.toLowerCase().replace(/\s+/g, '-')}">View in Gear Store <i class="bi bi-arrow-right" aria-hidden="true"></i></a></article>`).join('');
   const tabs = [...root.querySelectorAll('[role="tab"]')];
   const panel = root.querySelector('[role="tabpanel"]');
   const tabImgFrame = panel.querySelector('.hw-tab-img-frame');

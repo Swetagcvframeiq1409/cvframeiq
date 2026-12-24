@@ -229,6 +229,7 @@ function initMobileMenu() {
 
   /* Scroll-lock without layout shift */
   let savedScrollY = 0;
+  let initialFocusTimer = 0;
   const lockScroll = () => {
     savedScrollY = window.scrollY;
     document.body.style.position = 'fixed';
@@ -260,6 +261,8 @@ function initMobileMenu() {
   });
 
   const closeMenu = (returnFocus = true) => {
+    window.clearTimeout(initialFocusTimer);
+    initialFocusTimer = 0;
     menu.classList.remove('is-open');
     menu.setAttribute('aria-hidden', 'true');
     menu.inert = true;
@@ -280,10 +283,12 @@ function initMobileMenu() {
     toggle.setAttribute('aria-label', 'Close menu');
     toggle.innerHTML = `<i class="${window.iconClass('close')}" aria-hidden="true"></i>`;
     overlay?.classList.add('is-open');
-    /* Move focus to first focusable element in drawer */
-    window.requestAnimationFrame(() => {
-      focusable()[0]?.focus();
-    });
+    const duration = getComputedStyle(menu).transitionDuration.split(',')[0].trim();
+    const delay = duration.endsWith('ms') ? parseFloat(duration) : parseFloat(duration) * 1000;
+    initialFocusTimer = window.setTimeout(() => {
+      initialFocusTimer = 0;
+      if (menu.classList.contains('is-open')) focusable()[0]?.focus({ preventScroll: true });
+    }, delay);
   };
 
   toggle.addEventListener('click', () => {
@@ -509,8 +514,17 @@ function initCursorGlow() {
 function initThemeToggle() {
   const root = document.documentElement;
   const buttons = Array.from(document.querySelectorAll('[data-theme-toggle]'));
+  let themeTransitionTimer = 0;
 
   const setTheme = (theme, persist = false) => {
+    const changed = root.dataset.theme !== theme;
+    if (changed) {
+      root.classList.add('theme-transition');
+      window.clearTimeout(themeTransitionTimer);
+      themeTransitionTimer = window.setTimeout(() => {
+        root.classList.remove('theme-transition');
+      }, 350);
+    }
     root.dataset.theme = theme;
     root.style.colorScheme = theme;
     if (document.body) document.body.dataset.theme = theme;

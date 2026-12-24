@@ -228,8 +228,6 @@ body .blog-v2{--bl-bg:#0b0c10;--bl-ink:#f2f2f7;--bl-mute:#a1a4b3;--bl-line:#2325
 
 
 
-body:has(.blog-v2) .site-header { background: #0b0c10; }
-
 
 
 
