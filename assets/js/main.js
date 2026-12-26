@@ -9,6 +9,7 @@ function initMegaMenus() {
   let openTimer = null;
   let openMenu = null; // the single currently-open item
   let suppressFocusOpen = false; // prevent focusin re-opening after Escape
+  const pointerDownOpen = new WeakMap();
 
   const syncOverlay = () => {
     const shouldShow = window.matchMedia('(min-width: 1080px)').matches && openMenu !== null;
@@ -102,13 +103,19 @@ function initMegaMenus() {
       if (window.matchMedia('(min-width: 1080px)').matches) openItem(item);
     });
 
+    trigger.addEventListener('pointerdown', () => {
+      pointerDownOpen.set(item, item.classList.contains('is-open'));
+    });
+
     // Click: toggle open/close. Only fires on actual pointer clicks, not keyboard Enter (which fires keydown).
     trigger.addEventListener('click', (event) => {
       // Ignore synthetic clicks from keyboard (isTrusted=false in some browsers, or pointerType empty)
       // Only toggle on pointer/mouse clicks, not keyboard activation
       if (event.detail === 0) return; // keyboard-activated click has detail=0
       if (trigger.tagName === 'A') event.preventDefault();
-      if (item.classList.contains('is-open')) closeItem(item);
+      const wasOpen = pointerDownOpen.get(item) ?? item.classList.contains('is-open');
+      pointerDownOpen.delete(item);
+      if (wasOpen) closeItem(item);
       else openItem(item);
     });
 

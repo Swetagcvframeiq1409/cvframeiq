@@ -31,6 +31,7 @@ const routeMap = {
   '/partners': 'pages/partners.html',
   '/playground': 'pages/playground.html',
   '/privacy': 'pages/privacy.html',
+  '/products': 'pages/products.html',
   '/research': 'pages/research.html',
   '/responsible-ai': 'pages/responsible-ai.html',
   '/sectors': 'pages/sectors.html',

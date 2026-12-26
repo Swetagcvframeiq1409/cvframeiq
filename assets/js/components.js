@@ -31,6 +31,7 @@ function siteBase() {
 /* FILE_MAP: NAV_DATA relative paths -> actual file paths from site root */
 const FILE_MAP = {
   'index.html': 'index.html',
+  'pages/products.html': 'pages/products.html',
   'pages/sectors.html': 'pages/sectors.html',
   'pages/ai-store.html': 'pages/ai-store.html',
   'pages/gear.html': 'pages/gear.html',
@@ -211,6 +212,9 @@ function isCurrentPath(href) {
   if (targetFile === 'index.html') {
     return currentPath === '/' || currentPath.endsWith('/index.html') || currentPath.endsWith('/frameiq-site/');
   }
+  if (targetFile === 'pages/products.html') {
+    return currentPath.endsWith('/products') || currentPath.endsWith('/pages/products.html');
+  }
   return currentPath.endsWith('/' + targetFile) || currentPath.endsWith('/' + targetFile.replace(/\.html$/, ''));
 }
 
@@ -244,8 +248,9 @@ function renderNavGroup(label, id, links, root, active = false) {
 
   /* Icon map for groups that use Bootstrap Icons (Products, Hardware, About) */
   const ITEM_ICONS = {
-    'AI Store': 'bi-bag', 'PCB Guardian': 'bi-cpu', 'BeejHealth': 'bi-leaf',
-    'AutoLabel': 'bi-layers', 'PPE Safety': 'bi-shield-check',
+    'AI Store': 'bi-bag', 'PCB Guardian': 'bi-cpu', 'All Products': 'bi-grid',
+    'PPE Safety Equipment': 'bi-shield-check', 'PCB Guardian AI QC': 'bi-cpu',
+    'BeejHealth': 'bi-leaf', 'AutoLabel': 'bi-layers', 'PPE Safety': 'bi-shield-check',
     'Gear (all hardware)': 'bi-box-seam', 'Edge Starter Kit': 'bi-hdd-network',
     'Smart Factory Kit': 'bi-gear', 'Request a Hardware Quote': 'bi-calculator',
     'Book a Hardware Demo': 'bi-play-circle',
@@ -257,11 +262,13 @@ function renderNavGroup(label, id, links, root, active = false) {
 
   const isSolutions = label === 'Solutions';
   const isDemos = label === 'Demos';
+  const isProducts = label === 'Products';
   const useTwoCols = !isDemos && links.length >= 4;
   const isOdd = useTwoCols && (links.length % 2 !== 0);
 
   const itemClasses = [
     'nav__item', 'nav__item--mega',
+    ...(label === 'Products' ? ['nav__item--products'] : []),
     ...(isDemos || links.length < 4 ? ['nav__item--mega-compact'] : []),
     ...(active ? ['has-current'] : [])
   ].filter(Boolean).join(' ');
@@ -287,9 +294,19 @@ function renderNavGroup(label, id, links, root, active = false) {
       <span class="mega__copy">
         <span class="mega__title">${item.label}${dotHtml}${isCurrent ? '<span class="mega__current-dot" aria-hidden="true"></span>' : ''}</span>${description ? `<span class="mega__desc">${description}</span>` : ''}
       </span>
-      <i class="bi bi-arrow-right mega__arrow" aria-hidden="true"></i>
+      ${isProducts ? '' : '<i class="bi bi-arrow-right mega__arrow" aria-hidden="true"></i>'}
     </a>`;
   }).join('');
+
+  if (isProducts) {
+    return `
+    <div class="${itemClasses}">
+      <button type="button" class="nav__button${active ? ' has-current' : ''}" aria-expanded="false" aria-controls="${id}" aria-haspopup="true">${label}<i class="bi bi-chevron-down mega__chevron" aria-hidden="true"></i></button>
+      <div class="mega nav-mega--products" id="${id}" role="menu" aria-label="${label}">
+        <div class="mega__body mega__right mega__right--1col">${linksMarkup}</div>
+      </div>
+    </div>`;
+  }
 
   /* Demos: special two-column layout with promo card on the right */
   if (isDemos) {
@@ -312,7 +329,7 @@ function renderNavGroup(label, id, links, root, active = false) {
   }
 
   /* All other groups: 2-col grid + Book a Demo strip (Solutions has no strip) */
-  const strip = isSolutions ? '' : `
+  const strip = isSolutions || isProducts ? '' : `
     <div class="mega__strip">
       <a class="mega__strip-demo" href="${bookHref}">Book a Demo <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
     </div>`;
@@ -353,8 +370,9 @@ function renderHeader(root = getRootPath()) {
 
   /* Mobile drawer icon map */
   const MOBILE_ICONS = {
-    'AI Store': 'bi-bag', 'PCB Guardian': 'bi-cpu', 'BeejHealth': 'bi-leaf',
-    'AutoLabel': 'bi-layers', 'PPE Safety': 'bi-shield-check',
+    'AI Store': 'bi-bag', 'PCB Guardian': 'bi-cpu', 'All Products': 'bi-grid',
+    'PPE Safety Equipment': 'bi-shield-check', 'PCB Guardian AI QC': 'bi-cpu',
+    'BeejHealth': 'bi-leaf', 'AutoLabel': 'bi-layers', 'PPE Safety': 'bi-shield-check',
     'Gear (all hardware)': 'bi-box-seam', 'Edge Starter Kit': 'bi-hdd-network',
     'Smart Factory Kit': 'bi-gear', 'Request a Hardware Quote': 'bi-calculator',
     'Book a Hardware Demo': 'bi-play-circle',
@@ -371,6 +389,7 @@ function renderHeader(root = getRootPath()) {
     const expanded = entries.some((entry) => isCurrentPath(entry.href));
     const id = `mobile-${item.label.toLowerCase().replace(/\s+/g, '-')}`;
     const isSolutions = (item.group || item.label) === 'Solutions';
+    const isProducts = (item.group || item.label) === 'Products';
     return `
       <button class="mobile-menu__group${expanded ? ' is-active' : ''}" type="button" aria-expanded="${expanded}" aria-controls="${id}">${item.label}<i class="bi bi-chevron-down" aria-hidden="true"></i></button>
       <ul class="mobile-menu__panel" id="${id}"${expanded ? '' : ' hidden'}><div class="mobile-menu__panel-inner">${entries.map((entry) => {
@@ -383,7 +402,7 @@ function renderHeader(root = getRootPath()) {
           iconMarkup = `<span class="drw__icon" aria-hidden="true"><i class="bi ${icon}"></i></span>`;
         }
         const sectorClass = (isSolutions && entry.badge) ? ' mobile-menu__panel-link--sector' : '';
-        return `<li><a class="mobile-menu__panel-link${sectorClass}" href="${getPageHref(entry.href, root)}"${isCurrentPath(entry.href) ? ' aria-current="page"' : ''}>${iconMarkup}<span><strong>${entry.label}</strong>${description ? `<small>${description}</small>` : ''}</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a></li>`;
+        return `<li><a class="mobile-menu__panel-link${sectorClass}" href="${getPageHref(entry.href, root)}"${isCurrentPath(entry.href) ? ' aria-current="page"' : ''}>${iconMarkup}<span><strong>${entry.label}</strong>${description ? `<small>${description}</small>` : ''}</span>${isProducts ? '' : '<i class="bi bi-arrow-right" aria-hidden="true"></i>'}</a></li>`;
       }).join('')}</div></ul>`;
   }).join('');
 

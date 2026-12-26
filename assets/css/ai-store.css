@@ -10,7 +10,7 @@
   --as-card-to:    #0C0D13;
   --as-page-bg:    #07061A;
   --as-alt-bg:     #0A0818;
-  --as-illus-bg:   #0E0B1E;
+  --as-image-bg:   #0E0B1E;
   --as-text:       #FFFFFF;
   --as-muted:      #C9C3E8;
   --as-soft:       #A9A3C9;
@@ -20,21 +20,9 @@
   --as-stats-bg:   transparent;
   --as-input-color:#FFFFFF;
   --as-badge-bg:   rgba(7,6,26,.75);
-  --as-label-bg:   rgba(7,6,26,.8);
   --as-bar-bg:     rgba(7,6,26,.95);
   --as-enq-color:  var(--as-muted);
-  --as-scene-stroke: #8C84B8;
-  --as-scan-color: rgba(167,139,250,.7);
   --as-focus:      var(--as-acc2);
-  /* per-product light-theme box colours (same as dark in dark mode) */
-  --as-box-traffic:  #FB923C;
-  --as-box-ppe:      #34D399;
-  --as-box-retail:   #60A5FA;
-  --as-box-zone:     #FB7185;
-  --as-box-defect:   #F472B6;
-  --as-box-fall:     #FBBF24;
-  --as-box-crop:     #4ADE80;
-  --as-box-shelf:    #FBBF24;
 }
 
 /* ── Light tokens ── */
@@ -47,7 +35,7 @@ html[data-theme="light"] .ais-page {
   --as-card-to:    #FFFFFF;
   --as-page-bg:    #F7F6FD;
   --as-alt-bg:     #FFFFFF;
-  --as-illus-bg:   #F1EEFC;
+  --as-image-bg:   #F1EEFC;
   --as-text:       #17122E;
   --as-muted:      #433D63;
   --as-soft:       #5E5880;
@@ -57,21 +45,9 @@ html[data-theme="light"] .ais-page {
   --as-stats-bg:   #FFFFFF;
   --as-input-color:#17122E;
   --as-badge-bg:   rgba(247,246,253,.9);
-  --as-label-bg:   #FFFFFF;
   --as-bar-bg:     #FFFFFF;
   --as-enq-color:  #433D63;
-  --as-scene-stroke: #6B6494;
-  --as-scan-color: rgba(124,58,237,.7);
   --as-focus:      #6D28D9;
-  /* per-product dark box colours for light bg */
-  --as-box-traffic:  #9A3412;
-  --as-box-ppe:      #047857;
-  --as-box-retail:   #1D4ED8;
-  --as-box-zone:     #BE123C;
-  --as-box-defect:   #BE185D;
-  --as-box-fall:     #92400E;
-  --as-box-crop:     #15803D;
-  --as-box-shelf:    #92400E;
 }
 
 /* ── Utility ── */
@@ -405,11 +381,6 @@ html[data-theme="light"] .as-search-wrap:focus-within {
   font-size: .82rem;
   margin: 0;
 }
-.as-illus-note {
-  font-size: .75rem;
-  color: var(--as-soft);
-  font-style: italic;
-}
 
 /* Grid */
 .as-grid {
@@ -452,21 +423,54 @@ html[data-theme="light"] .as-card:hover {
   border-color: #8B5CF6;
 }
 
-/* Label chip area (replaces SVG illustration) */
-.as-card-illus {
+/* Blank product image frame */
+.as-card-image {
   position: relative;
-  height: 72px;
-  background: var(--as-illus-bg);
+  width: 100%;
+  height: 184px;
+  background: var(--as-image-bg);
+  border-bottom: 1px solid var(--as-border);
   overflow: hidden;
   flex-shrink: 0;
+}
+
+.as-card-image-placeholder {
+  display: block;
+  width: 100%;
+  height: 184px;
+  object-fit: cover;
+  background: var(--as-image-bg);
+}
+/* Hide broken-image icon + alt text when no src is set */
+.as-card-image-placeholder:not([src]) {
+  opacity: 0;
+}
+/* Once a real src is added, hide the note automatically */
+.as-card-image-placeholder[src] + .as-image-note {
+  display: none;
+}
+
+/* "Image coming soon" note — centred inside any image frame */
+.as-image-note {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  font: 600 .82rem/1.4 'Inter', sans-serif;
+  color: var(--as-soft);
+  pointer-events: none;
+  text-align: center;
+  padding: 1rem;
+}
+html[data-theme="light"] .as-image-note {
+  color: var(--as-muted);
 }
 
 /* Category badge (top-left) */
-.as-illus-badge {
+.as-card-category-badge {
   position: absolute;
+  z-index: 1;
   top: 10px;
   left: 10px;
   padding: .2rem .6rem;
@@ -478,36 +482,10 @@ html[data-theme="light"] .as-card:hover {
   background: var(--as-badge-bg);
   border: 1px solid currentColor;
   line-height: 1.4;
-}
-
-/* Detection label — default (bottom-right corner) */
-.as-illus-label {
-  position: absolute;
-  bottom: 10px;
-  right: 10px;
-  padding: .2rem .6rem;
-  border-radius: 6px;
-  font-size: .68rem;
-  font-weight: 600;
-  background: var(--as-label-bg);
   color: var(--as-muted);
-  border: 1px solid var(--as-border);
 }
-html[data-theme="light"] .as-illus-label {
+html[data-theme="light"] .as-card-category-badge {
   color: var(--as-text);
-}
-
-/* Centred detection label variant */
-.as-illus-label--center {
-  position: static;
-  padding: .35rem 1rem;
-  border-radius: 999px;
-  font-size: .8rem;
-  font-weight: 700;
-  letter-spacing: .04em;
-  background: var(--as-badge-bg);
-  color: var(--lbl-color, var(--as-muted));
-  border: 1px solid var(--lbl-color, var(--as-border));
 }
 
 /* Card body */
@@ -691,7 +669,7 @@ html[data-theme="light"] .as-enquiry-bar {
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--as-border);
-  background: var(--as-illus-bg);
+  background: var(--as-image-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -702,25 +680,13 @@ html[data-theme="light"] .as-enquiry-bar {
   object-fit: cover;
   display: block;
 }
-/* No-src state: collapse the img so the frame stays blank;
-   alt text is not rendered when src is absent in modern browsers */
+/* Hide broken-image icon + alt text when no src is set */
 .as-project-img:not([src]) {
-  display: none;
+  opacity: 0;
 }
-/* Centred placeholder text shown while no image is present */
-.as-project-media::after {
-  content: attr(data-placeholder);
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  color: var(--as-soft);
-  font-size: .88rem;
-  text-align: center;
-  line-height: 1.5;
-  pointer-events: none;
+/* Once a real src is added, hide the note automatically */
+.as-project-img[src] + .as-image-note {
+  display: none;
 }
 
 /* ════════════════════════════════════════

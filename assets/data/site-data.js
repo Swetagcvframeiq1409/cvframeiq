@@ -7,6 +7,7 @@ window.SITE_FLAGS = { SHOW_DRAFTS: false };
 window.SITE_PAGES = [
   'index.html',
   'pages/about.html',
+  'pages/products.html',
   'pages/ai-store.html',
   'pages/beejhealth.html',
   'pages/blog.html',
@@ -62,7 +63,7 @@ window.NAV_DATA = {
     { label: 'Sector',    href: 'pages/sectors.html',       group: 'Solutions', dropdown: true },
     { label: 'AI Store',  href: 'pages/ai-store.html' },
     { label: 'Blog',      href: 'pages/blog.html' },
-    { label: 'Products',  href: 'pages/ai-store.html',      dropdown: true },
+    { label: 'Products',  href: 'pages/products.html',     dropdown: true },
     { label: 'Gear',      href: 'pages/gear.html' },
     { label: 'Contact',   href: 'pages/contact.html' }
   ],
@@ -76,10 +77,9 @@ window.NAV_DATA = {
       { label: 'Healthcare',              badge: 'HC', description: 'Visual AI for clinics and labs',                   href: 'pages/sectors/healthcare.html' }
     ],
     Products: [
-      { label: 'PCB Guardian',description: 'Discuss a computer-vision PCB inspection concept with FrameIQ.',                                                             href: 'pages/pcb-guardian.html' },
-      { label: 'BeejHealth',  description: 'BeejHealth is an AI crop health advisory for Indian agriculture.',                                                           href: 'pages/beejhealth.html' },
-      { label: 'AutoLabel',   description: 'Discuss image annotation and data preparation requirements with FrameIQ.',                                                   href: 'pages/autolabel.html' },
-      { label: 'PPE Safety',  description: 'Explore the existing PPE Compliance Monitor listing and discuss workplace visual-review requirements.',                      href: 'pages/ppe-safety.html' }
+      { label: 'All Products',           icon: 'bi-grid',          href: 'pages/products.html' },
+      { label: 'PPE Safety Equipment',   icon: 'bi-shield-check',  href: 'pages/ppe-safety.html' },
+      { label: 'PCB Guardian AI QC',     icon: 'bi-cpu',           href: 'pages/pcb-guardian.html' }
     ],
     Hardware: [
       { label: 'Gear (all hardware)',       description: 'Explore cameras, processing units, sensor kits and development boards.',                                      href: 'pages/gear.html' },

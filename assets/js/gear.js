@@ -106,17 +106,19 @@
   const productCard = (product) => {
     const message = encodeURIComponent(`Hello FrameIQ, I am interested in the ${product.name}`);
     const buttonLabel = product.inStock ? 'Enquire now' : 'Out of stock, ask us';
+    const buttonClass = product.inStock ? 'gs-button--primary' : 'gs-button--outline';
+    const imageHtml = product.image
+      ? `<div class="gs-product-card__media"><img src="${escapeHtml(product.image)}" alt="" loading="lazy" /></div>`
+      : '';
     return `
       <article class="gs-product-card">
-        <div class="gs-product-card__media">
-          <span class="gs-product-card__placeholder">Photo coming soon</span>
-        </div>
+        ${imageHtml}
         <div class="gs-product-card__body">
           <p class="gs-product-card__category">${escapeHtml(product.category)}</p>
           <h3>${escapeHtml(product.name)}</h3>
           <p class="gs-product-card__description">${escapeHtml(product.description)}</p>
           <p class="gs-product-card__price">${formatPrice(product.price)}</p>
-          <a class="gs-button gs-button--primary gs-product-card__button" href="https://wa.me/919423149303?text=${message}" target="_blank" rel="noopener noreferrer">${buttonLabel}</a>
+          <a class="gs-button ${buttonClass} gs-product-card__button" href="https://wa.me/919423149303?text=${message}" target="_blank" rel="noopener noreferrer">${buttonLabel}</a>
         </div>
       </article>
     `;

@@ -7,8 +7,8 @@
   z-index: var(--z-header);
   display: flex;
   align-items: center;
-  background: transparent;
-  border-bottom: 1px solid transparent;
+  background: var(--hdr-bg);
+  border-bottom: 1px solid var(--hdr-border);
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -268,15 +268,6 @@
   position: relative;
 }
 
-.nav__button.has-current::after {
-  position: absolute;
-  inset-inline: 0.75rem;
-  bottom: 0.22rem;
-  height: 2px;
-  background: var(--primary);
-  border-radius: 0;
-  content: "";
-}
 
 .nav__item.is-open > .nav__button {
   background: var(--surface-soft);
@@ -2214,8 +2205,8 @@ button:focus-visible {
 
 :root[data-theme="dark"] .site-header,
 :root[data-theme="light"] .site-header {
-  background: transparent;
-  border-bottom-color: transparent;
+  background: var(--hdr-bg);
+  border-bottom-color: var(--hdr-border);
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -3096,7 +3087,8 @@ button.btn {
 @media (max-width: 768px) {
   .site-footer .footer-links-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    row-gap: 32px;
+    column-gap: 0;
   }
 
   .site-footer .footer-col--links {
@@ -3234,7 +3226,8 @@ button.btn {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, auto));
   align-items: start;
-  gap: 0 clamp(8px, 1.25vw, 20px);
+  row-gap: 32px;
+  column-gap: clamp(8px, 1.25vw, 20px);
   min-width: 0;
 }
 
@@ -3476,7 +3469,8 @@ button.btn {
 
   .site-footer .footer-links-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    row-gap: 32px;
+    column-gap: 0;
   }
 
   .site-footer .footer-col--links {
@@ -3683,4 +3677,157 @@ button.btn {
 /* Preserve footer hover color */
 #site-footer a:hover {
   text-decoration: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LIGHT THEME — CTA band and site footer overrides
+   These rules come last so they beat all hardcoded dark values above.
+   Dark theme is untouched.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── CTA: secondary button hover in light theme ── */
+html[data-theme="light"] .footer-cta .footer-cta__actions .btn--secondary:hover,
+html[data-theme="light"] .footer-cta .footer-cta__actions .btn--secondary:focus-visible {
+  background: #F1ECFF;
+  border-color: #6D28D9;
+  color: #4C1D95;
+}
+
+/* ── CTA: contact row hover in light theme ── */
+html[data-theme="light"] .footer-cta__contact a:hover,
+html[data-theme="light"] .footer-cta__contact a:focus-visible {
+  color: #140F33;
+}
+
+/* ── FOOTER: surface, text and borders ── */
+html[data-theme="light"] .site-footer {
+  background: #F4F2FB;
+  color: #453D6B;
+  border-top: 1px solid #E0DAF3;
+}
+
+html[data-theme="light"] .site-footer::before {
+  background: linear-gradient(90deg, transparent, #C4B5FD, transparent);
+}
+
+/* Logo / brand */
+html[data-theme="light"] .site-footer a.brand,
+html[data-theme="light"] .site-footer a.brand:link,
+html[data-theme="light"] .site-footer a.brand:visited,
+html[data-theme="light"] .site-footer a.brand:hover,
+html[data-theme="light"] .site-footer a.brand:focus-visible {
+  color: #140F33;
+}
+
+/* Description paragraph */
+html[data-theme="light"] .site-footer .footer-col > p {
+  color: #453D6B;
+}
+
+/* Column headings */
+html[data-theme="light"] .site-footer .footer-col__title {
+  color: #140F33;
+}
+
+/* Footer links */
+html[data-theme="light"] .site-footer .footer-col__list a {
+  color: #453D6B;
+}
+
+html[data-theme="light"] .site-footer .footer-col__list a:hover,
+html[data-theme="light"] .site-footer .footer-col__list a:focus-visible {
+  color: #6D28D9;
+}
+
+html[data-theme="light"] .site-footer .footer-col__list a::after {
+  background: #6D28D9;
+}
+
+/* Mobile accordion toggle */
+html[data-theme="light"] .site-footer .footer-col__toggle {
+  color: #140F33;
+}
+
+html[data-theme="light"] .site-footer .footer-col--links {
+  border-bottom-color: #E0DAF3;
+}
+
+html[data-theme="light"] .site-footer .footer-col--links[data-open="true"] .footer-col__toggle::after {
+  background: #6D28D9;
+}
+
+/* Newsletter */
+html[data-theme="light"] .site-footer .newsletter-title {
+  color: #140F33;
+}
+
+html[data-theme="light"] .site-footer .newsletter-form input {
+  background: #FFFFFF;
+  border-color: #C4B5FD;
+  color: #140F33;
+}
+
+html[data-theme="light"] .site-footer .newsletter-form input::placeholder {
+  color: #6B6490;
+  opacity: 1;
+}
+
+html[data-theme="light"] .site-footer .newsletter-form input:focus-visible {
+  border-color: #6D28D9;
+  outline-color: #6D28D9;
+}
+
+html[data-theme="light"] .site-footer .newsletter-form .btn {
+  background: #6D28D9;
+  border-color: #6D28D9;
+  color: #FFFFFF;
+}
+
+html[data-theme="light"] .site-footer .newsletter-form .btn:hover {
+  background: #5B21B6;
+  border-color: #5B21B6;
+}
+
+/* Social icons */
+html[data-theme="light"] .site-footer .social-list a {
+  color: #453D6B;
+  border-color: #D6C8FF;
+  background: transparent;
+}
+
+html[data-theme="light"] .site-footer .social-list a:hover {
+  color: #6D28D9;
+  border-color: #6D28D9;
+  background: #EDE9FF;
+}
+
+/* Footer bottom bar */
+html[data-theme="light"] .site-footer .footer-bottom {
+  border-top-color: #E0DAF3;
+  color: #453D6B;
+}
+
+html[data-theme="light"] .site-footer .footer-bottom__legal a {
+  color: #453D6B;
+}
+
+html[data-theme="light"] .site-footer .footer-bottom__legal a:hover,
+html[data-theme="light"] .site-footer .footer-bottom__legal a:focus-visible {
+  color: #6D28D9;
+}
+
+/* Focus rings */
+html[data-theme="light"] .site-footer .footer-col__list a:focus-visible,
+html[data-theme="light"] .site-footer .footer-bottom__legal a:focus-visible,
+html[data-theme="light"] .site-footer .social-list a:focus-visible {
+  outline-color: #6D28D9;
+}
+
+html[data-theme="light"] .site-footer .footer-col__toggle:focus-visible {
+  outline-color: #6D28D9;
+}
+
+/* Divider line between footer-grid columns */
+html[data-theme="light"] .site-footer .footer-col--links {
+  border-bottom-color: #E0DAF3;
 }

@@ -1,364 +1,476 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
+  <head>
     <script src="../assets/js/theme-init.js"></script>
-  <meta charset="utf-8" />
-  <link rel="icon" href="data:," />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PPE Safety | FrameIQ</title>
-  <meta name="description" content="Explore the existing PPE Compliance Monitor listing and discuss workplace visual-review requirements with FrameIQ." />
-  <link rel="canonical" href="https://cvframeiq.com/pages/ppe-safety.html" />
-  <meta property="og:url" content="https://cvframeiq.com/pages/ppe-safety.html" />
-  <link rel="preload" href="../assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="../assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/css/tokens.css" />
-  <link rel="stylesheet" href="../assets/fonts/bootstrap-icons.css" />
-  <link rel="stylesheet" href="../assets/css/base.css" />
-  <link rel="stylesheet" href="../assets/css/components.css" />
-  <link rel="stylesheet" href="../assets/css/search.css" />
-  <link rel="stylesheet" href="../assets/css/motion.css" />
-  <link rel="stylesheet" href="../assets/css/fx.css" />
-  <link rel="stylesheet" href="../assets/css/inner-wow.css" />
-  <link rel="stylesheet" href="../assets/css/nav-fix.css" />
-  <link rel="stylesheet" href="../assets/css/gk.css" />
-  <link rel="stylesheet" href="../assets/css/fix-round3.css" />
-  <link rel="stylesheet" href="../assets/css/gk-kit.css" />
-  <link rel="stylesheet" href="../assets/css/gk-motion.css" />
-  <link rel="stylesheet" href="../assets/css/product-pages-v2.css" />
-  <link rel="stylesheet" href="../assets/css/pp-requirements.css" />
-  <link rel="stylesheet" href="../assets/css/mobile-fixes.css" />
-  <link rel="stylesheet" href="../assets/css/product-sections-polish.css" />
-  <link rel="stylesheet" href="../assets/css/pp-final.css" />
-  <meta name="color-scheme" content="dark light">
-  <script src="../assets/data/site-data.js" defer></script>
-  <script src="../assets/data/live-carryover.js" defer></script>
-  <script src="../assets/js/live-carryover-render.js" defer></script>
-  <script src="../assets/data/images.js" defer></script>
-  <script src="../assets/data/search-index.js" defer></script>
-  <script src="../assets/js/photos.js" defer></script>
-  <script src="../assets/js/icons.js" defer></script>
-  <script src="../assets/js/components.js" defer></script>
-  <script src="../assets/js/pages/product-sections.js" defer></script>
-  <script src="../assets/js/search.js" defer></script>
-  <script src="../assets/js/main.js" defer></script>
-  <script src="../assets/js/seo.js" defer></script>
-  <script src="../assets/js/motion.js" defer></script>
-  <script src="../assets/js/fx.js" defer></script>
-  <script src="../assets/js/gk.js" defer></script>
-  <script src="../assets/js/gk-kit.js" defer></script>
-  <script src="../assets/js/gk-motion.js" defer></script>
-  <script src="../assets/js/pages/product-pages.js" defer></script>
-<noscript>
-  <style>
-    [data-reveal], .gk-r, .ais-reveal, .pp-tab-panel { opacity: 1 !important; visibility: visible !important; transform: none !important; }
-  </style>
-</noscript>
+    <link rel="icon" href="data:," />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PPE Safety Monitoring | FrameIQ</title>
+    <meta name="description" content="Computer vision that checks protective equipment in your camera views and flags what is missing for your safety team." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="PPE Safety Monitoring | FrameIQ" />
+    <meta property="og:description" content="Computer vision that checks protective equipment in your camera views and flags what is missing for your safety team." />
+    <link rel="canonical" href="https://cvframeiq.com/pages/ppe-safety.html" />
+    <meta property="og:url" content="https://cvframeiq.com/pages/ppe-safety.html" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://cvframeiq.com/"},
+        {"@type": "ListItem", "position": 2, "name": "AI Store", "item": "https://cvframeiq.com/pages/ai-store.html"},
+        {"@type": "ListItem", "position": 3, "name": "PPE Safety Monitoring", "item": "https://cvframeiq.com/pages/ppe-safety.html"}
+      ]
+    }
+    </script>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/fonts/bootstrap-icons.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <link rel="stylesheet" href="../assets/css/nav-fix.css" />
+    <link rel="stylesheet" href="../assets/css/ppe-safety.css" />
+    <link rel="stylesheet" href="../assets/css/mobile-fixes.css" />
+    <meta name="color-scheme" content="dark light" />
+    <script src="../assets/data/site-data.js" defer></script>
+    <script src="../assets/data/live-carryover.js" defer></script>
+    <script src="../assets/js/live-carryover-render.js" defer></script>
+    <script src="../assets/data/search-index.js" defer></script>
+    <script src="../assets/js/forms.js" defer></script>
+    <script src="../assets/js/icons.js" defer></script>
+    <script src="../assets/js/components.js" defer></script>
+    <script src="../assets/js/search.js" defer></script>
+    <script src="../assets/js/main.js" defer></script>
+    <script src="../assets/js/seo.js" defer></script>
+    <script src="../assets/js/pages/ppe-safety.js" defer></script>
   </head>
-<body data-root="../">
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <div id="site-header"></div>
+  <body data-root="../">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div id="site-header"></div>
     <div id="nav-scroll-sentinel" aria-hidden="true"></div>
 
-  <main id="main-content" class="pp-page pp88-page" data-no-global-cta="true">
+    <main id="main-content" class="ppe-page">
 
-    <!-- 1. HERO -->
-    <section class="gk-prodhero pp88-hero" aria-labelledby="h1">
-      <div class="gk-wrap gk-prodhero__grid pp88-hero-grid">
-        <div class="gk-prodhero__copy pp88-hero-copy">
-          <nav class="gk-crumbs pp88-hero-crumbs" aria-label="Breadcrumb">
-            <a href="../index.html">Home</a>
-            <span class="pp88-crumb-sep" aria-hidden="true"><i class="bi bi-chevron-right" aria-hidden="true"></i></span>
-            <a href="ai-store.html">Products</a>
-            <span class="pp88-crumb-sep" aria-hidden="true"><i class="bi bi-chevron-right" aria-hidden="true"></i></span>
-            <span class="pp88-crumb-last">PPE Safety</span>
-          </nav>
-          <p class="gk-eyebrow pp88-hero-eyebrow">PPE SAFETY</p>
-          <h1 id="h1" class="pp88-hero-h1">PPE Safety</h1>
-          <p class="gk-lead pp88-hero-lead">Explore the existing PPE Compliance Monitor listing and discuss workplace visual-review requirements.</p>
-          <div class="gk-prodhero__cta pp88-hero-cta">
-            <a class="gk-btn pp88-hero-btn-primary" href="contact.html">Book a Demo <i class="bi bi-arrow-right pp88-arrow-icon" aria-hidden="true"></i></a>
-            <a class="gk-btn gk-btn--ghost pp88-hero-btn-secondary" href="ai-store.html">Back to AI Store <i class="bi bi-arrow-right pp88-arrow-icon" aria-hidden="true"></i></a>
-          </div>
-        </div>
-        <div class="gk-prodhero__media pp88-hero-media">
-          <img class="pp88-hero-img" src="../assets/img/products/ppe-safety-hero.webp" alt="PPE Safety" loading="eager" fetchpriority="high" width="1680" height="944" decoding="async" />
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. KEY FACTS -->
-    <section class="gk-band pp89-sec" aria-label="Key facts">
-      <div class="gk-wrap">
-        <span class="gk-eyebrow pp89-eyebrow">At a glance</span>
-        <div class="pp-glance pp88-glance pp89-glance">
-          <div class="pp-glance-cell pp88-glance-cell pp89-glance-cell">
-            <i class="bi bi-shield-check pp88-glance-icon pp89-glance-icon" aria-hidden="true"></i>
-            <span class="pp-glance-label pp88-glance-label pp89-glance-label">PPE classes listed</span>
-            <span class="pp-glance-value pp88-glance-value pp89-glance-value">Helmets, vests</span>
-          </div>
-          <div class="pp-glance-cell pp88-glance-cell pp89-glance-cell">
-            <i class="bi bi-camera-video pp88-glance-icon pp89-glance-icon" aria-hidden="true"></i>
-            <span class="pp-glance-label pp88-glance-label pp89-glance-label">Input</span>
-            <span class="pp-glance-value pp88-glance-value pp89-glance-value">Camera footage</span>
-          </div>
-          <div class="pp-glance-cell pp88-glance-cell pp89-glance-cell">
-            <i class="bi bi-building pp88-glance-icon pp89-glance-icon" aria-hidden="true"></i>
-            <span class="pp-glance-label pp88-glance-label pp89-glance-label">Sector</span>
-            <span class="pp-glance-value pp88-glance-value pp89-glance-value">Manufacturing</span>
-          </div>
-          <div class="pp-glance-cell pp88-glance-cell pp89-glance-cell">
-            <i class="bi bi-gear pp88-glance-icon pp89-glance-icon" aria-hidden="true"></i>
-            <span class="pp-glance-label pp88-glance-label pp89-glance-label">Integration</span>
-            <span class="pp-glance-value pp88-glance-value pp89-glance-value">Review process</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. PROBLEM TO EXPLORE -->
-    <section class="gk-band pp89-sec pp88-problem-section pp93-sec" aria-labelledby="ppe-problem-h2">
-      <div class="gk-wrap">
-        <div class="gk-head">
-          <div>
-            <span class="gk-eyebrow pp89-eyebrow">Product concept</span>
-            <h2 id="ppe-problem-h2" class="pp88-problem-h2 pp89-h2">Problem to explore</h2>
-          </div>
-        </div>
-        <div class="pp-problem-grid pp88-problem-grid pp89-problem-grid pp93-problem-grid" data-count="2">
-          <article class="pp-problem-card pp88-problem-card pp89-card pp89-problem-card pp91-problem-card pp93-problem-card" tabindex="0">
-            <span class="pp88-problem-num pp89-num pp91-problem-num pp93-problem-num" aria-hidden="true">01</span>
-            <i class="bi bi-eye pp88-problem-icon pp89-icon-tile pp91-problem-icon pp93-icon-tile" aria-hidden="true"></i>
-            <div class="pp93-problem-body">
-              <h3 class="pp88-problem-title pp89-problem-title pp91-problem-title pp93-problem-title">Site policy review</h3>
-              <p class="pp88-problem-desc pp89-problem-desc pp91-problem-desc pp93-problem-desc">Organizations may want to review whether required protective equipment appears in camera views.</p>
+      <!-- 1. HERO -->
+      <section class="ppe-hero" aria-labelledby="ppe-hero-title">
+        <div class="ppe-hero-grid" aria-hidden="true"></div>
+        <div class="ppe-hero-glow" aria-hidden="true"></div>
+        <div class="ppe-wrap">
+          <div class="ppe-hero-inner">
+            <span class="ppe-pill">
+              <span class="ppe-pill-dot" aria-hidden="true"></span>
+              AI PPE SAFETY MONITOR
+            </span>
+            <h1 id="ppe-hero-title">
+              PPE Safety<br />
+              <span class="ppe-h1-grad">Monitoring</span>
+            </h1>
+            <p class="ppe-hero-sub">Computer vision that checks protective equipment in your camera views and flags what is missing for your safety team.</p>
+            <div class="ppe-hero-actions">
+              <a class="ppe-btn ppe-btn--primary" href="#quote">Get free quote</a>
+              <a class="ppe-btn ppe-btn--outline" href="#items">Explore checks</a>
             </div>
-          </article>
-          <article class="pp-problem-card pp88-problem-card pp89-card pp89-problem-card pp91-problem-card pp93-problem-card" tabindex="0">
-            <span class="pp88-problem-num pp89-num pp91-problem-num pp93-problem-num" aria-hidden="true">02</span>
-            <i class="bi bi-person-check pp88-problem-icon pp89-icon-tile pp91-problem-icon pp93-icon-tile" aria-hidden="true"></i>
-            <div class="pp93-problem-body">
-              <h3 class="pp88-problem-title pp89-problem-title pp91-problem-title pp93-problem-title">Human review</h3>
-              <p class="pp88-problem-desc pp89-problem-desc pp91-problem-desc pp93-problem-desc">The appropriate policy, context, and human review process depend on each workplace.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. HOW IT COULD WORK -->
-    <section class="gk-band pp-workflow-section" aria-labelledby="ppe-workflow-h2">
-      <div class="gk-wrap">
-        <span class="gk-eyebrow">How it could work</span>
-        <h2 id="ppe-workflow-h2">Discussion workflow</h2>
-        <div class="pp-workflow-wrap" data-pp-workflow>
-          <div class="pp-workflow-list">
-            <div class="pp-step-card is-on" data-step="0">
-              <span class="pp-step-num">01</span>
-              <h3>Define the rules</h3>
-              <p>Define the site's PPE rules and relevant camera views.</p>
-            </div>
-            <div class="pp-step-card" data-step="1">
-              <span class="pp-step-num">02</span>
-              <h3>Discuss review</h3>
-              <p>Discuss a computer-vision review workflow using representative footage or images.</p>
-            </div>
-            <div class="pp-step-card" data-step="2">
-              <span class="pp-step-num">03</span>
-              <h3>Agree exceptions</h3>
-              <p>Agree how exceptions are reviewed and how information may be used.</p>
-            </div>
-          </div>
-          <div class="pp-workflow-media">
-            <div class="pp-workflow-img active" data-step="0">
-              <img src="../assets/img/ppesafety.webp" alt="PPE Safety step 1" loading="lazy" width="720" height="540" />
-            </div>
-            <div class="pp-workflow-img" data-step="1">
-              <img src="../assets/img/products/ppe-safety-hero.webp" alt="PPE Safety step 2" loading="lazy" width="720" height="540" />
-            </div>
-            <div class="pp-workflow-img" data-step="2">
-              <div class="pp-icon-panel">
-                <i class="bi bi-shield-check" aria-hidden="true"></i>
-                <span class="pp-chip">Exception review</span>
-                <span class="pp-chip">Information use</span>
-                <span class="pp-chip">Workflow agreement</span>
+            <div class="ppe-stats" aria-label="Product summary">
+              <div class="ppe-stat">
+                <strong>6</strong>
+                <span>equipment types to assess</span>
+              </div>
+              <div class="ppe-stat">
+                <strong>Existing CCTV</strong>
+                <span>usually works</span>
+              </div>
+              <div class="ppe-stat">
+                <strong>On site</strong>
+                <span>processing option</span>
+              </div>
+              <div class="ppe-stat">
+                <strong>India</strong>
+                <span>based in Panvel, Maharashtra</span>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 5. SPEC TABS -->
-    <section class="gk-band pp89-sec pp93-sec" aria-labelledby="ppe-spec-h2">
-      <div class="gk-wrap">
-        <div class="gk-head">
-          <div>
-            <span class="gk-eyebrow pp89-eyebrow">Specifications</span>
-            <h2 id="ppe-spec-h2" class="pp89-h2">Requirements to confirm</h2>
-          </div>
-        </div>
-        <div class="pp-tabs-wrap" data-pp-tabs>
-          <div class="pp-tab-bar-wrapper">
-            <div class="pp-tab-bar pp93-tab-bar" role="tablist" aria-label="PPE Safety requirements">
-              <button
-                class="pp-tab-btn pp93-tab-btn is-on"
-                type="button"
-                role="tab"
-                id="ppe-tab-0"
-                aria-controls="ppe-panel-0"
-                aria-selected="true"
-                data-img="../assets/img/ppesafety.webp"
-              >PPE classes</button>
-              <button
-                class="pp-tab-btn pp93-tab-btn"
-                type="button"
-                role="tab"
-                id="ppe-tab-1"
-                aria-controls="ppe-panel-1"
-                aria-selected="false"
-                tabindex="-1"
-                data-img="../assets/img/products/ppe-safety-hero.webp"
-              >Site conditions</button>
-              <button
-                class="pp-tab-btn pp93-tab-btn"
-                type="button"
-                role="tab"
-                id="ppe-tab-2"
-                aria-controls="ppe-panel-2"
-                aria-selected="false"
-                tabindex="-1"
-                data-img=""
-              >Integration</button>
-            </div>
-          </div>
-          <div class="pp-tab-panels pp93-tab-panels">
-            <div class="pp-tab-panel is-on pp89-tab-panel pp91-tab-panel pp93-tab-panel" id="ppe-panel-0" role="tabpanel" aria-labelledby="ppe-tab-0">
-              <div class="pp-tab-panel-grid pp93-tab-panel-grid">
-                <div class="pp-tab-copy pp93-tab-copy">
-                  <h3 class="pp89-tab-title pp91-tab-title pp93-tab-title">PPE classes</h3>
-                  <p class="pp89-tab-desc pp91-tab-desc pp93-tab-desc">Typical listings cover helmets, vests, and other visible compliance checks relevant to a workplace review policy.</p>
-                </div>
-                <div class="pp-tab-media pp93-tab-media">
-                  <div class="pp-tab-img-wrap pp89-tab-media-box pp91-tab-media-box pp93-tab-media-box">
-                    <img class="pp93-tab-img" src="../assets/img/ppesafety.webp" alt="PPE Safety PPE classes" loading="lazy" width="720" height="540" />
-                  </div>
-                </div>
+      <!-- 2. ZONE RULES -->
+      <section class="ppe-zone-band" aria-labelledby="ppe-zone-title">
+        <div class="ppe-wrap">
+          <div class="ppe-zone-inner">
+            <div class="ppe-zone-copy">
+              <span class="ppe-eyebrow">ZONE RULES</span>
+              <h2 id="ppe-zone-title">You decide what each area requires</h2>
+              <p>Tap the items for a zone. A person missing any of them is flagged for your team to review.</p>
+              <div class="ppe-toggles" role="group" aria-label="Required PPE items for this zone">
+                <button class="ppe-toggle is-on" type="button" aria-pressed="true" data-item="Helmet">
+                  <i class="bi bi-shield-fill-check" aria-hidden="true"></i> Helmet
+                </button>
+                <button class="ppe-toggle is-on" type="button" aria-pressed="true" data-item="Vest">
+                  <i class="bi bi-person-fill-check" aria-hidden="true"></i> Vest
+                </button>
+                <button class="ppe-toggle" type="button" aria-pressed="false" data-item="Gloves">
+                  <i class="bi bi-hand-index-thumb-fill" aria-hidden="true"></i> Gloves
+                </button>
+                <button class="ppe-toggle" type="button" aria-pressed="false" data-item="Boots">
+                  <i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Boots
+                </button>
               </div>
+              <p class="ppe-zone-live" id="ppe-zone-live" aria-live="polite" aria-atomic="true">
+                This zone requires: <strong>Helmet</strong>, <strong>Vest</strong>.
+              </p>
             </div>
-            <div class="pp-tab-panel pp89-tab-panel pp91-tab-panel pp93-tab-panel" id="ppe-panel-1" role="tabpanel" aria-labelledby="ppe-tab-1">
-              <div class="pp-tab-panel-grid pp93-tab-panel-grid">
-                <div class="pp-tab-copy pp93-tab-copy">
-                  <h3 class="pp89-tab-title pp91-tab-title pp93-tab-title">Site conditions</h3>
-                  <p class="pp89-tab-desc pp91-tab-desc pp93-tab-desc">Camera placement, lighting, and site-specific policy review are central to realistic PPE compliance monitoring.</p>
-                </div>
-                <div class="pp-tab-media pp93-tab-media">
-                  <div class="pp-tab-img-wrap pp89-tab-media-box pp91-tab-media-box pp93-tab-media-box">
-                    <img class="pp93-tab-img" src="../assets/img/products/ppe-safety-hero.webp" alt="PPE Safety site conditions" loading="lazy" width="720" height="540" />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="pp-tab-panel pp89-tab-panel pp91-tab-panel pp93-tab-panel" id="ppe-panel-2" role="tabpanel" aria-labelledby="ppe-tab-2">
-              <div class="pp-tab-panel-grid pp93-tab-panel-grid">
-                <div class="pp-tab-copy pp93-tab-copy">
-                  <h3 class="pp89-tab-title pp91-tab-title pp93-tab-title">Integration</h3>
-                  <p class="pp89-tab-desc pp91-tab-desc pp93-tab-desc">Organizations often pair the review workflow with escalation, audit trails, and human-in-the-loop decision support.</p>
-                  <div class="pp-chip-group pp89-chip-group">
-                    <span class="pp-chip pp89-chip pp91-chip">Escalation workflow</span>
-                    <span class="pp-chip pp89-chip pp91-chip">Audit trails</span>
-                    <span class="pp-chip pp89-chip pp91-chip">Human-in-the-loop</span>
-                  </div>
-                </div>
-                <div class="pp-tab-media pp93-tab-media">
-                  <div class="pp-icon-panel pp89-tab-media-box pp89-tab-media-icon pp91-tab-media-icon pp91-tab-media-box pp93-tab-media-box"><i class="bi bi-shield-check" aria-hidden="true"></i></div>
-                </div>
+            <div class="ppe-zone-media">
+              <div class="ppe-image-frame">
+                <img
+                  class="ppe-zone-img"
+                  alt="PPE monitoring screen showing workers checked for required equipment"
+                  width="1200" height="800"
+                />
+                <span class="ppe-image-note" aria-hidden="true">Image coming soon</span>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 6. FAQ -->
-    <section class="gk-band pp89-sec" aria-labelledby="ppe-faq-h2">
-      <div class="gk-wrap">
-        <div class="pp-faq-wrap">
-          <div class="pp-faq-intro-col">
-            <span class="gk-eyebrow pp89-eyebrow">Frequently asked questions</span>
-            <h2 id="ppe-faq-h2" class="pp89-h2">Common questions</h2>
-            <p class="pp89-lede">Answers to questions about the PPE Safety concept.</p>
-            <a href="contact.html" class="pp90-contact-btn">Contact Us <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      <!-- 3. CHECKS -->
+      <section class="ppe-checks-band" id="items" aria-labelledby="ppe-checks-title">
+        <div class="ppe-wrap">
+          <span class="ppe-eyebrow">WHAT IT CAN CHECK</span>
+          <h2 id="ppe-checks-title">Complete PPE checks under one system</h2>
+          <p class="ppe-checks-sub">What a camera can see depends on the view. Each item is tested on your footage.</p>
+
+          <!-- Two large cards -->
+          <div class="ppe-checks-large">
+            <article class="ppe-check-card ppe-check-card--large">
+              <div class="ppe-check-icon" aria-hidden="true">
+                <i class="bi bi-shield-fill-check"></i>
+              </div>
+              <div class="ppe-check-body">
+                <span class="ppe-check-tag">Good from CCTV</span>
+                <h3>Safety helmets</h3>
+                <p>Flags people without a helmet in marked zones.</p>
+                <a class="ppe-btn ppe-btn--outline ppe-btn--sm" href="#quote">Get quote</a>
+              </div>
+            </article>
+            <article class="ppe-check-card ppe-check-card--large">
+              <div class="ppe-check-icon" aria-hidden="true">
+                <i class="bi bi-person-fill-check"></i>
+              </div>
+              <div class="ppe-check-body">
+                <span class="ppe-check-tag">Good from CCTV</span>
+                <h3>High-visibility vests</h3>
+                <p>Flags people without a hi-vis vest.</p>
+                <a class="ppe-btn ppe-btn--outline ppe-btn--sm" href="#quote">Get quote</a>
+              </div>
+            </article>
           </div>
-          <div class="pp-acc" data-pp-acc>
-            <div class="pp-acc-item">
-              <button class="pp-acc-q is-on pp89-acc-q pp91-acc-q" type="button" aria-expanded="true" aria-controls="pp89-ppe-a-1" id="pp89-ppe-a-1-btn">
-                <span class="pp89-acc-num pp91-acc-num" aria-hidden="true">01</span>
-                <span class="pp89-acc-qtext pp91-acc-qtext">Does this replace workplace safety staff?</span>
-                <i class="bi bi-plus-lg pp-acc-icon pp89-acc-icon pp91-acc-icon" aria-hidden="true"></i>
+
+          <!-- Four small cards -->
+          <div class="ppe-checks-small">
+            <article class="ppe-check-card ppe-check-card--small">
+              <div class="ppe-check-icon ppe-check-icon--sm" aria-hidden="true">
+                <i class="bi bi-hand-index-thumb-fill"></i>
+              </div>
+              <div class="ppe-check-body">
+                <span class="ppe-check-tag">Needs a close view</span>
+                <h3>Gloves</h3>
+                <p>Checks hands at workstations.</p>
+              </div>
+            </article>
+            <article class="ppe-check-card ppe-check-card--small">
+              <div class="ppe-check-icon ppe-check-icon--sm" aria-hidden="true">
+                <i class="bi bi-eye-fill"></i>
+              </div>
+              <div class="ppe-check-body">
+                <span class="ppe-check-tag">Needs a close view</span>
+                <h3>Eye and face protection</h3>
+                <p>Goggles and face shields at fixed points.</p>
+              </div>
+            </article>
+            <article class="ppe-check-card ppe-check-card--small">
+              <div class="ppe-check-icon ppe-check-icon--sm" aria-hidden="true">
+                <i class="bi bi-geo-alt-fill"></i>
+              </div>
+              <div class="ppe-check-body">
+                <span class="ppe-check-tag">Tested on your footage</span>
+                <h3>Safety footwear</h3>
+                <p>Checks footwear at entry points.</p>
+              </div>
+            </article>
+            <article class="ppe-check-card ppe-check-card--small">
+              <div class="ppe-check-icon ppe-check-icon--sm" aria-hidden="true">
+                <i class="bi bi-shield-exclamation"></i>
+              </div>
+              <div class="ppe-check-body">
+                <span class="ppe-check-tag">Tested on your footage</span>
+                <h3>Masks and respirators</h3>
+                <p>Checks for a mask at entry points.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. WHY FRAMEIQ -->
+      <section class="ppe-why-band" aria-labelledby="ppe-why-title">
+        <div class="ppe-wrap">
+          <div class="ppe-why-header">
+            <h2 id="ppe-why-title">Built for Indian industry.</h2>
+            <p>We work with your safety team, from camera to alert.</p>
+          </div>
+          <div class="ppe-why-grid">
+            <article class="ppe-why-card">
+              <span class="ppe-why-num" aria-hidden="true">01</span>
+              <h3>Existing CCTV</h3>
+              <p>Usually works for safety use cases. Confirmed at the plant visit.</p>
+            </article>
+            <article class="ppe-why-card">
+              <span class="ppe-why-num" aria-hidden="true">02</span>
+              <h3>Processing on site</h3>
+              <p>Can run on a computer inside your plant.</p>
+            </article>
+            <article class="ppe-why-card">
+              <span class="ppe-why-num" aria-hidden="true">03</span>
+              <h3>Zone rules</h3>
+              <p>Each area gets its own required items.</p>
+            </article>
+            <article class="ppe-why-card">
+              <span class="ppe-why-num" aria-hidden="true">04</span>
+              <h3>Human review</h3>
+              <p>Flagged frames go to your team, who decide.</p>
+            </article>
+            <article class="ppe-why-card">
+              <span class="ppe-why-num" aria-hidden="true">05</span>
+              <h3>Supervisor alerts</h3>
+              <p>Alerts reach the right person, scoped to your site.</p>
+            </article>
+            <article class="ppe-why-card">
+              <span class="ppe-why-num" aria-hidden="true">06</span>
+              <h3>Compliance records</h3>
+              <p>Daily records to support safety reviews.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. HOW IT WORKS -->
+      <section class="ppe-how-band" aria-labelledby="ppe-how-title">
+        <div class="ppe-wrap">
+          <h2 id="ppe-how-title" class="ppe-section-title">From first visit to live checks</h2>
+          <ol class="ppe-pipeline" role="list">
+            <li class="ppe-pipe-step">
+              <span class="ppe-pipe-num" aria-hidden="true">1</span>
+              <strong>Plant visit</strong>
+              <p>We see your cameras and zones.</p>
+            </li>
+            <li class="ppe-pipe-step">
+              <span class="ppe-pipe-num" aria-hidden="true">2</span>
+              <strong>Proof on your footage</strong>
+              <p>We test on your own views.</p>
+            </li>
+            <li class="ppe-pipe-step">
+              <span class="ppe-pipe-num" aria-hidden="true">3</span>
+              <strong>Install</strong>
+              <p>Edge computer, alerts, dashboard.</p>
+            </li>
+            <li class="ppe-pipe-step">
+              <span class="ppe-pipe-num" aria-hidden="true">4</span>
+              <strong>Improve</strong>
+              <p>Monitoring and retraining.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 6. INDUSTRIES -->
+      <section class="ppe-industries-band" aria-labelledby="ppe-ind-title">
+        <div class="ppe-wrap">
+          <h2 id="ppe-ind-title" class="ppe-section-title">Made for demanding sites</h2>
+          <p class="ppe-ind-note">Suitability is confirmed for each site.</p>
+          <ul class="ppe-ind-grid" role="list">
+            <li class="ppe-ind-chip"><i class="bi bi-droplet-fill" aria-hidden="true"></i> Chemical and pharma</li>
+            <li class="ppe-ind-chip"><i class="bi bi-building" aria-hidden="true"></i> Construction</li>
+            <li class="ppe-ind-chip"><i class="bi bi-tools" aria-hidden="true"></i> Steel and metal</li>
+            <li class="ppe-ind-chip"><i class="bi bi-fuel-pump-fill" aria-hidden="true"></i> Oil and gas</li>
+            <li class="ppe-ind-chip"><i class="bi bi-gear-fill" aria-hidden="true"></i> Manufacturing</li>
+            <li class="ppe-ind-chip"><i class="bi bi-car-front-fill" aria-hidden="true"></i> Automotive</li>
+            <li class="ppe-ind-chip"><i class="bi bi-basket-fill" aria-hidden="true"></i> Food processing</li>
+            <li class="ppe-ind-chip"><i class="bi bi-lightning-fill" aria-hidden="true"></i> Power and utilities</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 7. ESTIMATOR -->
+      <section class="ppe-est-band" aria-labelledby="ppe-est-title">
+        <div class="ppe-wrap">
+          <h2 id="ppe-est-title" class="ppe-section-title">What do manual PPE rounds cost?</h2>
+          <p class="ppe-est-sub">Move the sliders. This is an estimate from your own numbers, not a promise.</p>
+          <div class="ppe-est-inner">
+            <div class="ppe-est-inputs">
+              <p class="ppe-est-hint">Example values, change them to yours</p>
+
+              <div class="ppe-slider-row">
+                <label class="ppe-slider-label" for="ppe-s-hours">
+                  Hours per day on PPE rounds
+                  <span class="ppe-slider-val" id="ppe-s-hours-val">4</span>
+                </label>
+                <input class="ppe-slider" id="ppe-s-hours" type="range" min="1" max="24" step="1" value="4" aria-valuemin="1" aria-valuemax="24" aria-valuenow="4" />
+                <div class="ppe-slider-range"><span>1</span><span>24</span></div>
+              </div>
+
+              <div class="ppe-slider-row">
+                <label class="ppe-slider-label" for="ppe-s-rate">
+                  Cost per hour (&#8377;)
+                  <span class="ppe-slider-val" id="ppe-s-rate-val">250</span>
+                </label>
+                <input class="ppe-slider" id="ppe-s-rate" type="range" min="100" max="1000" step="50" value="250" aria-valuemin="100" aria-valuemax="1000" aria-valuenow="250" />
+                <div class="ppe-slider-range"><span>&#8377;100</span><span>&#8377;1,000</span></div>
+              </div>
+
+              <div class="ppe-slider-row">
+                <label class="ppe-slider-label" for="ppe-s-days">
+                  Working days per year
+                  <span class="ppe-slider-val" id="ppe-s-days-val">300</span>
+                </label>
+                <input class="ppe-slider" id="ppe-s-days" type="range" min="200" max="365" step="5" value="300" aria-valuemin="200" aria-valuemax="365" aria-valuenow="300" />
+                <div class="ppe-slider-range"><span>200</span><span>365</span></div>
+              </div>
+
+              <div class="ppe-slider-row">
+                <label class="ppe-slider-label" for="ppe-s-share">
+                  Share of rounds assisted %
+                  <span class="ppe-slider-val" id="ppe-s-share-val">50%</span>
+                </label>
+                <input class="ppe-slider" id="ppe-s-share" type="range" min="10" max="90" step="5" value="50" aria-valuemin="10" aria-valuemax="90" aria-valuenow="50" />
+                <div class="ppe-slider-range"><span>10%</span><span>90%</span></div>
+              </div>
+
+              <p class="ppe-est-disclaimer">Excludes hardware, software and support costs.</p>
+              <a class="ppe-est-roi-link" href="roi-ppe-safety.html">Open the full PPE ROI calculator &rarr;</a>
+            </div>
+
+            <div class="ppe-est-results" aria-live="polite" aria-atomic="true">
+              <div class="ppe-est-result-card">
+                <span class="ppe-est-result-label">Cost per year</span>
+                <strong class="ppe-est-result-val" id="ppe-est-cost">&#8377;3,00,000</strong>
+                <span class="ppe-est-result-sub">hours &times; rate &times; days</span>
+              </div>
+              <div class="ppe-est-result-card">
+                <span class="ppe-est-result-label">Hours freed per year</span>
+                <strong class="ppe-est-result-val" id="ppe-est-hours">600</strong>
+                <span class="ppe-est-result-sub">hours &times; days &times; share</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. QUESTIONS (accordion) -->
+      <section class="ppe-faq-band" aria-labelledby="ppe-faq-title">
+        <div class="ppe-wrap">
+          <h2 id="ppe-faq-title" class="ppe-section-title">Questions</h2>
+          <div class="ppe-acc" id="ppe-acc">
+
+            <div class="ppe-acc-item">
+              <button class="ppe-acc-q" type="button"
+                aria-expanded="false"
+                aria-controls="ppe-a-1"
+                id="ppe-q-1">
+                <span>Can we use our current cameras?</span>
+                <i class="bi bi-plus-lg ppe-acc-icon" aria-hidden="true"></i>
               </button>
-              <div class="pp-acc-a pp89-acc-a pp91-acc-a" role="region" id="pp89-ppe-a-1" aria-labelledby="pp89-ppe-a-1-btn" aria-hidden="false">
-                <div class="pp89-acc-inner pp91-acc-inner"><p class="pp89-acc-ans pp91-acc-ans">No such claim is made. Appropriate human review and workplace policy remain matters to discuss with your organization.</p></div>
+              <div class="ppe-acc-a" id="ppe-a-1" role="region" aria-labelledby="ppe-q-1" hidden>
+                <p>Usually yes for helmets and vests. Angle, distance and light decide it.</p>
               </div>
             </div>
-            <div class="pp-acc-item">
-              <button class="pp-acc-q pp89-acc-q pp91-acc-q" type="button" aria-expanded="false" aria-controls="pp89-ppe-a-2" id="pp89-ppe-a-2-btn">
-                <span class="pp89-acc-num pp91-acc-num" aria-hidden="true">02</span>
-                <span class="pp89-acc-qtext pp91-acc-qtext">Which PPE can be reviewed?</span>
-                <i class="bi bi-plus-lg pp-acc-icon pp89-acc-icon pp91-acc-icon" aria-hidden="true"></i>
+
+            <div class="ppe-acc-item">
+              <button class="ppe-acc-q" type="button"
+                aria-expanded="false"
+                aria-controls="ppe-a-2"
+                id="ppe-q-2">
+                <span>Does it identify people by face?</span>
+                <i class="bi bi-plus-lg ppe-acc-icon" aria-hidden="true"></i>
               </button>
-              <div class="pp-acc-a pp89-acc-a pp91-acc-a" role="region" id="pp89-ppe-a-2" aria-labelledby="pp89-ppe-a-2-btn" aria-hidden="true">
-                <div class="pp89-acc-inner pp91-acc-inner"><p class="pp89-acc-ans pp91-acc-ans">The existing AI Store listing mentions helmets and vests. Any further scope is to be confirmed.</p></div>
+              <div class="ppe-acc-a" id="ppe-a-2" role="region" aria-labelledby="ppe-q-2" hidden>
+                <p>PPE checks look for equipment. Privacy needs are agreed with you before setup.</p>
               </div>
             </div>
-            <div class="pp-acc-item">
-              <button class="pp-acc-q pp89-acc-q pp91-acc-q" type="button" aria-expanded="false" aria-controls="pp89-ppe-a-3" id="pp89-ppe-a-3-btn">
-                <span class="pp89-acc-num pp91-acc-num" aria-hidden="true">03</span>
-                <span class="pp89-acc-qtext pp91-acc-qtext">What does it cost?</span>
-                <i class="bi bi-plus-lg pp-acc-icon pp89-acc-icon pp91-acc-icon" aria-hidden="true"></i>
+
+            <div class="ppe-acc-item">
+              <button class="ppe-acc-q" type="button"
+                aria-expanded="false"
+                aria-controls="ppe-a-3"
+                id="ppe-q-3">
+                <span>Is every alert correct?</span>
+                <i class="bi bi-plus-lg ppe-acc-icon" aria-hidden="true"></i>
               </button>
-              <div class="pp-acc-a pp89-acc-a pp91-acc-a" role="region" id="pp89-ppe-a-3" aria-labelledby="pp89-ppe-a-3-btn" aria-hidden="true">
-                <div class="pp89-acc-inner pp91-acc-inner"><p class="pp89-acc-ans pp91-acc-ans">Pricing is on enquiry.</p></div>
+              <div class="ppe-acc-a" id="ppe-a-3" role="region" aria-labelledby="ppe-q-3" hidden>
+                <p>No system is always right, so your team reviews flagged frames.</p>
               </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. QUOTE -->
+      <section class="ppe-quote-band" id="quote" aria-labelledby="ppe-quote-title">
+        <div class="ppe-wrap">
+          <div class="ppe-quote-inner">
+            <div class="ppe-quote-info">
+              <h2 id="ppe-quote-title">Request a quote or free plant visit</h2>
+              <p>Tell us what you need to check. We will say what a camera can and cannot do.</p>
+              <ul class="ppe-contact-list" role="list">
+                <li>
+                  <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                  <span>Panvel, Maharashtra, India</span>
+                </li>
+                <li>
+                  <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+                  <a href="tel:+919423149303">+91 94231 49303</a>
+                </li>
+                <li>
+                  <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+                  <a href="mailto:official@cvframeiq.com">official@cvframeiq.com</a>
+                </li>
+              </ul>
+            </div>
+            <div class="ppe-quote-form">
+              <form class="ppe-form" id="ppe-form" novalidate>
+                <div class="ppe-field">
+                  <label for="ppe-f-name">Full name <span class="ppe-req" aria-hidden="true">*</span></label>
+                  <input id="ppe-f-name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+                  <span class="ppe-field-err" id="ppe-err-name" role="alert"></span>
+                </div>
+                <div class="ppe-field">
+                  <label for="ppe-f-company">Company</label>
+                  <input id="ppe-f-company" name="company" type="text" autocomplete="organization" placeholder="Company name" />
+                </div>
+                <div class="ppe-field">
+                  <label for="ppe-f-phone">Phone <span class="ppe-req-note">(phone or email required)</span></label>
+                  <input id="ppe-f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 ..." />
+                  <span class="ppe-field-err" id="ppe-err-contact" role="alert"></span>
+                </div>
+                <div class="ppe-field">
+                  <label for="ppe-f-email">Email</label>
+                  <input id="ppe-f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" />
+                </div>
+                <div class="ppe-field">
+                  <label for="ppe-f-check">What should we check?</label>
+                  <textarea id="ppe-f-check" name="check" rows="4" placeholder="Describe your site, zones and equipment..."></textarea>
+                </div>
+                <p class="ppe-form-note">Your email app will open with the details filled in.</p>
+                <button class="ppe-btn ppe-btn--primary ppe-btn--full" type="submit">Send enquiry by email</button>
+              </form>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 7. RELATED PRODUCTS -->
-    <section class="gk-band pp89-sec pp89-sec--last pp93-sec" aria-labelledby="ppe-related-h2">
-      <div class="gk-wrap">
-        <div class="gk-head">
-          <div>
-            <span class="gk-eyebrow pp89-eyebrow">Also explore</span>
-            <h2 id="ppe-related-h2" class="pp89-h2">Related products</h2>
-          </div>
-        </div>
-        <div class="pp-related-grid pp93-related-grid">
-          <a class="pp-related-card pp89-related-card pp91-related-card pp93-related-card" href="pcb-guardian.html">
-            <i class="bi bi-cpu pp93-related-icon" aria-hidden="true"></i>
-            <strong>PCB Guardian</strong>
-            <span>Discuss a computer-vision PCB inspection concept.</span>
-            <i class="bi bi-arrow-right pp93-related-arrow" aria-hidden="true"></i>
-          </a>
-          <a class="pp-related-card pp89-related-card pp91-related-card pp93-related-card" href="beejhealth.html">
-            <i class="bi bi-flower1 pp93-related-icon" aria-hidden="true"></i>
-            <strong>BeejHealth</strong>
-            <span>AI crop health advisory for Indian agriculture.</span>
-            <i class="bi bi-arrow-right pp93-related-arrow" aria-hidden="true"></i>
-          </a>
-          <a class="pp-related-card pp89-related-card pp91-related-card pp93-related-card" href="autolabel.html">
-            <i class="bi bi-tag pp93-related-icon" aria-hidden="true"></i>
-            <strong>AutoLabel</strong>
-            <span>Discuss image annotation and data preparation requirements.</span>
-            <i class="bi bi-arrow-right pp93-related-arrow" aria-hidden="true"></i>
-          </a>
-        </div>
-      </div>
-    </section>
+    </main>
 
-  </main>
-
-  <div id="site-footer"></div>
-</body>
+    <div id="site-footer"></div>
+  </body>
 </html>

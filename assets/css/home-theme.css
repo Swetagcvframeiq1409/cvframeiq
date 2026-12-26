@@ -107,10 +107,6 @@ html[data-theme="light"] body.frameiq-home #main-content .roi-results .roi-cta {
   color: #4C1D95;
 }
 
-html[data-theme="light"] body.frameiq-home .footer-cta :is(.footer-cta__eyebrow, .footer-cta__sub) {
-  color: #fff;
-}
-
 html[data-theme="light"] body.frameiq-home #main-content .sf-step--highlight :is(.sf-step-title, .sf-step-desc) {
   color: #fff;
 }

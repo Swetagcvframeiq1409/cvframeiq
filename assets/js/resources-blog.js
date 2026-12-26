@@ -6,12 +6,12 @@
     {
       slug:     'edge-vs-cloud-video-analytics',
       category: 'Technology',
-      title:    "Edge vs Cloud Video Analytics: What's Right for You?",
+      title:    "Edge vs Cloud Video Analytic: What's Right for You?",
       desc:     'A comprehensive comparison of processing architectures to help you choose the best deployment strategy for your computer vision needs.',
       author:   { initials: 'JW', name: 'James Wilson' },
       date:     '1/28/2025',
       readTime: '7 min read',
-      imgSrc:   '',
+      imgSrc:   '../assets/images/blog-edge-cloud.jpg',
       imgAlt:   'Edge and cloud AI video analytics architecture comparison',
       href:     'blog-article.html?slug=edge-vs-cloud-video-analytics'
     },
@@ -23,7 +23,7 @@
       author:   { initials: 'AT', name: 'Alex Thompson' },
       date:     '2/1/2025',
       readTime: '5 min read',
-      imgSrc:   '',
+      imgSrc:   '../assets/images/blog-traffic.jpg',
       imgAlt:   'AI-powered traffic management system monitoring city intersections',
       href:     'blog-article.html?slug=revolutionizing-traffic-management-with-ai'
     },
@@ -35,16 +35,16 @@
       author:   { initials: 'PS', name: 'Priya Sharma' },
       date:     '1/25/2025',
       readTime: '6 min read',
-      imgSrc:   '',
+      imgSrc:   '../assets/images/blog-agriculture.jpg',
       imgAlt:   'AI monitoring crops from above using drone imagery and deep learning',
       href:     'blog-article.html?slug=ai-in-agriculture-monitoring-crops-from-above'
     }
   ];
 
   /* ── DOM refs ── */
-  const grid    = document.getElementById('bl-grid');
-  const emptyEl = document.getElementById('bl-empty');
-  const tabsEl  = document.getElementById('bl-tabs');
+  const grid     = document.getElementById('bl-grid');
+  const emptyEl  = document.getElementById('bl-empty');
+  const tabsEl   = document.getElementById('bl-tabs');
   const clearBtn = document.getElementById('bl-clear');
 
   if (!grid || !tabsEl) return;
@@ -52,29 +52,27 @@
   /* ── State ── */
   let activeCategory = 'All';
 
-  /* ── Build image element; returns div with plain box if image missing ── */
+  /* ── Build image wrapper ── */
   function makeImgWrap(article, isFeatured) {
     const wrap = document.createElement('div');
     wrap.className = 'bl-card-img';
 
-    if (!article.imgSrc) {
-      wrap.classList.add('bl-card-img--empty');
-      wrap.setAttribute('role', 'img');
-      wrap.setAttribute('aria-label', article.imgAlt);
-      return wrap;
-    }
-
     const img = document.createElement('img');
-    img.src    = article.imgSrc;
-    img.alt    = article.imgAlt;
-    img.width  = 1200;
-    img.height = isFeatured ? 800 : 750;
+    img.src     = article.imgSrc;
+    img.alt     = article.imgAlt;
+    img.width   = 1200;
+    img.height  = isFeatured ? 800 : 750;
     img.decoding = 'async';
+    /* No lazy-loading on featured; lazy on others is fine but must NOT use
+       opacity fade — the browser handles lazy natively without hiding the img */
     if (!isFeatured) img.loading = 'lazy';
 
+    /* If the file is missing, show a styled fallback tile */
     img.addEventListener('error', () => {
       wrap.innerHTML = '';
       wrap.classList.add('bl-card-img--empty');
+      wrap.setAttribute('role', 'img');
+      wrap.setAttribute('aria-label', article.imgAlt);
       const icon = document.createElement('i');
       icon.className = 'bi bi-image';
       icon.setAttribute('aria-hidden', 'true');
@@ -102,7 +100,7 @@
     h.textContent = article.title;
     body.appendChild(h);
 
-    // Description
+    // Description — always fully visible
     const desc = document.createElement('p');
     desc.className = 'bl-card-desc';
     desc.textContent = article.desc;
@@ -143,7 +141,7 @@
     a.dataset.cat = article.category;
     a.setAttribute('aria-label', article.title);
 
-    if (!featured) a.appendChild(makeImgWrap(article, featured));
+    a.appendChild(makeImgWrap(article, featured));
     a.appendChild(makeBody(article, featured));
     return a;
   }
@@ -162,9 +160,6 @@
     }
     emptyEl.hidden = true;
 
-    // First article is featured (full-width, image-left) only when showing All
-    // or when the first filtered result is Technology. When a specific filter is
-    // active the Technology card uses the normal layout per spec.
     filtered.forEach((article, i) => {
       const isFeatured = activeCategory === 'All' && i === 0;
       grid.appendChild(makeCard(article, isFeatured));
