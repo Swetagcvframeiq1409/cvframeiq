@@ -398,6 +398,13 @@ html[data-theme="light"] #main-content.pr-page .pr-step-card__number {
   text-decoration: underline;
 }
 
+/* Banner text is always white — dark violet background in both themes */
+html[data-theme="light"] #main-content.pr-page .pr-banner h2,
+html[data-theme="light"] #main-content.pr-page .pr-banner p,
+html[data-theme="light"] .pr-banner__contacts a {
+  color: #FFFFFF;
+}
+
 body.pr-page .footer-cta {
   display: none;
 }

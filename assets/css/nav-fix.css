@@ -2122,6 +2122,12 @@ html.menu-open { overflow: hidden; }
     color: var(--hdr-text-strong);
   }
 
+  /* Light theme: strengthen toggle border so it meets 3:1 contrast on white header */
+  :root[data-theme="light"] .mobile-menu__toggle {
+    border-color: #9B8EC4;
+    color: #14122B;
+  }
+
   .mobile-menu__toggle:hover {
     background: var(--hdr-hover);
   }

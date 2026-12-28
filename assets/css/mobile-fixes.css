@@ -1400,3 +1400,33 @@
     height: 40px;
   }
 }
+
+/* Light-theme mobile fixes: keep the header toggle visible in both states
+   and give the mobile Login action a readable white-theme surface. */
+@media (max-width: 440px) {
+  :root[data-theme="light"] .header-actions .mobile-menu__toggle,
+  :root[data-theme="light"] .site-header.is-scrolled .mobile-menu__toggle {
+    display: inline-flex;
+    visibility: visible;
+    opacity: 1;
+    background: #F4F4F8;
+    border-color: #9B8EC4;
+    color: #14122B;
+  }
+
+  :root[data-theme="light"] .mobile-menu__footer a.mobile-menu__login,
+  :root[data-theme="light"] .mobile-menu__login {
+    background: #F7F5FF;
+    border: 1px solid #D8C6FF;
+    color: #14122B;
+  }
+
+  :root[data-theme="light"] .mobile-menu__footer a.mobile-menu__login:hover,
+  :root[data-theme="light"] .mobile-menu__footer a.mobile-menu__login:focus-visible,
+  :root[data-theme="light"] .mobile-menu__login:hover,
+  :root[data-theme="light"] .mobile-menu__login:focus-visible {
+    background: #F1E9FF;
+    border-color: #B39BEA;
+    color: #14122B;
+  }
+}

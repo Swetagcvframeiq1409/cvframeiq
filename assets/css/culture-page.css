@@ -1,318 +1,493 @@
-/* culture-page.css — Culture page only */
+/* culture-page.css — Culture page only, prefix: cu- */
 
-body.page-culture {
-  background: #f4f4f4;
-  color: #111;
+/* ── Page-level tokens ── */
+:root {
+  --pg-bg:     #07061A;
+  --pg-card:   #121028;
+  --pg-soft:   #1B1740;
+  --pg-text:   #FFFFFF;
+  --pg-muted:  #C9C3E8;
+  --pg-line:   #2E2758;
+  --pg-accent: #A78BFA;
 }
 
-body.page-culture {
-  background: #fff;
-  color: #111114;
-  color-scheme: light;
+html[data-theme="light"] {
+  --pg-bg:     #FCFBFF;
+  --pg-card:   #FFFFFF;
+  --pg-soft:   #F1EEFC;
+  --pg-text:   #120E24;
+  --pg-muted:  #575170;
+  --pg-line:   #E2DDF2;
+  --pg-accent: #6D28D9;
 }
 
-.cu-page {
-  --cu-bg: #fff;
-  --cu-surface: #ffffff;
-  --cu-text: #111114;
-  --cu-muted: #5f5f68;
-  --cu-border: rgba(17, 17, 17, .08);
-  --cu-accent: #6542c8;
-  --cu-paper: #f8f7f4;
-  --header-h: 80px;
-  background: #fff;
-  color: var(--cu-text);
+/* Dark-always: override base.css bands */
+html, body { background: var(--pg-bg); }
+#main-content {
+  background: var(--pg-bg);
+  color: var(--pg-text);
 }
 
-html,
-body {
-  overflow-x: clip;
+/* Reveal: only hides when JS is available; no-JS always shows content */
+html.js .cu-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
-.cu-wrap {
-  width: min(1240px, calc(100% - 48px));
-  margin-inline: auto;
-}
-
-.cu-pan {
-  position: relative;
-  background: #fff;
-  min-height: 100vh;
-}
-
-.cu-pan__sticky {
-  position: sticky;
-  top: var(--header-h, 76px);
-  height: calc(100vh - var(--header-h, 76px));
-  overflow: hidden;
-  background: #fff;
-  display: flex;
-  flex-direction: column;
-}
-
-.cu-pan__head {
-  position: relative;
-  z-index: 2;
-  padding-top: clamp(24px, 2.5vw, 42px);
-  padding-bottom: 0;
-}
-
-.cu-crumb {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: rgba(17,17,17,.6);
-  margin: 0 0 28px;
-}
-
-.cu-crumb a,
-.cu-crumb span {
-  color: inherit;
-  text-decoration: none;
-}
-
-.cu-crumb i {
-  font-size: 10px;
-}
-
-.cu-hero-copy {
-  max-width: 760px;
-}
-
-.cu-title {
-  margin: 0;
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 300;
-  font-size: clamp(2.8rem, 5vw, 6rem);
-  line-height: .95;
-  letter-spacing: -.06em;
-  color: #111;
-}
-
-.cu-lead {
-  margin: 18px 0 0;
-  max-width: 44rem;
-  font-size: clamp(1rem, 1.5vw, 1.3rem);
-  line-height: 1.5;
-  color: rgba(17,17,17,.72);
-}
-
-.cu-pan__viewport {
-  position: relative;
-  width: 100%;
-  height: clamp(310px, 58vh, 760px);
-  overflow: hidden;
-  background: #fff;
-  margin-top: auto;
-  z-index: 1;
-}
-
-.cu-pan__track {
-  display: flex;
-  align-items: stretch;
-  width: max-content;
-  height: 100%;
-  will-change: transform;
-  transform: translate3d(0, 0, 0);
-}
-
-.cu-pan__tile {
-  display: block;
-  width: auto;
-  height: 100%;
-  flex: 0 0 auto;
-  margin: 0;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  object-fit: contain;
-  background: #fff;
-}
-
-.cu-pan__tile + .cu-pan__tile {
-  margin-left: -1px;
-}
-
-.cu-pan__hint {
-  position: absolute;
-  left: 50%;
-  bottom: 22px;
-  transform: translateX(-50%);
-  margin: 0;
-  font-size: .72rem;
-  line-height: 1;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: rgba(17,17,17,.68);
-  z-index: 3;
-  pointer-events: none;
-}
-
-.cu-pan__img-fallback {
-  height: 100%;
-  min-width: 1px;
-  background: #fff;
-  border: 1px solid rgba(17,17,17,.05);
-  box-sizing: border-box;
-}
-
-.cu-gallery {
-  background: #f4f4f4;
-  padding: clamp(42px, 5vw, 80px) 0 clamp(52px, 7vw, 90px);
-}
-
-.cu-gallery-grid {
-  width: min(1380px, calc(100% - 48px));
-  margin-inline: auto;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.cu-gallery-tile {
-  margin: 0;
-  min-height: 180px;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid rgba(17,17,17,.06);
-  background: rgba(255,255,255,.4);
-}
-
-.cu-gallery-tile--tall { grid-row: span 2; min-height: 360px; }
-.cu-gallery-tile--wide { grid-column: span 2; }
-
-.cu-gallery-tile__placeholder {
-  width: 100%;
-  height: 100%;
-  min-height: inherit;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, rgba(101,66,200,.06), rgba(255,255,255,.8));
-  color: rgba(17,17,17,.4);
-}
-
-.cu-gallery-tile__placeholder i {
-  font-size: clamp(1.8rem, 2vw, 2.6rem);
-}
-
-.cu-cards {
-  background: #f4f4f4;
-  padding: 0 0 clamp(54px, 6vw, 92px);
-}
-
-.cu-cards__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-  gap: 20px;
-  align-items: stretch;
-}
-
-.cu-card-stack {
-  display: grid;
-  grid-template-rows: 1fr 1fr;
-  gap: 20px;
-}
-
-.cu-card {
-  display: flex;
-  flex-direction: column;
-  background: rgba(255,255,255,.65);
-  border: 1px solid var(--cu-border);
-  border-radius: 12px;
-  overflow: hidden;
-  color: #111;
-  text-decoration: none;
-  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
-}
-
-.cu-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(101,66,200,.45);
-  box-shadow: 0 16px 36px rgba(21,18,31,.08);
-}
-
-.cu-card--lg {
-  min-height: 520px;
-}
-
-.cu-card__media {
-  border-bottom: 1px solid var(--cu-border);
-  background: linear-gradient(135deg, rgba(101,66,200,.08), rgba(255,255,255,.7));
-}
-
-.cu-card__img {
-  display: grid;
-  place-items: center;
-  height: 260px;
-  font-size: clamp(2.2rem, 3vw, 3.4rem);
-  color: rgba(101,66,200,.82);
-}
-
-.cu-card__cap {
-  padding: 10px 20px 0;
-  font-size: 11px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: rgba(17,17,17,.55);
-}
-
-.cu-card__body {
-  position: relative;
-  flex: 1;
-  padding: 18px 56px 20px 20px;
-}
-
-.cu-card__title {
-  margin: 0 0 10px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 400;
-  font-size: clamp(1.7rem, 2vw, 2.3rem);
-  letter-spacing: -.04em;
-  color: #111;
-}
-
-.cu-card__text {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: rgba(17,17,17,.7);
-}
-
-.cu-card__arrow {
-  position: absolute;
-  right: 20px;
-  top: 20px;
-  color: var(--cu-accent);
-  font-size: 1.15rem;
-}
-
-.cu-card--join .cu-card__body {
-  padding-top: 32px;
-}
-
-@media (max-width: 1023px) {
-  .cu-gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .cu-cards__grid { grid-template-columns: 1fr; }
-  .cu-card-stack { grid-template-rows: auto auto; }
-}
-
-@media (max-width: 767px) {
-  .cu-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cu-gallery-tile--wide { grid-column: span 1; }
-  .cu-gallery-tile--tall { grid-row: span 1; min-height: 200px; }
-}
-
-@media (max-width: 520px) {
-  .cu-wrap { width: calc(100% - 32px); }
-  .cu-gallery-grid { width: calc(100% - 32px); }
-  .cu-strip-tile { width: 260px; height: 180px; }
+html.js .cu-reveal.is-in {
+  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cu-strip-track { animation: none; transform: none; }
-  .cu-card { transition: none; }
-  .cu-card:hover { transform: none; }
+  html.js .cu-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Centred content wrapper */
+.cu-wrap {
+  box-sizing: border-box;
+  width: min(1200px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+/* Eyebrow label */
+.cu-eyebrow {
+  display: block;
+  font-size: 15px;
+  color: var(--pg-accent);
+  letter-spacing: 0.04em;
+}
+
+/* Draft label — small inline badge */
+.cu-draft {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--pg-line);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pg-muted);
+  vertical-align: middle;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0;
+}
+
+/* ── Section 1: Hero ── */
+.cu-hero {
+  padding: 104px 0 96px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.cu-hero__h1 {
+  margin: 0;
+  max-width: 960px;
+  font: 700 clamp(42px, 6.4vw, 88px) / 1.12 'Space Grotesk', sans-serif;
+  letter-spacing: -0.05em;
+  color: var(--pg-text);
+}
+
+.cu-hero__lead {
+  margin: 0;
+  max-width: 580px;
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--pg-muted);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Camera-style corner bracket */
+.cu-bracket {
+  position: relative;
+  display: inline-block;
+  padding: 4px 24px;
+  color: var(--pg-accent);
+  white-space: nowrap;
+}
+
+.cu-bracket__corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+}
+
+.cu-bracket__corner--tl {
+  top: 0; left: 0;
+  border-top: 3px solid var(--pg-accent);
+  border-left: 3px solid var(--pg-accent);
+}
+
+.cu-bracket__corner--tr {
+  top: 0; right: 0;
+  border-top: 3px solid var(--pg-accent);
+  border-right: 3px solid var(--pg-accent);
+}
+
+.cu-bracket__corner--bl {
+  bottom: 0; left: 0;
+  border-bottom: 3px solid var(--pg-accent);
+  border-left: 3px solid var(--pg-accent);
+}
+
+.cu-bracket__corner--br {
+  bottom: 0; right: 0;
+  border-bottom: 3px solid var(--pg-accent);
+  border-right: 3px solid var(--pg-accent);
+}
+
+/* ── Section 2: Photo placeholders ── */
+.cu-photos {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  padding-bottom: 100px;
+}
+
+/* Shared photo box style */
+.cu-photo-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid var(--pg-line);
+  border-radius: 22px;
+  background: var(--pg-card);
+  color: var(--pg-muted);
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  text-align: center;
+  padding: 24px;
+}
+
+.cu-photo-box i {
+  font-size: 28px;
+  color: var(--pg-accent);
+  opacity: 0.4;
+}
+
+/* Large tile */
+.cu-photos__large {
+  min-height: 440px;
+}
+
+/* Two stacked tiles on the right */
+.cu-photos__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cu-photos__stack .cu-photo-box {
+  flex: 1;
+  min-height: 212px;
+}
+
+/* ── Shared section spacing ── */
+.cu-section {
+  padding-bottom: 100px;
+}
+
+.cu-section__h2 {
+  margin: 0 0 40px;
+  font: 700 clamp(34px, 4vw, 52px) 'Space Grotesk', sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--pg-text);
+}
+
+/* ── Section 3: Values 2x2 grid ── */
+.cu-values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.cu-value-card {
+  border-radius: 22px;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Gradient card (01) — violet panel, stays violet in both themes */
+.cu-value-card--gradient {
+  background: linear-gradient(150deg, #4C1D95, #1C1347);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+/* Text on the gradient card is always white — dark violet background in both themes */
+.cu-value-card--gradient .cu-value-card__num,
+.cu-value-card--gradient .cu-value-card__h3,
+.cu-value-card--gradient .cu-value-card__p {
+  color: #FFFFFF;
+}
+
+/* Dark card (02, 03) */
+.cu-value-card--dark {
+  background: var(--pg-card);
+  border: 1px solid var(--pg-line);
+}
+
+/* Light surface card (04) — uses --pg-soft so it stays distinct */
+.cu-value-card--light {
+  background: var(--pg-soft);
+  border: 1px solid var(--pg-line);
+}
+
+.cu-value-card__num {
+  font: 600 14px 'Inter', sans-serif;
+  color: var(--pg-accent);
+  letter-spacing: 0.06em;
+}
+
+/* Number on the light-surface card: use a darker shade in dark, same accent in light */
+.cu-value-card__num--dark {
+  color: #6D28D9;
+}
+
+.cu-value-card__h3 {
+  margin: 0;
+  font: 500 24px 'Space Grotesk', sans-serif;
+  color: var(--pg-text);
+}
+
+/* Heading on the light-surface card */
+.cu-value-card__h3--dark {
+  color: var(--pg-text);
+}
+
+.cu-value-card__p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--pg-muted);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Body text on the light-surface card */
+.cu-value-card__p--dark {
+  color: var(--pg-muted);
+}
+
+/* ── Section 4: How a week feels ── */
+.cu-week {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.cu-week__rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.cu-week__row {
+  padding: 28px 0;
+  border-top: 1px solid var(--pg-line);
+}
+
+.cu-week__row:last-child {
+  border-bottom: 1px solid var(--pg-line);
+}
+
+.cu-week__h3 {
+  margin: 0 0 8px;
+  font: 500 22px 'Space Grotesk', sans-serif;
+  color: var(--pg-text);
+}
+
+.cu-week__p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--pg-muted);
+  font-family: 'Inter', sans-serif;
+}
+
+/* ── Section 5: Link cards ── */
+.cu-links {
+  padding-bottom: 96px;
+}
+
+.cu-links__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.cu-link-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 28px;
+  border: 1px solid var(--pg-line);
+  background: var(--pg-card);
+  text-decoration: none;
+  padding: 48px 40px;
+  transition: border-color 0.2s ease;
+}
+
+.cu-link-card:hover {
+  border-color: var(--pg-accent);
+}
+
+/* Keyboard focus ring */
+.cu-link-card:focus-visible {
+  outline: 2px solid var(--pg-accent);
+  outline-offset: 3px;
+  border-radius: 28px;
+}
+
+/* Gradient variant (Join us) — violet panel, stays violet in both themes */
+.cu-link-card--gradient {
+  background: linear-gradient(150deg, #4C1D95, #1C1347);
+  border-color: rgba(167, 139, 250, 0.2);
+}
+
+.cu-link-card__h2 {
+  margin: 0 0 10px;
+  font: 700 28px 'Space Grotesk', sans-serif;
+  letter-spacing: -0.03em;
+  color: var(--pg-text);
+}
+
+/* Heading on the violet Join-us card always stays white */
+.cu-link-card--gradient .cu-link-card__h2 {
+  color: #F7F5FF;
+}
+
+.cu-link-card__p {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--pg-muted);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Body text on the violet Join-us card always stays light */
+.cu-link-card--gradient .cu-link-card__p {
+  color: #DDD6FE;
+}
+
+.cu-link-card__cta {
+  font: 600 15px 'Inter', sans-serif;
+  color: var(--pg-accent);
+}
+
+/* CTA on the violet Join-us card always stays light */
+.cu-link-card--gradient .cu-link-card__cta {
+  color: #C4B5FD;
+}
+
+/* ── Mobile: ≤ 767px ── */
+@media (max-width: 767px) {
+  .cu-wrap {
+    width: calc(100% - 32px);
+  }
+
+  .cu-hero {
+    padding: 72px 0 64px;
+    gap: 20px;
+  }
+
+  .cu-hero__lead {
+    font-size: 17px;
+  }
+
+  /* Photos stack to one column */
+  .cu-photos {
+    grid-template-columns: 1fr;
+    padding-bottom: 64px;
+  }
+
+  .cu-photos__large {
+    min-height: 260px;
+  }
+
+  .cu-photos__stack {
+    flex-direction: row;
+  }
+
+  .cu-photos__stack .cu-photo-box {
+    min-height: 160px;
+  }
+
+  .cu-section {
+    padding-bottom: 64px;
+  }
+
+  /* Values: one column on mobile */
+  .cu-values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Week: stack heading above rows */
+  .cu-week {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .cu-week__heading .cu-section__h2 {
+    margin-bottom: 0;
+  }
+
+  .cu-links {
+    padding-bottom: 64px;
+  }
+
+  /* Link cards stack */
+  .cu-links__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cu-link-card {
+    padding: 36px 28px;
+  }
+}
+
+/* ── Below 900px: photos stack ── */
+@media (max-width: 900px) and (min-width: 768px) {
+  .cu-photos {
+    grid-template-columns: 1fr;
+  }
+
+  .cu-photos__large {
+    min-height: 300px;
+  }
+
+  .cu-photos__stack {
+    flex-direction: row;
+  }
+
+  .cu-photos__stack .cu-photo-box {
+    min-height: 180px;
+  }
+}
+
+/* ── Narrow: ≤ 400px — h1 floor and bracket wrap ── */
+@media (max-width: 400px) {
+  .cu-hero__h1 {
+    font-size: 36px;
+  }
+
+  .cu-bracket {
+    white-space: normal;
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .cu-link-card {
+    transition: none;
+  }
 }

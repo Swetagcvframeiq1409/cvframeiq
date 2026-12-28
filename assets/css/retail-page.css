@@ -1,5 +1,9 @@
 /* retail-page.css — Retail sector page. Prefix: rt- */
 
+/* ── Prevent base.css dark bands ── */
+html, body { background: #07061A; }
+html[data-theme="light"], html[data-theme="light"] body { background: #F7F6FD; }
+
 /* ── Tokens ── */
 .rt-page {
   --rt-acc:          #7C3AED;

@@ -2,6 +2,10 @@
    Tokens scoped to .sx-page so they never bleed into other pages.
    Dark theme is the default; light theme via html[data-theme="light"] .sx-page. */
 
+/* ── Prevent base.css dark bands above hero and below footer ── */
+html, body { background: #08071A; }
+html[data-theme="light"], html[data-theme="light"] body { background: #FCFBFF; }
+
 /* ── Tokens ── */
 .sx-page {
   --sx-bg:          #08071A;
@@ -13,8 +17,8 @@
   --sx-btn-bg:      #6D28D9;
   --sx-btn-text:    #FFFFFF;
   --sx-radius-card: 22px;
-  --sx-radius-btn:  12px;
-  --sx-section-v:   80px;
+  --sx-radius-btn:  8px;
+  --sx-section-v:   88px;
   --sx-container:   min(1180px, calc(100% - 48px));
   background: var(--sx-bg);
   color: var(--sx-text);
@@ -116,7 +120,7 @@ html[data-theme="light"] .sx-btn--outline:hover {
    single padding-top that clears the 72px fixed header plus a 32px gap.
 ════════════════════════════════════════════ */
 .sx-hero {
-  padding-top: calc(72px + 32px);
+  padding-top: calc(var(--header-h, 80px) + clamp(56px, 8vw, 100px));
   padding-bottom: var(--sx-section-v);
   text-align: center;
   background: var(--sx-bg);
@@ -124,35 +128,15 @@ html[data-theme="light"] .sx-btn--outline:hover {
 
 /* sx-section adds padding-block; override top only so we don't double-pad */
 .sx-hero.sx-section {
-  padding-top: calc(72px + 32px);
+  padding-top: calc(var(--header-h, 80px) + clamp(56px, 8vw, 100px));
 }
 
 .sx-hero__crumb {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font-size: 0.85rem;
-  color: var(--sx-muted);
-  margin-bottom: 24px;
-}
-
-.sx-hero__crumb a {
-  color: var(--sx-muted);
-  text-decoration: none;
-}
-
-.sx-hero__crumb a:hover {
-  color: var(--sx-accent);
-}
-
-.sx-hero__crumb-sep {
-  font-size: 0.7rem;
-  opacity: 0.5;
+  display: none; /* breadcrumb is in JSON-LD only; not shown visually */
 }
 
 .sx-hero h1 {
-  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-size: clamp(40px, 7vw, 76px);
   max-width: 920px;
   margin-inline: auto;
   margin-bottom: 20px;
@@ -655,6 +639,42 @@ html[data-theme="light"] .sx-built__row-icon {
   margin: 0;
 }
 
+/* Fix 5: disclaimer card with amber left border */
+.sx-disclaimer {
+  background: var(--sx-bg);
+}
+
+.sx-disclaimer-card {
+  border-left: 4px solid #F59E0B;
+  border-radius: 0 12px 12px 0;
+  background: var(--sx-card);
+  border-top: 1px solid var(--sx-line);
+  border-right: 1px solid var(--sx-line);
+  border-bottom: 1px solid var(--sx-line);
+  padding: 20px 24px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.sx-disclaimer-card__icon {
+  font-size: 1.2rem;
+  color: #F59E0B;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.sx-disclaimer-card p {
+  font-size: 0.9rem;
+  color: var(--sx-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.sx-disclaimer-card strong {
+  color: var(--sx-text);
+}
+
 /* ════════════════════════════════════════════
    CLOSING BANNER
 ════════════════════════════════════════════ */
@@ -779,11 +799,11 @@ html[data-theme="light"] .sx-built__row-icon {
 
 @media (max-width: 767px) {
   .sx-page {
-    --sx-section-v: 48px;
+    --sx-section-v: 56px;
   }
 
   .sx-hero.sx-section {
-    padding-top: calc(72px + 24px);
+    padding-top: calc(var(--header-h, 80px) + clamp(40px, 8vw, 56px));
   }
 
   .sx-hero__actions {
@@ -837,12 +857,12 @@ html[data-theme="light"] .sx-built__row-icon {
    All new classes; nothing above is changed.
 ════════════════════════════════════════════ */
 
-/* Green accent token */
+/* Fix 3: replace green accent with site violet */
 .sx-page {
-  --sx-green: #6EE7B7;
+  --sx-green: #A78BFA;
 }
 html[data-theme="light"] .sx-page {
-  --sx-green: #047857;
+  --sx-green: #6D28D9;
 }
 
 /* ── Hero label ── */
@@ -852,31 +872,19 @@ html[data-theme="light"] .sx-page {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sx-green);
+  color: var(--sx-accent);
   margin-bottom: 16px;
 }
 
-/*
-  Gap 1: hero buttons → six-step panel = 56px desktop, 32px mobile
-  Contributors zeroed:
-    .sx-hero--ag        padding-bottom  (was var(--sx-section-v) = 80px)
-    .sx-ag-how          padding-top     (was var(--sx-section-v) = 80px)
-    .sx-ag-how          padding-bottom  (was var(--sx-section-v) = 80px)
-  Remaining gap = .sx-hero__actions margin-bottom = 56px (32px mobile)
-
-  Gap 2: six-step panel → quick facts = 32px desktop, 24px mobile
-  Contributors zeroed:
-    .sx-ag-how          padding-bottom  (already zeroed above)
-    .sx-ag-facts        padding-top     (was var(--sx-section-v) = 80px)
-  Remaining gap = .sx-steps-card margin-bottom = 32px (24px mobile)
-*/
+/* Fix 1: controlled padding above and below the tab section.
+   Match other sections: 48px top, 48px bottom (same as --sx-section-v on mobile). */
 .sx-hero--ag {
   padding-bottom: 0;
 }
 
 .sx-ag-how {
-  padding-top: 0;
-  padding-bottom: 0;
+  padding-top: 48px;
+  padding-bottom: 48px;
 }
 
 .sx-ag-facts {
@@ -921,12 +929,12 @@ html[data-theme="light"] .sx-page {
 .sx-steps-tab:hover { color: var(--sx-text); }
 
 .sx-steps-tab[aria-selected="true"] {
-  color: var(--sx-green);
-  border-bottom-color: var(--sx-green);
+  color: var(--sx-accent);
+  border-bottom-color: var(--sx-accent);
 }
 
 .sx-steps-tab:focus-visible {
-  outline: 3px solid var(--sx-green);
+  outline: 3px solid var(--sx-accent);
   outline-offset: -2px;
   border-radius: 4px;
 }
@@ -940,59 +948,48 @@ html[data-theme="light"] .sx-page {
   padding: 36px 40px;
 }
 
-/* Icon centred inside the square */
-.sx-steps-visual__icon {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 64px;
-  color: #6EE7B7;
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* Left: CSS-only green box */
+/* Fix 2: image frame replacing the green icon box.
+   1:1 aspect ratio, violet border, "Image coming soon" via ::after.
+   img:not([src]) hides the broken-icon; ::after shows the placeholder text. */
 .sx-steps-visual {
   width: 260px;
-  height: 260px;
-  background: #0F3527;
+  aspect-ratio: 1 / 1;
   border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border: 1px solid var(--sx-line);
+  background: var(--sx-card);
   position: relative;
   overflow: hidden;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.sx-steps-visual__square {
-  width: 130px;
-  height: 130px;
-  border: 2px solid var(--sx-green);
-  border-radius: 8px;
-  position: relative;
+.sx-steps-visual__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
 }
 
-/* Animated scan line */
-.sx-steps-visual__line {
+.sx-steps-visual__img:not([src]) {
+  display: none;
+}
+
+.sx-steps-visual::after {
+  content: "Image coming soon";
   position: absolute;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--sx-green);
-  top: 0;
-  animation: sx-scan 3.2s ease-in-out infinite;
-}
-
-@keyframes sx-scan {
-  0%   { top: 0; }
-  50%  { top: calc(100% - 2px); }
-  100% { top: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sx-steps-visual__line { animation: none; top: 50%; }
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--sx-muted);
+  text-align: center;
+  padding: 1rem;
+  pointer-events: none;
 }
 
 /* Right: copy */
@@ -1054,6 +1051,15 @@ html[data-theme="light"] .sx-page {
   line-height: 1.4;
 }
 
+/* Fix 4: centre section headings to match healthcare.html */
+.sx-looks h2,
+.sx-roadmap h2,
+.sx-who h2 {
+  text-align: center;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  margin-bottom: 32px;
+}
+
 /* ── What it looks for (six cards) ── */
 .sx-looks {
   background: var(--sx-card);
@@ -1079,7 +1085,7 @@ html[data-theme="light"] .sx-page {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--sx-green);
+  color: var(--sx-accent);
   margin-bottom: 10px;
 }
 
@@ -1151,7 +1157,7 @@ html[data-theme="light"] .sx-page {
 .sx-field-list li:first-child { border-top: 1px solid var(--sx-line); }
 
 .sx-field-list li i {
-  color: var(--sx-green);
+  color: var(--sx-accent);
   font-size: 1rem;
   flex-shrink: 0;
 }
@@ -1255,7 +1261,8 @@ html[data-theme="light"] .sx-page {
   }
   .sx-steps-visual {
     width: 100%;
-    height: 180px;
+    aspect-ratio: 1 / 1;
+    height: auto;
   }
   .sx-two-col__inner {
     grid-template-columns: 1fr;

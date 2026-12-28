@@ -1,0 +1,483 @@
+/* how-we-work-page.css — How We Work page only, prefix: hw2- */
+
+/* ── Page-level tokens ── */
+:root {
+  --pg-bg:     #07061A;
+  --pg-card:   #121028;
+  --pg-soft:   #1B1740;
+  --pg-text:   #FFFFFF;
+  --pg-muted:  #C9C3E8;
+  --pg-line:   #2E2758;
+  --pg-accent: #A78BFA;
+}
+
+html[data-theme="light"] {
+  --pg-bg:     #FCFBFF;
+  --pg-card:   #FFFFFF;
+  --pg-soft:   #F1EEFC;
+  --pg-text:   #120E24;
+  --pg-muted:  #575170;
+  --pg-line:   #E2DDF2;
+  --pg-accent: #6D28D9;
+}
+
+/* Dark-always: override base.css bands */
+html, body { background: var(--pg-bg); }
+#main-content {
+  background: var(--pg-bg);
+  color: var(--pg-muted);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+}
+
+/* Page shell */
+.hw2-page {
+  background: var(--pg-bg);
+  color: var(--pg-muted);
+}
+
+/* Centred content wrapper */
+.hw2-wrap {
+  box-sizing: border-box;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+/* Scroll offset so fixed navbar doesn't cover anchors */
+#process,
+#contact {
+  scroll-margin-top: 90px;
+}
+
+/* ── Shared section spacing ── */
+.hw2-section {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: 100px;
+}
+
+.hw2-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.hw2-section__h2 {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--pg-text);
+}
+
+/* Draft badge */
+.hw2-draft-badge {
+  font: 600 12px 'Inter', sans-serif;
+  border: 1px solid var(--pg-line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  color: var(--pg-muted);
+}
+
+/* ── Buttons ── */
+.hw2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  transition: opacity 0.15s ease;
+}
+
+.hw2-btn--solid {
+  background: #6D28D9;
+  color: #fff;
+}
+
+.hw2-btn--solid:hover {
+  opacity: 0.88;
+}
+
+.hw2-btn--outline {
+  background: transparent;
+  border: 1px solid var(--pg-accent);
+  color: var(--pg-text);
+}
+
+.hw2-btn--outline:hover {
+  background: rgba(167, 139, 250, 0.1);
+}
+
+/* Focus rings */
+.hw2-btn:focus-visible,
+.hw2-text-link:focus-visible {
+  outline: 2px solid var(--pg-accent);
+  outline-offset: 3px;
+}
+
+/* Text links */
+.hw2-text-link {
+  color: var(--pg-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hw2-text-link:hover {
+  color: var(--pg-muted);
+}
+
+/* ── Hero ── */
+.hw2-hero {
+  text-align: center;
+  padding: 100px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hw2-hero__h1 {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(34px, 6vw, 64px);
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--pg-text);
+}
+
+.hw2-hero__lead {
+  margin: 24px auto 32px;
+  max-width: 540px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--pg-muted);
+}
+
+.hw2-hero__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Camera-style corner bracket */
+.hw2-bracket {
+  position: relative;
+  display: inline-block;
+  padding: 0 18px;
+  color: var(--pg-accent);
+  white-space: nowrap;
+}
+
+.hw2-bracket__corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+}
+
+.hw2-bracket__corner--tl {
+  left: 0; top: 0;
+  border-left: 2px solid var(--pg-accent);
+  border-top: 2px solid var(--pg-accent);
+}
+
+.hw2-bracket__corner--tr {
+  right: 0; top: 0;
+  border-right: 2px solid var(--pg-accent);
+  border-top: 2px solid var(--pg-accent);
+}
+
+.hw2-bracket__corner--bl {
+  left: 0; bottom: 0;
+  border-left: 2px solid var(--pg-accent);
+  border-bottom: 2px solid var(--pg-accent);
+}
+
+.hw2-bracket__corner--br {
+  right: 0; bottom: 0;
+  border-right: 2px solid var(--pg-accent);
+  border-bottom: 2px solid var(--pg-accent);
+}
+
+/* ── Process: numbered step list ── */
+.hw2-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hw2-step {
+  background: var(--pg-card);
+  border: 1px solid var(--pg-line);
+  border-radius: 24px;
+  display: flex;
+  gap: 24px;
+  padding: 24px 28px;
+}
+
+.hw2-step__num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  color: var(--pg-accent);
+  min-width: 28px;
+  flex-shrink: 0;
+}
+
+.hw2-step__h3 {
+  margin: 0 0 6px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--pg-text);
+}
+
+.hw2-step__p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--pg-muted);
+}
+
+/* ── What guides: three pillars ── */
+.hw2-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.hw2-pillar {
+  flex: 1 1 280px;
+  border-top: 2px solid var(--pg-accent);
+  padding-top: 20px;
+}
+
+.hw2-pillar__h3 {
+  margin: 0 0 10px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--pg-text);
+}
+
+.hw2-pillar__p {
+  margin: 0;
+  line-height: 1.7;
+  color: var(--pg-muted);
+}
+
+/* ── Ways to work: 2×2 cards ── */
+.hw2-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hw2-card {
+  background: var(--pg-card);
+  border: 1px solid var(--pg-line);
+  border-radius: 24px;
+  flex: 1 1 440px;
+  padding: 28px;
+}
+
+.hw2-card__h3 {
+  margin: 0 0 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--pg-text);
+}
+
+.hw2-card__p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--pg-muted);
+}
+
+/* ── FAQ: native details ── */
+.hw2-faq {
+  display: flex;
+  flex-direction: column;
+}
+
+.hw2-faq details {
+  border-bottom: 1px solid var(--pg-line);
+}
+
+.hw2-faq summary {
+  cursor: pointer;
+  padding: 22px 0;
+  color: var(--pg-text);
+  font-weight: 600;
+  font-size: 18px;
+  list-style: none;
+  user-select: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Remove default marker in all browsers */
+.hw2-faq summary::-webkit-details-marker { display: none; }
+
+/* +/− indicator */
+.hw2-faq summary::after {
+  content: '+';
+  flex-shrink: 0;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--pg-accent);
+}
+
+.hw2-faq details[open] > summary::after {
+  content: '\2212';
+}
+
+.hw2-faq summary:focus-visible {
+  outline: 2px solid var(--pg-accent);
+  outline-offset: 3px;
+}
+
+.hw2-faq details p {
+  margin: 0 0 22px;
+  line-height: 1.7;
+  color: var(--pg-muted);
+}
+
+/* ── Contact card — violet panel, stays violet in both themes ── */
+.hw2-contact-card {
+  background: linear-gradient(135deg, #4C1D95, #1C1347);
+  border-radius: 28px;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.hw2-contact-card__h2 {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.hw2-contact-card__p {
+  margin: 14px auto 26px;
+  max-width: 520px;
+  line-height: 1.7;
+  color: #DDD6FE;
+}
+
+.hw2-contact-card__email-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  text-decoration: none;
+  background: #fff;
+  color: #2E1065;
+  transition: opacity 0.15s ease;
+}
+
+.hw2-contact-card__email-btn:hover {
+  opacity: 0.88;
+}
+
+.hw2-contact-card__email-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.hw2-contact-card__meta {
+  margin: 18px 0 0;
+  color: #DDD6FE;
+}
+
+.hw2-contact-card__phone {
+  white-space: nowrap;
+}
+
+/* ── Mobile: ≤ 640px ── */
+@media (max-width: 640px) {
+  .hw2-wrap {
+    padding: 0 16px 48px;
+  }
+
+  .hw2-hero {
+    padding: 72px 0 64px;
+  }
+
+  .hw2-hero__btns {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hw2-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hw2-section {
+    padding-bottom: 64px;
+  }
+
+  /* Cards: one column, reset flex-basis */
+  .hw2-card {
+    flex: none;
+    width: 100%;
+  }
+
+  /* Pillars: one column, reset flex-basis */
+  .hw2-pillar {
+    flex: none;
+    width: 100%;
+  }
+
+  .hw2-step {
+    padding: 18px 20px;
+  }
+}
+
+@media (max-width: 440px) {
+  .hw2-contact-card__phone {
+    display: block;
+  }
+}
+
+/* ── Narrow: ≤ 400px — h1 floor and bracket wrap ── */
+@media (max-width: 400px) {
+  .hw2-hero__h1 {
+    font-size: 34px;
+  }
+
+  .hw2-bracket {
+    white-space: normal;
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .hw2-btn,
+  .hw2-contact-card__email-btn {
+    transition: none;
+  }
+}

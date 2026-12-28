@@ -1,5 +1,9 @@
 /* healthcare-page.css — Healthcare sector page. Prefix: hc- */
 
+/* ── Prevent base.css dark bands ── */
+html, body { background: #07061A; }
+html[data-theme="light"], html[data-theme="light"] body { background: #F7F6FD; }
+
 /* ── Tokens ── */
 .hc-page {
   --hc-acc:          #7C3AED;

@@ -61,7 +61,7 @@
       <section class="sx-hero sx-section sx-hero--ag">
         <div class="sx-wrap">
           <span class="sx-hero__label">BeejHealth for agriculture</span>
-          <h1 style="font-size:clamp(2.6rem,6vw,4.75rem);max-width:860px;margin-inline:auto;margin-bottom:20px;">
+          <h1>
             Crop advice from a phone photo
           </h1>
           <p class="sx-hero__sub">
@@ -91,11 +91,10 @@
 
             <!-- Panel 0: Capture (visible by default) -->
             <div role="tabpanel" id="ag-panel-0" aria-labelledby="ag-tab-0" class="sx-steps-panel">
-              <div class="sx-steps-visual" aria-hidden="true">
-                <div class="sx-steps-visual__square">
-                  <i class="bi bi-camera sx-steps-visual__icon"></i>
-                  <div class="sx-steps-visual__line"></div>
-                </div>
+              <div class="sx-steps-visual" aria-label="Crop photo for the selected step">
+                <img class="sx-steps-visual__img"
+                     alt="Crop photo for the selected step"
+                     width="260" height="260">
               </div>
               <div class="sx-steps-copy">
                 <h3>Take a photo</h3>
@@ -106,11 +105,10 @@
 
             <!-- Panel 1: Analyse -->
             <div role="tabpanel" id="ag-panel-1" aria-labelledby="ag-tab-1" class="sx-steps-panel" hidden>
-              <div class="sx-steps-visual" aria-hidden="true">
-                <div class="sx-steps-visual__square">
-                  <i class="bi bi-cpu sx-steps-visual__icon"></i>
-                  <div class="sx-steps-visual__line"></div>
-                </div>
+              <div class="sx-steps-visual" aria-label="Crop photo for the selected step">
+                <img class="sx-steps-visual__img"
+                     alt="Crop photo for the selected step"
+                     width="260" height="260">
               </div>
               <div class="sx-steps-copy">
                 <h3>AI checks it</h3>
@@ -121,11 +119,10 @@
 
             <!-- Panel 2: Ask -->
             <div role="tabpanel" id="ag-panel-2" aria-labelledby="ag-tab-2" class="sx-steps-panel" hidden>
-              <div class="sx-steps-visual" aria-hidden="true">
-                <div class="sx-steps-visual__square">
-                  <i class="bi bi-chat-dots sx-steps-visual__icon"></i>
-                  <div class="sx-steps-visual__line"></div>
-                </div>
+              <div class="sx-steps-visual" aria-label="Crop photo for the selected step">
+                <img class="sx-steps-visual__img"
+                     alt="Crop photo for the selected step"
+                     width="260" height="260">
               </div>
               <div class="sx-steps-copy">
                 <h3>A few questions</h3>
@@ -136,11 +133,10 @@
 
             <!-- Panel 3: Report -->
             <div role="tabpanel" id="ag-panel-3" aria-labelledby="ag-tab-3" class="sx-steps-panel" hidden>
-              <div class="sx-steps-visual" aria-hidden="true">
-                <div class="sx-steps-visual__square">
-                  <i class="bi bi-file-earmark-text sx-steps-visual__icon"></i>
-                  <div class="sx-steps-visual__line"></div>
-                </div>
+              <div class="sx-steps-visual" aria-label="Crop photo for the selected step">
+                <img class="sx-steps-visual__img"
+                     alt="Crop photo for the selected step"
+                     width="260" height="260">
               </div>
               <div class="sx-steps-copy">
                 <h3>Your advisory</h3>
@@ -151,11 +147,10 @@
 
             <!-- Panel 4: Expert -->
             <div role="tabpanel" id="ag-panel-4" aria-labelledby="ag-tab-4" class="sx-steps-panel" hidden>
-              <div class="sx-steps-visual" aria-hidden="true">
-                <div class="sx-steps-visual__square">
-                  <i class="bi bi-person-check sx-steps-visual__icon"></i>
-                  <div class="sx-steps-visual__line"></div>
-                </div>
+              <div class="sx-steps-visual" aria-label="Crop photo for the selected step">
+                <img class="sx-steps-visual__img"
+                     alt="Crop photo for the selected step"
+                     width="260" height="260">
               </div>
               <div class="sx-steps-copy">
                 <h3>Expert review</h3>
@@ -166,11 +161,10 @@
 
             <!-- Panel 5: Track -->
             <div role="tabpanel" id="ag-panel-5" aria-labelledby="ag-tab-5" class="sx-steps-panel" hidden>
-              <div class="sx-steps-visual" aria-hidden="true">
-                <div class="sx-steps-visual__square">
-                  <i class="bi bi-graph-up sx-steps-visual__icon"></i>
-                  <div class="sx-steps-visual__line"></div>
-                </div>
+              <div class="sx-steps-visual" aria-label="Crop photo for the selected step">
+                <img class="sx-steps-visual__img"
+                     alt="Crop photo for the selected step"
+                     width="260" height="260">
               </div>
               <div class="sx-steps-copy">
                 <h3>Crop record</h3>
@@ -206,7 +200,7 @@
       <!-- WHAT IT LOOKS FOR -->
       <section class="sx-section sx-looks" aria-labelledby="ag-looks-title">
         <div class="sx-wrap">
-          <h2 id="ag-looks-title" style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:32px;">What it looks for</h2>
+          <h2 id="ag-looks-title">What it looks for</h2>
           <div class="sx-looks__grid">
             <article class="sx-look-card">
               <span class="sx-look-card__num">01</span>
@@ -273,11 +267,11 @@
       <!-- WHERE WE ARE HEADING -->
       <section class="sx-section sx-roadmap" aria-labelledby="ag-roadmap-title">
         <div class="sx-wrap">
-          <h2 id="ag-roadmap-title" style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:32px;">Where we are heading</h2>
+          <h2 id="ag-roadmap-title">Where we are heading</h2>
           <div class="sx-roadmap__grid">
             <div class="sx-roadmap-col">
-              <div class="sx-roadmap-col__bar" style="background:#6EE7B7;"></div>
-              <div class="sx-roadmap-col__dot" style="background:#6EE7B7;"></div>
+              <div class="sx-roadmap-col__bar" style="background:var(--sx-accent);"></div>
+              <div class="sx-roadmap-col__dot" style="background:var(--sx-accent);"></div>
               <span class="sx-roadmap-col__when">Now</span>
               <h3>AI diagnosis</h3>
               <p>Photo checks, digital advisory and expert review.</p><!-- verify before launch -->
@@ -303,7 +297,7 @@
       <!-- WHO WE WORK WITH -->
       <section class="sx-section sx-who" aria-labelledby="ag-who-title">
         <div class="sx-wrap">
-          <h2 id="ag-who-title" style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:32px;">Who we work with</h2>
+          <h2 id="ag-who-title">Who we work with</h2>
           <div class="sx-who__grid">
             <article class="sx-who-card">
               <h3>Farmers</h3>
@@ -321,6 +315,16 @@
               <h3>Investors</h3>
               <p>Learn about the roadmap.</p>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- DISCLAIMER -->
+      <section class="sx-section sx-disclaimer" aria-label="Important disclaimer">
+        <div class="sx-wrap">
+          <div class="sx-disclaimer-card" role="note">
+            <i class="bi bi-exclamation-triangle-fill sx-disclaimer-card__icon" aria-hidden="true"></i>
+            <p><strong>Important.</strong> A photo cannot show every problem. Confirm with an agriculture expert before using any pesticide or fertiliser.</p>
           </div>
         </div>
       </section>

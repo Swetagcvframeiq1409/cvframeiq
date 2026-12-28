@@ -1,0 +1,1304 @@
+/* sector-premium.css — shared premium sector layout, prefix sx-
+   Tokens scoped to .sx-page so they never bleed into other pages.
+   Dark theme is the default; light theme via html[data-theme="light"] .sx-page. */
+
+/* ── Prevent base.css dark bands above hero and below footer ── */
+html, body { background: #08071A; }
+html[data-theme="light"], html[data-theme="light"] body { background: #FCFBFF; }
+
+/* ── Tokens ── */
+.sx-page {
+  --sx-bg:          #08071A;
+  --sx-card:        #121028;
+  --sx-text:        #FFFFFF;
+  --sx-muted:       #C9C3E8;
+  --sx-line:        #2E2758;
+  --sx-accent:      #A78BFA;
+  --sx-btn-bg:      #6D28D9;
+  --sx-btn-text:    #FFFFFF;
+  --sx-radius-card: 22px;
+  --sx-radius-btn:  12px;
+  --sx-section-v:   80px;
+  --sx-container:   min(1180px, calc(100% - 48px));
+  background: var(--sx-bg);
+  color: var(--sx-text);
+}
+
+html[data-theme="light"] .sx-page {
+  --sx-bg:     #FCFBFF;
+  --sx-card:   #FFFFFF;
+  --sx-text:   #120E24;
+  --sx-muted:  #575170;
+  --sx-line:   #E7E3F5;
+  --sx-accent: #6D28D9;
+  --sx-btn-bg: #6D28D9;
+}
+
+/* ── Container ── */
+.sx-wrap {
+  width: var(--sx-container);
+  margin-inline: auto;
+}
+
+/* ── Section spacing ── */
+.sx-section {
+  padding-block: var(--sx-section-v);
+}
+
+/* ── Eyebrow ── */
+.sx-eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sx-accent);
+  margin-bottom: 12px;
+}
+
+/* ── Headings ── */
+.sx-page h1,
+.sx-page h2,
+.sx-page h3 {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--sx-text);
+  margin: 0;
+}
+
+/* ── Buttons ── */
+.sx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: var(--sx-radius-btn);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.sx-btn:focus-visible {
+  outline: 3px solid var(--sx-accent);
+  outline-offset: 3px;
+}
+
+.sx-btn--primary {
+  background: var(--sx-btn-bg);
+  color: var(--sx-btn-text);
+}
+
+.sx-btn--primary:hover {
+  background: #7C3AED;
+  box-shadow: 0 8px 24px rgba(109, 40, 217, 0.38);
+}
+
+.sx-btn--outline {
+  background: transparent;
+  color: var(--sx-accent);
+  border-color: var(--sx-accent);
+}
+
+.sx-btn--outline:hover {
+  background: rgba(167, 139, 250, 0.1);
+}
+
+html[data-theme="light"] .sx-btn--outline:hover {
+  background: rgba(109, 40, 217, 0.08);
+}
+
+/* ════════════════════════════════════════════
+   HERO
+   Cause of blank area: padding-top was calc(72px + 72px) = 144px on top of
+   sx-section's 80px padding-block, giving 224px above content. Fixed to a
+   single padding-top that clears the 72px fixed header plus a 32px gap.
+════════════════════════════════════════════ */
+.sx-hero {
+  padding-top: calc(72px + 32px);
+  padding-bottom: var(--sx-section-v);
+  text-align: center;
+  background: var(--sx-bg);
+}
+
+/* sx-section adds padding-block; override top only so we don't double-pad */
+.sx-hero.sx-section {
+  padding-top: calc(72px + 32px);
+}
+
+.sx-hero__crumb {
+  display: none; /* breadcrumb is in JSON-LD only; not shown visually */
+}
+
+.sx-hero h1 {
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  max-width: 920px;
+  margin-inline: auto;
+  margin-bottom: 20px;
+}
+
+.sx-hero__sub {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  color: var(--sx-muted);
+  max-width: 640px;
+  margin-inline: auto;
+  margin-bottom: 36px;
+  line-height: 1.6;
+}
+
+.sx-hero__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+}
+
+/* Hero image — hidden until src is set */
+.sx-hero__img-wrap {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.sx-hero__img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 28px;
+  box-shadow: 0 24px 80px rgba(109, 40, 217, 0.28), 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.sx-hero__img:not([src]),
+.sx-hero__img[src=""] {
+  display: none;
+}
+
+/* ════════════════════════════════════════════
+   USE CASES — TABS
+   Cause of all-panels-visible: .sx-tabs-noscript .sx-tab-panel { display: block }
+   overrode .sx-tab-panel { display: none } at higher specificity, and JS was
+   toggling aria-hidden which had no matching hide rule.
+   Fix: remove the noscript wrapper from HTML, use the HTML `hidden` attribute
+   on panels 1-3, and let JS toggle `hidden`. The browser's built-in
+   [hidden] { display: none } hides them; JS removes `hidden` to show.
+   No CSS display rule needed for the hidden state — the attribute handles it.
+════════════════════════════════════════════ */
+.sx-uses {
+  background: var(--sx-bg);
+  scroll-margin-top: 80px;
+}
+
+.sx-uses__header {
+  margin-bottom: 40px;
+}
+
+.sx-uses__header h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  margin-top: 8px;
+}
+
+/* Tab list */
+.sx-tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--sx-line);
+  margin-bottom: 40px;
+}
+
+.sx-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--sx-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+  margin-bottom: -1px;
+}
+
+.sx-tab:hover {
+  color: var(--sx-text);
+}
+
+.sx-tab[aria-selected="true"] {
+  color: var(--sx-accent);
+  border-bottom-color: var(--sx-accent);
+}
+
+.sx-tab:focus-visible {
+  outline: 3px solid var(--sx-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Tab panels — visible state.
+   Panels without `hidden` are shown as a two-column grid.
+   Panels with `hidden` are hidden by the browser's built-in rule. */
+.sx-tab-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  align-items: start;
+}
+
+.sx-tab-panel__title {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  margin-bottom: 14px;
+}
+
+.sx-tab-panel__text {
+  color: var(--sx-muted);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.sx-tab-panel__points {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sx-tab-panel__points li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: var(--sx-muted);
+}
+
+.sx-tab-panel__points li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sx-accent);
+  flex-shrink: 0;
+}
+
+/* CSS-only box diagram
+   Cause of vertical stacking: flex-direction was column.
+   Fix: row layout, equal-width boxes, ~200px min-height. */
+.sx-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sx-diagram__caption {
+  font-size: 0.75rem;
+  color: var(--sx-muted);
+  font-style: italic;
+  margin-bottom: 4px;
+}
+
+.sx-diagram__boxes {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  min-height: 200px;
+}
+
+.sx-diagram__box {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 16px 12px;
+  border-radius: 10px;
+  border: 1px solid;
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.sx-diagram__box--pass {
+  border-color: #22C55E;
+  color: #22C55E;
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.sx-diagram__box--warn {
+  border-color: #F59E0B;
+  color: #F59E0B;
+  background: rgba(245, 158, 11, 0.08);
+}
+
+/* ════════════════════════════════════════════
+   BUILT AROUND YOUR LINE
+════════════════════════════════════════════ */
+.sx-built {
+  background: var(--sx-card);
+  border-top: 1px solid var(--sx-line);
+  border-bottom: 1px solid var(--sx-line);
+}
+
+.sx-built__inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  align-items: center;
+}
+
+.sx-built__copy h2 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  margin-bottom: 16px;
+  margin-top: 8px;
+}
+
+.sx-built__copy p {
+  color: var(--sx-muted);
+  line-height: 1.7;
+  font-size: 1.05rem;
+  margin-bottom: 0;
+}
+
+/* Floor image — hidden until src is set */
+.sx-built__img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 260px;
+  object-fit: cover;
+  border-radius: 24px;
+  border: 1px solid var(--sx-line);
+  margin-top: 24px;
+}
+
+.sx-built__img:not([src]),
+.sx-built__img[src=""] {
+  display: none;
+}
+
+/* Feature rows — right column */
+.sx-built__features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sx-built__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--sx-bg);
+  border: 1px solid var(--sx-line);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.sx-built__row-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: rgba(167, 139, 250, 0.12);
+  color: var(--sx-accent);
+  font-size: 1.1rem;
+}
+
+html[data-theme="light"] .sx-built__row-icon {
+  background: rgba(109, 40, 217, 0.08);
+}
+
+.sx-built__row-title {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--sx-text);
+  margin-bottom: 4px;
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.sx-built__row-text {
+  font-size: 0.875rem;
+  color: var(--sx-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ════════════════════════════════════════════
+   PIPELINE — CAMERA TO DECISION
+════════════════════════════════════════════ */
+.sx-pipeline {
+  background: var(--sx-bg);
+}
+
+.sx-pipeline__header {
+  margin-bottom: 40px;
+}
+
+.sx-pipeline__header h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  margin-top: 8px;
+}
+
+.sx-pipeline__cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  position: relative;
+}
+
+/* Connector line between cards */
+.sx-pipeline__cards::before {
+  content: "";
+  position: absolute;
+  top: 36px;
+  left: calc(10% + 8px);
+  right: calc(10% + 8px);
+  height: 1px;
+  background: var(--sx-line);
+  z-index: 0;
+}
+
+.sx-pipe-card {
+  position: relative;
+  z-index: 1;
+  background: var(--sx-card);
+  border: 1px solid var(--sx-line);
+  border-radius: var(--sx-radius-card);
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.sx-pipe-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sx-bg);
+  border: 1px solid var(--sx-line);
+  color: var(--sx-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.sx-pipe-card__icon {
+  font-size: 1.5rem;
+  color: var(--sx-accent);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.sx-pipe-card h3 {
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  color: var(--sx-text);
+}
+
+.sx-pipe-card p {
+  font-size: 0.85rem;
+  color: var(--sx-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ════════════════════════════════════════════
+   REAL PROJECTS
+════════════════════════════════════════════ */
+.sx-projects {
+  background: var(--sx-card);
+  border-top: 1px solid var(--sx-line);
+  border-bottom: 1px solid var(--sx-line);
+}
+
+.sx-projects__header {
+  margin-bottom: 36px;
+}
+
+.sx-projects__header h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  margin-top: 8px;
+}
+
+.sx-projects__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sx-project-card {
+  background: var(--sx-bg);
+  border: 1px solid var(--sx-line);
+  border-radius: var(--sx-radius-card);
+  padding: 32px;
+}
+
+.sx-project-card__icon {
+  font-size: 1.6rem;
+  color: var(--sx-accent);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.sx-project-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.sx-project-card__industry {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sx-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.sx-project-card p {
+  color: var(--sx-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ════════════════════════════════════════════
+   START ON YOUR OWN PARTS
+════════════════════════════════════════════ */
+.sx-start {
+  background: var(--sx-bg);
+}
+
+.sx-start__header {
+  margin-bottom: 36px;
+}
+
+.sx-start__header h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  margin-top: 8px;
+}
+
+.sx-start__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sx-start-card {
+  background: var(--sx-card);
+  border: 1px solid var(--sx-line);
+  border-radius: var(--sx-radius-card);
+  padding: 28px 24px;
+}
+
+.sx-start-card__step {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sx-accent);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.sx-start-card__icon {
+  font-size: 1.5rem;
+  color: var(--sx-accent);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.sx-start-card h3 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.sx-start-card p {
+  font-size: 0.875rem;
+  color: var(--sx-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Fix 5: disclaimer card with amber left border */
+.sx-disclaimer {
+  background: var(--sx-bg);
+}
+
+.sx-disclaimer-card {
+  border-left: 4px solid #F59E0B;
+  border-radius: 0 12px 12px 0;
+  background: var(--sx-card);
+  border-top: 1px solid var(--sx-line);
+  border-right: 1px solid var(--sx-line);
+  border-bottom: 1px solid var(--sx-line);
+  padding: 20px 24px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.sx-disclaimer-card__icon {
+  font-size: 1.2rem;
+  color: #F59E0B;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.sx-disclaimer-card p {
+  font-size: 0.9rem;
+  color: var(--sx-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.sx-disclaimer-card strong {
+  color: var(--sx-text);
+}
+
+/* ════════════════════════════════════════════
+   CLOSING BANNER
+════════════════════════════════════════════ */
+.sx-visit {
+  background: var(--sx-bg);
+  scroll-margin-top: 80px;
+}
+
+.sx-visit__panel {
+  background: #21114F;
+  border-radius: 28px;
+  padding: 64px 48px;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.sx-visit__panel h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  color: #FFFFFF;
+  margin-bottom: 14px;
+}
+
+.sx-visit__sub {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 32px;
+  max-width: 520px;
+  margin-inline: auto;
+  line-height: 1.6;
+}
+
+.sx-visit__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 28px;
+  border-radius: var(--sx-radius-btn);
+  background: #FFFFFF;
+  color: #21114F;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  margin-bottom: 28px;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sx-visit__btn:hover {
+  background: #F3F0FF;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.sx-visit__btn:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+.sx-visit__contacts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.sx-visit__contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.15s ease;
+}
+
+.sx-visit__contacts a:hover {
+  color: #FFFFFF;
+}
+
+.sx-visit__contacts a:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════ */
+@media (max-width: 1023px) {
+  .sx-pipeline__cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sx-pipeline__cards::before {
+    display: none;
+  }
+
+  .sx-start__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  /* Tab panel: stack copy above diagram */
+  .sx-tab-panel {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  /* Diagram boxes: stack vertically on narrow screens */
+  .sx-diagram__boxes {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  /* Built section: stack copy above features */
+  .sx-built__inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sx-page {
+    --sx-section-v: 48px;
+  }
+
+  .sx-hero.sx-section {
+    padding-top: calc(72px + 24px);
+  }
+
+  .sx-hero__actions {
+    margin-bottom: 32px;
+  }
+
+  .sx-pipeline__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sx-projects__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sx-start__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sx-visit__panel {
+    padding: 40px 24px;
+  }
+
+  .sx-tabs {
+    gap: 2px;
+  }
+
+  .sx-tab {
+    padding: 0 12px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .sx-hero__actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sx-pipeline__cards {
+    grid-template-columns: 1fr;
+  }
+
+  .sx-visit__contacts {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* ════════════════════════════════════════════
+   AGRICULTURE — BeejHealth additions
+   All new classes; nothing above is changed.
+════════════════════════════════════════════ */
+
+/* Fix 3: replace green accent with site violet */
+.sx-page {
+  --sx-green: #A78BFA;
+}
+html[data-theme="light"] .sx-page {
+  --sx-green: #6D28D9;
+}
+
+/* ── Hero label ── */
+.sx-hero__label {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sx-accent);
+  margin-bottom: 16px;
+}
+
+/* Fix 1: controlled padding above and below the tab section.
+   Match other sections: 48px top, 48px bottom (same as --sx-section-v on mobile). */
+.sx-hero--ag {
+  padding-bottom: 0;
+}
+
+.sx-ag-how {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.sx-ag-facts {
+  padding-top: 0;
+}
+
+/* ── Six-step panel card ── */
+.sx-steps-card {
+  background: var(--sx-card);
+  border: 1px solid var(--sx-line);
+  border-radius: 28px;
+  padding: 0;
+  overflow: hidden;
+  scroll-margin-top: 80px;
+  margin-bottom: 32px;
+}
+
+/* Tab list across the top */
+.sx-steps-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--sx-line);
+  gap: 0;
+}
+
+.sx-steps-tab {
+  flex: 1 1 auto;
+  min-height: 48px;
+  padding: 0 16px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--sx-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+
+.sx-steps-tab:hover { color: var(--sx-text); }
+
+.sx-steps-tab[aria-selected="true"] {
+  color: var(--sx-accent);
+  border-bottom-color: var(--sx-accent);
+}
+
+.sx-steps-tab:focus-visible {
+  outline: 3px solid var(--sx-accent);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+/* Panel body: two columns */
+.sx-steps-panel {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  padding: 36px 40px;
+}
+
+/* Fix 2: image frame replacing the green icon box.
+   1:1 aspect ratio, violet border, "Image coming soon" via ::after.
+   img:not([src]) hides the broken-icon; ::after shows the placeholder text. */
+.sx-steps-visual {
+  width: 260px;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  border: 1px solid var(--sx-line);
+  background: var(--sx-card);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sx-steps-visual__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.sx-steps-visual__img:not([src]) {
+  display: none;
+}
+
+.sx-steps-visual::after {
+  content: "Image coming soon";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--sx-muted);
+  text-align: center;
+  padding: 1rem;
+  pointer-events: none;
+}
+
+/* Right: copy */
+.sx-steps-copy__note {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--sx-muted);
+  font-style: italic;
+  margin-top: 16px;
+}
+
+.sx-steps-copy h3 {
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  margin-bottom: 12px;
+}
+
+.sx-steps-copy p {
+  color: var(--sx-muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ── Three quick facts ── */
+.sx-facts {
+  background: var(--sx-bg);
+}
+
+.sx-facts__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--sx-line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.sx-fact {
+  padding: 36px 32px;
+  border-top: 2px solid #7C3AED;
+  border-right: 1px solid var(--sx-line);
+}
+
+.sx-fact:last-child { border-right: none; }
+
+.sx-fact__num {
+  display: block;
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.4rem, 5vw, 3.5rem);
+  letter-spacing: -0.04em;
+  color: var(--sx-text);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.sx-fact__label {
+  font-size: 0.9rem;
+  color: var(--sx-muted);
+  line-height: 1.4;
+}
+
+/* Fix 4: centre section headings to match healthcare.html */
+.sx-looks h2,
+.sx-roadmap h2,
+.sx-who h2 {
+  text-align: center;
+}
+
+/* ── What it looks for (six cards) ── */
+.sx-looks {
+  background: var(--sx-card);
+  border-top: 1px solid var(--sx-line);
+  border-bottom: 1px solid var(--sx-line);
+}
+
+.sx-looks__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sx-look-card {
+  background: var(--sx-bg);
+  border: 1px solid var(--sx-line);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.sx-look-card__num {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--sx-accent);
+  margin-bottom: 10px;
+}
+
+.sx-look-card h3 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.sx-look-card p {
+  font-size: 0.875rem;
+  color: var(--sx-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ── Two columns: crops + field ── */
+.sx-two-col {
+  background: var(--sx-bg);
+}
+
+.sx-two-col__inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  align-items: start;
+}
+
+.sx-two-col__block h3 {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  margin-bottom: 20px;
+}
+
+/* Crop chips */
+.sx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sx-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  border: 1px solid var(--sx-line);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--sx-text);
+  background: var(--sx-card);
+}
+
+/* Field list */
+.sx-field-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sx-field-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--sx-line);
+  font-size: 0.95rem;
+  color: var(--sx-muted);
+}
+
+.sx-field-list li:first-child { border-top: 1px solid var(--sx-line); }
+
+.sx-field-list li i {
+  color: var(--sx-accent);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* ── Roadmap / timeline ── */
+.sx-roadmap {
+  background: var(--sx-card);
+  border-top: 1px solid var(--sx-line);
+  border-bottom: 1px solid var(--sx-line);
+}
+
+.sx-roadmap__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--sx-line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.sx-roadmap-col {
+  padding: 32px 28px;
+  border-right: 1px solid var(--sx-line);
+  position: relative;
+}
+
+.sx-roadmap-col:last-child { border-right: none; }
+
+.sx-roadmap-col__bar {
+  height: 4px;
+  border-radius: 2px;
+  margin-bottom: 20px;
+}
+
+.sx-roadmap-col__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-bottom: 12px;
+}
+
+.sx-roadmap-col__when {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sx-muted);
+  margin-bottom: 6px;
+}
+
+.sx-roadmap-col h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.sx-roadmap-col p {
+  font-size: 0.875rem;
+  color: var(--sx-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ── Who we work with (four cards) ── */
+.sx-who {
+  background: var(--sx-bg);
+}
+
+.sx-who__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sx-who-card {
+  background: var(--sx-card);
+  border: 1px solid var(--sx-line);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.sx-who-card h3 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.sx-who-card p {
+  font-size: 0.875rem;
+  color: var(--sx-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ════════════════════════════════════════════
+   AGRICULTURE RESPONSIVE
+════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .sx-steps-panel {
+    grid-template-columns: 1fr;
+    padding: 28px 24px;
+  }
+  .sx-steps-visual {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+  }
+  .sx-two-col__inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sx-steps-card {
+    margin-bottom: 24px;
+  }
+  .sx-facts__grid {
+    grid-template-columns: 1fr;
+  }
+  .sx-fact { border-right: none; border-bottom: 1px solid var(--sx-line); }
+  .sx-fact:last-child { border-bottom: none; }
+  .sx-looks__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sx-roadmap__grid {
+    grid-template-columns: 1fr;
+  }
+  .sx-roadmap-col { border-right: none; border-bottom: 1px solid var(--sx-line); }
+  .sx-roadmap-col:last-child { border-bottom: none; }
+  .sx-who__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 479px) {
+  .sx-looks__grid {
+    grid-template-columns: 1fr;
+  }
+  .sx-who__grid {
+    grid-template-columns: 1fr;
+  }
+  .sx-steps-tab {
+    font-size: 0.78rem;
+    padding: 0 10px;
+  }
+}

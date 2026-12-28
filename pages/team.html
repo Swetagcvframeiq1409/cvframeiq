@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <script src="../assets/js/theme-init.js"></script>
@@ -16,125 +16,168 @@
     <link rel="stylesheet" href="../assets/css/base.css" />
     <link rel="stylesheet" href="../assets/css/components.css" />
     <link rel="stylesheet" href="../assets/css/nav-fix.css" />
-    <link rel="stylesheet" href="../assets/css/gk-kit.css" />
-    <link rel="stylesheet" href="../assets/css/mobile-fixes.css" />
     <link rel="stylesheet" href="../assets/css/team-page.css" />
+    <link rel="stylesheet" href="../assets/css/mobile-fixes.css" />
     <script src="../assets/data/site-data.js" defer></script>
     <script src="../assets/data/company-data.js" defer></script>
     <script src="../assets/js/icons.js" defer></script>
     <script src="../assets/js/components.js" defer></script>
     <script src="../assets/js/main.js" defer></script>
-    <meta name="color-scheme" content="dark light">
+    <script src="../assets/js/team-page.js" defer></script>
+    <meta name="color-scheme" content="dark light" />
   </head>
   <body data-root="../">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div id="site-header"></div>
     <div id="nav-scroll-sentinel" aria-hidden="true"></div>
-    <main id="main-content" class="team-page">
-      <section class="team-hero gk-hero" aria-labelledby="team-title">
-        <div class="gk-container team-hero__content">
-          <p class="gk-eyebrow">OUR TEAM</p>
-          <h1 id="team-title">A <span>focused team</span> building <span>practical AI</span> systems.</h1>
-          <p class="team-hero__lead">We bring together product, AI, and operations thinking to make practical computer vision useful for real businesses.</p>
-        </div>
-      </section>
+    <main id="main-content" data-no-footer-cta>
+      <div class="tm2-wrap">
 
-      <section class="team-mosaic" aria-label="FrameIQ team collage">
-        <div class="gk-container">
-          <div class="tm-collage" aria-hidden="true">
-            <div class="tm-tile"><i class="bi bi-people" aria-hidden="true"></i></div>
-            <div class="tm-tile"><i class="bi bi-cpu" aria-hidden="true"></i></div>
-            <div class="tm-tile"><i class="bi bi-camera-video" aria-hidden="true"></i></div>
-            <div class="tm-tile"><i class="bi bi-diagram-3" aria-hidden="true"></i></div>
-            <div class="tm-tile"><i class="bi bi-lightbulb" aria-hidden="true"></i></div>
-          </div>
-        </div>
-      </section>
+        <!-- ── Hero ── -->
+        <section class="tm2-hero tm2-reveal" aria-labelledby="tm2-title">
+          <span class="tm2-eyebrow">Our Team</span>
+          <h1 id="tm2-title" class="tm2-hero__h1">A small team building
+            <span class="tm2-bracket">
+              <span aria-hidden="true" class="tm2-bracket__corner tm2-bracket__corner--tl"></span>
+              <span aria-hidden="true" class="tm2-bracket__corner tm2-bracket__corner--tr"></span>
+              <span aria-hidden="true" class="tm2-bracket__corner tm2-bracket__corner--bl"></span>
+              <span aria-hidden="true" class="tm2-bracket__corner tm2-bracket__corner--br"></span>
+              practical AI
+            </span>
+            systems.
+          </h1>
+          <p class="tm2-hero__lead">We bring together product, AI and operations thinking to make practical computer vision useful for real businesses.</p>
+        </section>
 
-      <section class="team-section gk-container" aria-labelledby="leadership-title">
-        <div class="gk-panel">
-          <header class="team-section__header">
-            <p class="gk-eyebrow">Leadership</p>
-            <h2 id="leadership-title">Our Leadership Team</h2>
-            <p class="team-section__intro">FrameIQ brings product, AI, and operational thinking together to build useful systems for industry.</p>
-          </header>
-          <div class="gk-people gk-people--lead team-lead-grid">
-            <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Aarav Mehta" onerror="this.hidden=true" width="300" height="400" decoding="async" loading="eager"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Aarav Mehta</h3><p class="gk-person__role">Founder and CEO</p></div></article>
-            <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Mira Kulkarni" onerror="this.hidden=true" width="300" height="400" decoding="async" loading="eager"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Mira Kulkarni</h3><p class="gk-person__role">Co-founder</p></div></article>
-            <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Dev Shah" onerror="this.hidden=true" width="300" height="400" decoding="async" loading="eager"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Dev Shah</h3><p class="gk-person__role">Chief Product Officer</p></div></article>
-            <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Nisha Rao" onerror="this.hidden=true" width="300" height="400" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Nisha Rao</h3><p class="gk-person__role">Chief Digital Officer</p></div></article>
-            <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Kabir Joshi" onerror="this.hidden=true" width="300" height="400" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Kabir Joshi</h3><p class="gk-person__role">Chief Technology Officer</p></div></article>
-            <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Rhea Menon" onerror="this.hidden=true" width="300" height="400" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Rhea Menon</h3><p class="gk-person__role">Chief Experience Officer</p></div></article>
-            <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Ishaan Desai" onerror="this.hidden=true" width="300" height="400" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Ishaan Desai</h3><p class="gk-person__role">Director</p></div></article>
-            <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Tara Nair" onerror="this.hidden=true" width="300" height="400" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Tara Nair</h3><p class="gk-person__role">Chief People Officer</p></div></article>
-            <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Neil Fernandes" onerror="this.hidden=true" width="300" height="400" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Neil Fernandes</h3><p class="gk-person__role">Chief Marketing Officer</p></div></article>
-            <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Priya Sharma" onerror="this.hidden=true" width="300" height="400" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Priya Sharma</h3><p class="gk-person__role">Head of Customer Success</p></div></article>
-            <aside class="team-pullquote" aria-label="Team note">
-              <i class="bi bi-quote" aria-hidden="true"></i>
-              <h3><span class="gk-draft">Draft - pending content</span></h3>
-              <p><span class="gk-draft">Draft - pending content</span></p>
-            </aside>
-          </div>
-        </div>
-      </section>
+        <!-- ── Founders ── -->
+        <section class="tm2-section tm2-reveal" aria-labelledby="tm2-founders-title">
+          <h2 id="tm2-founders-title" class="tm2-section__h2">Founders</h2>
+          <div class="tm2-founders-grid">
 
-      <section class="team-section gk-container" aria-labelledby="people-title">
-        <div class="gk-panel">
-          <header class="team-section__header">
-            <p class="gk-eyebrow">Our people</p>
-            <h2 id="people-title">The people behind FrameIQ</h2>
-            <p class="team-section__intro"><span class="gk-draft">Draft - pending content</span></p>
-          </header>
-          <div class="gk-scrollbox team-scrollbox" tabindex="0" role="region" aria-label="Team members" aria-describedby="people-title">
-            <div class="gk-people gk-people--dense team-dense-grid">
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Anaya Patel" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Anaya Patel</h3><p class="gk-person__role">Engineering Lead</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Rohan Iyer" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Rohan Iyer</h3><p class="gk-person__role">ML Engineer</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Sana Khan" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Sana Khan</h3><p class="gk-person__role">Product Designer</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Arjun Deshmukh" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Arjun Deshmukh</h3><p class="gk-person__role">Operations Manager</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Leena Shah" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Leena Shah</h3><p class="gk-person__role">Technical Writer</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Aditya Rao" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Aditya Rao</h3><p class="gk-person__role">Computer Vision Engineer</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Ira Kulkarni" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Ira Kulkarni</h3><p class="gk-person__role">Product Manager</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Neil Joshi" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Neil Joshi</h3><p class="gk-person__role">Data Engineer</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Maya Fernandes" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Maya Fernandes</h3><p class="gk-person__role">QA Engineer</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Kabir Mehta" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Kabir Mehta</h3><p class="gk-person__role">ML Engineer</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Aisha Nair" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Aisha Nair</h3><p class="gk-person__role">UX Researcher</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Vikram Shah" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Vikram Shah</h3><p class="gk-person__role">Platform Engineer</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Nina Sane" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Nina Sane</h3><p class="gk-person__role">Operations Associate</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Devika Rao" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Devika Rao</h3><p class="gk-person__role">Technical Writer</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Aarav Patil" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Aarav Patil</h3><p class="gk-person__role">Backend Engineer</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Meera Joshi" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Meera Joshi</h3><p class="gk-person__role">Frontend Engineer</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Ishan Menon" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Ishan Menon</h3><p class="gk-person__role">Solutions Engineer</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Tara Kulkarni" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Tara Kulkarni</h3><p class="gk-person__role">Product Designer</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Arjun Mehta" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Arjun Mehta</h3><p class="gk-person__role">Computer Vision Engineer</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Sana Desai" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Sana Desai</h3><p class="gk-person__role">Data Analyst</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Rohan Nair" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Rohan Nair</h3><p class="gk-person__role">DevOps Engineer</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Leena Iyer" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Leena Iyer</h3><p class="gk-person__role">Project Coordinator</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Nikhil Rao" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Nikhil Rao</h3><p class="gk-person__role">Security Engineer</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Mira Fernandes" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Mira Fernandes</h3><p class="gk-person__role">Customer Success Manager</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Kabir Kulkarni" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Kabir Kulkarni</h3><p class="gk-person__role">Field Engineer</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Aisha Mehta" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Aisha Mehta</h3><p class="gk-person__role">Product Analyst</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Vikram Desai" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Vikram Desai</h3><p class="gk-person__role">Engineering Manager</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Nina Patel" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Nina Patel</h3><p class="gk-person__role">Research Engineer</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Aditya Kulkarni" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Aditya Kulkarni</h3><p class="gk-person__role">Implementation Engineer</p></div></article>
-              <article class="gk-person" data-demo="true"><div class="gk-person__photo gk-img-slot"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Devika Nair" onerror="this.hidden=true" width="250" height="200" decoding="async" loading="lazy"><i class="bi bi-person team-img-fallback" aria-hidden="true"></i></div><div class="gk-person__meta"><h3 class="gk-person__name">Devika Nair</h3><p class="gk-person__role">People Operations</p></div></article>
+            <!-- replace before launch -->
+            <div class="tm2-founder-card">
+              <!-- photo placeholder: swap <div class="tm2-founder-card__photo"> for <img src="..." alt="Founder name" class="tm2-founder-card__img"> when ready -->
+              <div class="tm2-founder-card__photo" aria-hidden="true">
+                <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#8B7BD0" stroke-width="1.2" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+                </svg>
+              </div>
+              <div class="tm2-founder-card__meta">
+                <h3 class="tm2-founder-card__name">Name pending</h3>
+                <p class="tm2-founder-card__role">Founder and CEO <!-- verify before launch --></p>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <section class="team-section team-join gk-container" aria-labelledby="join-title">
-        <div class="gk-panel team-join__panel">
-          <div class="team-join__copy">
-            <p class="gk-eyebrow">Careers</p>
-            <h2 id="join-title">Want to be part of FrameIQ?</h2>
-            <p>No open roles right now &mdash; send us your CV for future consideration.</p>
-            <a class="team-join__button" href="careers.html">Explore open positions <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            <div class="tm2-founder-card">
+              <!-- photo placeholder: swap <div class="tm2-founder-card__photo"> for <img src="..." alt="Founder name" class="tm2-founder-card__img"> when ready -->
+              <div class="tm2-founder-card__photo" aria-hidden="true">
+                <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#8B7BD0" stroke-width="1.2" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+                </svg>
+              </div>
+              <div class="tm2-founder-card__meta">
+                <h3 class="tm2-founder-card__name">Name pending</h3>
+                <p class="tm2-founder-card__role">Co-founder <!-- verify before launch --></p>
+              </div>
+            </div>
+
           </div>
-          <div class="gk-img-slot team-join__image">
-            <i class="bi bi-briefcase team-img-fallback" aria-hidden="true"></i>
+        </section>
+
+        <!-- ── Core team ── -->
+        <section class="tm2-section tm2-reveal" aria-labelledby="tm2-core-title">
+          <h2 id="tm2-core-title" class="tm2-section__h2">Core team</h2>
+          <div class="tm2-core-grid">
+
+            <!-- replace before launch -->
+            <div class="tm2-core-card">
+              <!-- photo placeholder: swap <div class="tm2-core-card__avatar"> for <img src="..." alt="Team member name" class="tm2-core-card__img"> when ready -->
+              <div class="tm2-core-card__avatar" aria-hidden="true">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#8B7BD0" stroke-width="1.2" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+                </svg>
+              </div>
+              <h3 class="tm2-core-card__name">Name pending</h3>
+              <p class="tm2-core-card__role">Engineering Lead <!-- verify before launch --></p>
+            </div>
+
+            <div class="tm2-core-card">
+              <!-- photo placeholder: swap <div class="tm2-core-card__avatar"> for <img src="..." alt="Team member name" class="tm2-core-card__img"> when ready -->
+              <div class="tm2-core-card__avatar" aria-hidden="true">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#8B7BD0" stroke-width="1.2" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+                </svg>
+              </div>
+              <h3 class="tm2-core-card__name">Name pending</h3>
+              <p class="tm2-core-card__role">ML Engineer <!-- verify before launch --></p>
+            </div>
+
+            <div class="tm2-core-card">
+              <!-- photo placeholder: swap <div class="tm2-core-card__avatar"> for <img src="..." alt="Team member name" class="tm2-core-card__img"> when ready -->
+              <div class="tm2-core-card__avatar" aria-hidden="true">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#8B7BD0" stroke-width="1.2" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+                </svg>
+              </div>
+              <h3 class="tm2-core-card__name">Name pending</h3>
+              <p class="tm2-core-card__role">Product Designer <!-- verify before launch --></p>
+            </div>
+
+            <div class="tm2-core-card">
+              <!-- photo placeholder: swap <div class="tm2-core-card__avatar"> for <img src="..." alt="Team member name" class="tm2-core-card__img"> when ready -->
+              <div class="tm2-core-card__avatar" aria-hidden="true">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#8B7BD0" stroke-width="1.2" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+                </svg>
+              </div>
+              <h3 class="tm2-core-card__name">Name pending</h3>
+              <p class="tm2-core-card__role">Operations Manager <!-- verify before launch --></p>
+            </div>
+
           </div>
-        </div>
-      </section>
+        </section>
+
+        <!-- ── Values ── -->
+        <section class="tm2-section tm2-reveal" aria-labelledby="tm2-values-title">
+          <h2 id="tm2-values-title" class="tm2-section__h2">Small team, close to the problem</h2>
+          <div class="tm2-values-grid">
+
+            <div class="tm2-value">
+              <h3 class="tm2-value__h3">Practical work <!-- verify before launch --></h3>
+              <p class="tm2-value__p">We focus on problems that matter in the field and build toward measurable outcomes.</p>
+            </div>
+
+            <div class="tm2-value">
+              <h3 class="tm2-value__h3">Focused collaboration <!-- verify before launch --></h3>
+              <p class="tm2-value__p">Clear communication and ownership across product, engineering and operations.</p>
+            </div>
+
+            <div class="tm2-value">
+              <h3 class="tm2-value__h3">Fast learning <!-- verify before launch --></h3>
+              <p class="tm2-value__p">We learn by shipping, testing and improving through real-world feedback.</p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ── Join CTA ── -->
+        <section class="tm2-section tm2-join tm2-reveal" aria-labelledby="tm2-join-title">
+          <div class="tm2-join__card">
+            <div class="tm2-join__copy">
+              <h2 id="tm2-join-title" class="tm2-join__h2">Grow with us from the start.</h2>
+              <p class="tm2-join__p">Send us your CV for future consideration.</p>
+            </div>
+            <a href="careers.html" class="tm2-join__btn">Send your CV</a>
+          </div>
+        </section>
+
+      </div><!-- /.tm2-wrap -->
     </main>
     <div id="site-footer"></div>
   </body>

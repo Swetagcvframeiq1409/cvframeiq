@@ -3719,6 +3719,14 @@ html[data-theme="light"] .site-footer a.brand:focus-visible {
   color: #140F33;
 }
 
+/* IQ gradient: darken pale lavender to readable violet in light theme */
+html[data-theme="light"] .site-footer .brand__iq {
+ --brand-iq-start: #6542C8;
+ --brand-iq-middle: #5133AE;
+ --brand-iq-end: #6542C8;
+ --brand-iq-solid: #6542C8;
+}
+
 /* Description paragraph */
 html[data-theme="light"] .site-footer .footer-col > p {
   color: #453D6B;

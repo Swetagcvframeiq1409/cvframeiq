@@ -1,306 +1,137 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <script src="../assets/js/theme-init.js"></script>
-    <link rel="icon" href="data:," />
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FrameIQ Security | FrameIQ AI</title>
-    <meta name="description" content="Security information for FrameIQ AI. This page is a draft pending approval." />
-    <link rel="canonical" href="https://cvframeiq.com/pages/security.html" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="FrameIQ Security | FrameIQ AI" />
-    <meta property="og:description" content="Security information for FrameIQ AI. This page is a draft pending approval." />
-    <meta property="og:url" content="https://cvframeiq.com/pages/security.html" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" href="../assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="../assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../assets/css/tokens.css" />
-    <link rel="stylesheet" href="../assets/fonts/bootstrap-icons.css" />
-    <link rel="stylesheet" href="../assets/css/base.css" />
-    <link rel="stylesheet" href="../assets/css/components.css" />
-    <link rel="stylesheet" href="../assets/css/search.css" />
-    <link rel="stylesheet" href="../assets/css/pages/content.css" />
-    <script src="../assets/data/site-data.js" defer></script>
-    <script src="../assets/data/live-carryover.js" defer></script>
-    <script src="../assets/js/live-carryover-render.js" defer></script>
-    <script src="../assets/data/legal.js" defer></script>
-    <script src="../assets/js/forms.js" defer></script>
-    <script src="../assets/data/search-index.js" defer></script>
-    <script src="../assets/data/images.js" defer></script>
-    <script src="../assets/js/photos.js" defer></script>
-    <script src="../assets/js/icons.js" defer></script>
-    <script src="../assets/js/components.js" defer></script>
-    <script src="../assets/js/search.js" defer></script>
-    <script src="../assets/js/main.js" defer></script>
-    <script src="../assets/js/pages/content.js" defer></script>
-    <meta name="theme-color" content="#08090d" />
-    <link rel="manifest" href="../site.webmanifest" />
-    <script src="../assets/js/seo.js" defer></script>
-    <link rel="stylesheet" href="../assets/css/motion.css" />
-    <script src="../assets/js/motion.js" defer></script>
-    <link rel="stylesheet" href="../assets/css/fx.css" />
-    <link rel="stylesheet" href="../assets/css/inner-wow.css" />
-    <link rel="stylesheet" href="../assets/css/nav-fix.css" />
-    <link rel="stylesheet" href="../assets/css/gk.css" />
-    <link rel="stylesheet" href="../assets/css/fix-round3.css" />
-    <link rel="stylesheet" href="../assets/css/gk-kit.css" />
-    <link rel="stylesheet" href="../assets/css/gk-motion.css" />
-    <link rel="stylesheet" href="../assets/css/gk-quiet.css" />
-    <link rel="stylesheet" href="../assets/css/pages/security.css" />
-    <link rel="stylesheet" href="../assets/css/mobile-fixes.css" />
-    <meta name="color-scheme" content="dark light">
-  </head>
-  <body data-root="../" class="gk-quiet">
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <div id="site-header"></div>
-    <div id="nav-scroll-sentinel" aria-hidden="true"></div>
+<head>
+  <script src="../assets/js/theme-init.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security | FrameIQ</title>
+  <meta name="description" content="Security information for FrameIQ. We treat security as a product requirement from design through deployment." />
+  <link rel="canonical" href="https://cvframeiq.com/pages/security.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Security | FrameIQ" />
+  <meta property="og:description" content="Security information for FrameIQ. We treat security as a product requirement from design through deployment." />
+  <meta property="og:url" content="https://cvframeiq.com/pages/security.html" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/fonts/bootstrap-icons.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/nav-fix.css" />
+  <link rel="stylesheet" href="../assets/css/search.css" />
+  <link rel="stylesheet" href="../assets/css/security-page.css" />
+  <link rel="stylesheet" href="../assets/css/mobile-fixes.css" />
+  <meta name="color-scheme" content="dark light" />
+  <script src="../assets/data/site-data.js" defer></script>
+  <script src="../assets/data/company-data.js" defer></script>
+  <script src="../assets/data/search-index.js" defer></script>
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/components.js" defer></script>
+  <script src="../assets/js/search.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/seo.js" defer></script>
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="site-header"></div>
+  <div id="nav-scroll-sentinel" aria-hidden="true"></div>
 
-    <!-- Sticky "On this page" TOC (desktop: fixed right; mobile: horizontal chips) -->
-    <aside class="security-toc-wrap" aria-label="On this page">
-      <nav class="security-toc" aria-label="On this page">
-        <p class="security-toc__label">On this page</p>
-        <ul>
-          <li><a href="#security-overview"      data-section="security-overview">Security overview</a></li>
-          <li><a href="#security-certifications" data-section="security-certifications">Certifications</a></li>
-          <li><a href="#security-lifecycle"      data-section="security-lifecycle">Product lifecycle</a></li>
-          <li><a href="#security-standards"      data-section="security-standards">Standards</a></li>
-          <li><a href="#security-procurement"    data-section="security-procurement">Procurement</a></li>
-          <li><a href="#security-reporting"      data-section="security-reporting">Reporting</a></li>
-          <li><a href="#security-faq"            data-section="security-faq">FAQ</a></li>
-          <li><a href="#security-contact"        data-section="security-contact">Contact</a></li>
-        </ul>
-      </nav>
-    </aside>
+  <main id="main-content" data-no-footer-cta>
+    <div class="sc-page">
+      <div class="sc-wrap">
 
-    <main id="main-content" class="security-page">
+        <!-- Hero -->
+        <header class="sc-hero" aria-labelledby="sc-title">
+          <h1 id="sc-title" class="sc-hero__h1">Security starts with<br>
+            <span class="sc-bracket">
+              <span aria-hidden="true" class="sc-bracket__corner sc-bracket__corner--tl"></span>
+              <span aria-hidden="true" class="sc-bracket__corner sc-bracket__corner--tr"></span>
+              <span aria-hidden="true" class="sc-bracket__corner sc-bracket__corner--bl"></span>
+              <span aria-hidden="true" class="sc-bracket__corner sc-bracket__corner--br"></span>
+              product decisions
+            </span>
+          </h1>
+          <p class="sc-hero__lead">We treat security as a product requirement, from the first stage of design through deployment.</p>
+          <a href="#report" class="sc-btn sc-btn--solid">Report a concern</a>
+        </header>
 
-      <!-- 1. Hero -->
-      <section class="gk-hero" aria-labelledby="security-title">
-        <div class="gk-wrap">
-          <p class="gk-eyebrow">Security</p>
-          <h1 id="security-title">Security</h1>
-          <p>Security information for FrameIQ AI. Effective date: pending &mdash; Last updated: pending</p>
-          <div class="security-actions">
-            <a class="gk-btn" href="contact.html">Contact FrameIQ <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-            <a class="gk-btn gk-btn--ghost" href="#security-overview">Review overview <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+        <!-- Security across the product lifecycle -->
+        <section class="sc-section" aria-labelledby="sc-lifecycle-title">
+          <div class="sc-section__head">
+            <h2 id="sc-lifecycle-title" class="sc-section__h2">Security across the product lifecycle</h2>
+            <span class="sc-draft-badge">Draft content</span>
           </div>
-          <!-- gk-note replaces the old yellow notice -->
-          <div class="gk-note security-hero-note" role="note">
-            <i class="bi bi-info-circle" aria-hidden="true"></i>
-            <span>Security details are being reviewed. This page is a draft pending approval.</span>
+          <!-- replace before launch -->
+          <ol class="sc-steps">
+            <li class="sc-step">
+              <span class="sc-step__num" aria-hidden="true">1</span>
+              <h3 class="sc-step__h3">Discover</h3>
+              <p class="sc-step__p">Identify the data involved and your security requirements.</p>
+            </li>
+            <li class="sc-step">
+              <span class="sc-step__num" aria-hidden="true">2</span>
+              <h3 class="sc-step__h3">Design</h3>
+              <p class="sc-step__p">Plan who needs access and where data will be kept.</p>
+            </li>
+            <li class="sc-step">
+              <span class="sc-step__num" aria-hidden="true">3</span>
+              <h3 class="sc-step__h3">Build</h3>
+              <p class="sc-step__p">Review changes and keep secrets out of the code.</p>
+            </li>
+            <li class="sc-step">
+              <span class="sc-step__num" aria-hidden="true">4</span>
+              <h3 class="sc-step__h3">Verify</h3>
+              <p class="sc-step__p">Check the agreed requirements before release.</p>
+            </li>
+            <li class="sc-step">
+              <span class="sc-step__num" aria-hidden="true">5</span>
+              <h3 class="sc-step__h3">Operate</h3>
+              <p class="sc-step__p">Agree how issues are reported and handled.</p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Common questions -->
+        <section class="sc-section" aria-labelledby="sc-faq-title">
+          <div class="sc-section__head">
+            <h2 id="sc-faq-title" class="sc-section__h2">Common questions</h2>
+            <span class="sc-draft-badge">Draft content</span>
           </div>
-        </div>
-      </section>
-
-      <!-- 2. Security overview panel -->
-      <section class="gk-band" id="security-overview" aria-labelledby="security-overview-title">
-        <div class="gk-wrap">
-          <div class="gk-panel security-overview">
-            <div class="security-overview__head">
-              <div>
-                <p class="gk-eyebrow">Overview</p>
-                <h2 id="security-overview-title">Security starts with product decisions</h2>
-                <p>FrameIQ is building and shipping AI systems for practical industrial and operational use cases. Security is treated as a product requirement from the earliest stage of design through deployment.</p>
-              </div>
-              <span class="security-icon-tile" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
-            </div>
+          <!-- replace before launch -->
+          <div class="sc-faq">
+            <details>
+              <summary>What security information is available today?</summary>
+              <p>Contact us with your questions and we will tell you what we can share.</p>
+            </details>
+            <details>
+              <summary>How are deployments reviewed?</summary>
+              <p>Review steps are agreed for each project before deployment.</p>
+            </details>
+            <details>
+              <summary>Who can access production systems?</summary>
+              <p>Access arrangements are agreed for each project.</p>
+            </details>
+            <details>
+              <summary>How do I report a concern?</summary>
+              <p>Email official@cvframeiq.com with the affected system and any evidence.</p>
+            </details>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 3. Certifications (eyebrow: HIGHLIGHTS) -->
-      <section class="gk-band" id="security-certifications" aria-labelledby="security-certifications-title">
-        <div class="gk-wrap">
-          <p class="gk-eyebrow">Highlights</p>
-          <h2 id="security-certifications-title">Certifications</h2>
-          <div class="gk-cards gk-cards--four">
-            <article class="gk-card">
-              <span class="security-icon-tile" aria-hidden="true"><i class="bi bi-patch-check"></i></span>
-              <h3><span class="gk-draft">Draft - pending content</span></h3>
-              <p><span class="gk-draft">Draft - pending content</span></p>
-            </article>
-            <article class="gk-card">
-              <span class="security-icon-tile" aria-hidden="true"><i class="bi bi-lock"></i></span>
-              <h3><span class="gk-draft">Draft - pending content</span></h3>
-              <p><span class="gk-draft">Draft - pending content</span></p>
-            </article>
-            <article class="gk-card">
-              <span class="security-icon-tile" aria-hidden="true"><i class="bi bi-shield-lock"></i></span>
-              <h3><span class="gk-draft">Draft - pending content</span></h3>
-              <p><span class="gk-draft">Draft - pending content</span></p>
-            </article>
-            <article class="gk-card">
-              <span class="security-icon-tile" aria-hidden="true"><i class="bi bi-file-earmark-check"></i></span>
-              <h3><span class="gk-draft">Draft - pending content</span></h3>
-              <p><span class="gk-draft">Draft - pending content</span></p>
-            </article>
+        <!-- Report a security concern -->
+        <section id="report" class="sc-section" aria-labelledby="sc-report-title">
+          <div class="sc-report-card">
+            <h2 id="sc-report-title" class="sc-report-card__h2">Report a security concern</h2>
+            <p class="sc-report-card__p">Tell us the context, the affected system and any evidence. Please do not include passwords or personal data.</p>
+            <a href="mailto:official@cvframeiq.com?subject=Security%20concern"
+               class="sc-report-card__email-btn">Email your report</a>
+            <p class="sc-report-card__meta">official@cvframeiq.com or +91 94231 49303</p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 4. Product lifecycle (eyebrow: BUILT INTO DELIVERY) -->
-      <section class="gk-band" id="security-lifecycle" aria-labelledby="security-lifecycle-title">
-        <div class="gk-wrap">
-          <p class="gk-eyebrow">Built into delivery</p>
-          <h2 id="security-lifecycle-title">Security across the product lifecycle</h2>
-          <div class="security-lifecycle">
-            <article class="security-step">
-              <span class="security-step__tag">Step 01</span>
-              <h3>Discover</h3>
-              <p><span class="gk-draft">Draft - pending content</span></p>
-            </article>
-            <article class="security-step">
-              <span class="security-step__tag">Step 02</span>
-              <h3>Design</h3>
-              <p><span class="gk-draft">Draft - pending content</span></p>
-            </article>
-            <article class="security-step">
-              <span class="security-step__tag">Step 03</span>
-              <h3>Build</h3>
-              <p><span class="gk-draft">Draft - pending content</span></p>
-            </article>
-            <article class="security-step">
-              <span class="security-step__tag">Step 04</span>
-              <h3>Verify</h3>
-              <p><span class="gk-draft">Draft - pending content</span></p>
-            </article>
-            <article class="security-step security-step--wrap">
-              <span class="security-step__tag">Step 05</span>
-              <h3>Operate</h3>
-              <p><span class="gk-draft">Draft - pending content</span></p>
-            </article>
-          </div>
-        </div>
-      </section>
+      </div><!-- /.sc-wrap -->
+    </div><!-- /.sc-page -->
+  </main>
 
-      <!-- 5. Industry standards (eyebrow: COVERAGE) -->
-      <section class="gk-band" id="security-standards" aria-labelledby="security-standards-title">
-        <div class="gk-wrap">
-          <p class="gk-eyebrow">Coverage</p>
-          <h2 id="security-standards-title">Industry standards and requirements</h2>
-          <div class="gk-split security-standards__split">
-            <div>
-              <ul class="security-sector-list" aria-label="FrameIQ sectors">
-                <li class="is-active">Manufacturing</li>
-                <li>Agriculture</li>
-                <li>Security &amp; Surveillance</li>
-                <li>Retail</li>
-                <li>Smart City</li>
-                <li>Healthcare</li>
-              </ul>
-            </div>
-            <div class="gk-scrollbox security-chips" tabindex="0" role="region" aria-label="Requirements">
-              <div class="security-chip-grid">
-                <div class="security-chip"><span class="security-chip__letter">A</span><span class="gk-draft">Draft - pending content</span></div>
-                <div class="security-chip"><span class="security-chip__letter">B</span><span class="gk-draft">Draft - pending content</span></div>
-                <div class="security-chip"><span class="security-chip__letter">C</span><span class="gk-draft">Draft - pending content</span></div>
-                <div class="security-chip"><span class="security-chip__letter">D</span><span class="gk-draft">Draft - pending content</span></div>
-                <div class="security-chip"><span class="security-chip__letter">E</span><span class="gk-draft">Draft - pending content</span></div>
-                <div class="security-chip"><span class="security-chip__letter">F</span><span class="gk-draft">Draft - pending content</span></div>
-                <div class="security-chip"><span class="security-chip__letter">G</span><span class="gk-draft">Draft - pending content</span></div>
-                <div class="security-chip"><span class="security-chip__letter">H</span><span class="gk-draft">Draft - pending content</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. Procurement and security reviews -->
-      <section class="gk-band" id="security-procurement" aria-labelledby="security-procurement-title">
-        <div class="gk-wrap">
-          <p class="gk-eyebrow">Procurement</p>
-          <h2 id="security-procurement-title">Procurement and security reviews</h2>
-          <div class="security-procurement">
-            <ul class="security-bullets">
-              <li><span class="gk-draft">Draft - pending content</span></li>
-              <li><span class="gk-draft">Draft - pending content</span></li>
-              <li><span class="gk-draft">Draft - pending content</span></li>
-              <li><span class="gk-draft">Draft - pending content</span></li>
-            </ul>
-            <ul class="security-bullets">
-              <li><span class="gk-draft">Draft - pending content</span></li>
-              <li><span class="gk-draft">Draft - pending content</span></li>
-              <li><span class="gk-draft">Draft - pending content</span></li>
-              <li><span class="gk-draft">Draft - pending content</span></li>
-            </ul>
-          </div>
-          <a class="security-text-link" href="contact.html">Discuss your project with us <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-        </div>
-      </section>
-
-      <!-- 7. Reporting a security concern -->
-      <section class="gk-band" id="security-reporting" aria-labelledby="security-reporting-title">
-        <div class="gk-wrap">
-          <div class="gk-panel">
-            <p class="gk-eyebrow">Reporting</p>
-            <h2 id="security-reporting-title">Reporting a security concern</h2>
-            <p>If you believe you have identified a security concern related to FrameIQ systems or this page, please contact the team using the details below and share the relevant context, systems, and evidence.</p>
-            <form class="gk-form" id="securityReportForm" novalidate>
-              <div class="gk-form__grid">
-                <div class="gk-form__field">
-                  <label for="secName">Name</label>
-                  <input type="text" id="secName" name="name" autocomplete="name" required />
-                  <span class="gk-form__error">Please enter your name.</span>
-                </div>
-                <div class="gk-form__field">
-                  <label for="secEmail">Work email</label>
-                  <input type="email" id="secEmail" name="email" autocomplete="email" required />
-                  <span class="gk-form__error">Please enter a valid email.</span>
-                </div>
-                <div class="gk-form__field gk-form__field--full">
-                  <label for="secDetails">Concern details</label>
-                  <textarea id="secDetails" name="details" rows="4" placeholder="Describe the concern, affected systems, and any evidence."></textarea>
-                </div>
-              </div>
-              <button type="submit">Send message <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
-              <p class="gk-form__status" id="secFormStatus" aria-live="polite"></p>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      <!-- 8. FAQ -->
-      <section class="gk-band" id="security-faq" aria-labelledby="security-faq-title">
-        <div class="gk-wrap">
-          <p class="gk-eyebrow">FAQ</p>
-          <h2 id="security-faq-title">Frequently asked questions</h2>
-          <div class="gk-faq" data-sec-acc>
-            <div class="gk-acc__item">
-              <button class="gk-acc__q" type="button" aria-expanded="false"><span>What security information is available today?</span></button>
-              <div class="gk-acc__a"><div><p><span class="gk-draft">Draft - pending content</span></p></div></div>
-            </div>
-            <div class="gk-acc__item">
-              <button class="gk-acc__q" type="button" aria-expanded="false"><span>How are deployments reviewed?</span></button>
-              <div class="gk-acc__a"><div><p><span class="gk-draft">Draft - pending content</span></p></div></div>
-            </div>
-            <div class="gk-acc__item">
-              <button class="gk-acc__q" type="button" aria-expanded="false"><span>Who can access production systems?</span></button>
-              <div class="gk-acc__a"><div><p><span class="gk-draft">Draft - pending content</span></p></div></div>
-            </div>
-            <div class="gk-acc__item">
-              <button class="gk-acc__q" type="button" aria-expanded="false"><span>How do I report a concern?</span></button>
-              <div class="gk-acc__a"><div><p><span class="gk-draft">Draft - pending content</span></p></div></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 9. Contact -->
-      <section class="gk-band" id="security-contact" aria-labelledby="security-contact-title">
-        <div class="gk-wrap">
-          <p class="gk-eyebrow">Contact</p>
-          <h2 id="security-contact-title">Contact</h2>
-          <p>FrameIQ can be reached by email at <a href="mailto:official@cvframeiq.com">official@cvframeiq.com</a> or by phone at +91 94231 49303. We are based in Panvel, Maharashtra, India.</p>
-        </div>
-      </section>
-
-    </main>
-    <div id="site-footer"></div>
-    <script src="../assets/js/fx.js" defer></script>
-    <script src="../assets/js/gk.js" defer></script>
-    <script src="../assets/js/gk-kit.js" defer></script>
-    <script src="../assets/js/gk-motion.js" defer></script>
-    <script src="../assets/js/pages/security.js" defer></script>
-  </body>
+  <div id="site-footer"></div>
+</body>
 </html>
