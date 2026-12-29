@@ -1194,7 +1194,7 @@
    We need full-width drawer from right, no padding on the shell */
 .mobile-menu {
   position: fixed;
-  top: var(--header-h, 64px);
+  top: 72px;
   right: 0;
   bottom: 0;
   left: 0;
@@ -2207,3 +2207,16 @@ html.menu-open { overflow: hidden; }
   .site-header .header-start {
     padding-inline: 19px;
   }
+
+/* Get Started: hidden below 992px.
+   Covers :link/:visited/:hover/:focus-visible to beat the show rules at lines 56-87 and 340-378
+   which use those same pseudo-classes with display:inline-flex. */
+@media (max-width: 991.99px) {
+  .site-header .header-start,
+  .site-header .header-start:link,
+  .site-header .header-start:visited,
+  .site-header .header-start:hover,
+  .site-header .header-start:focus-visible {
+    display: none !important;
+  }
+}

@@ -32,7 +32,6 @@ function siteBase() {
 const FILE_MAP = {
   'index.html': 'index.html',
   'pages/products.html': 'pages/products.html',
-  'pages/sectors.html': 'pages/sectors.html',
   'pages/ai-store.html': 'pages/ai-store.html',
   'pages/gear.html': 'pages/gear.html',
   'pages/playground.html': 'pages/playground.html',
@@ -69,8 +68,6 @@ const FILE_MAP = {
   'pages/terms.html': 'pages/terms.html',
   'pages/cookies.html': 'pages/cookies.html',
   'pages/features.html': 'pages/features.html',
-  'pages/partners.html': 'pages/partners.html',
-  'pages/responsible-ai.html': 'pages/responsible-ai.html',
   'pages/docs.html': 'pages/docs.html'
 };
 
@@ -115,12 +112,9 @@ function ensureRouteData() {
       '/hardware/smart-factory-kit': 'pages/hardware/smart-factory-kit.html',
       '/how-we-work': 'pages/how-we-work.html',
       '/login': 'pages/login.html',
-  '/partners': 'pages/partners.html',
   '/playground': 'pages/playground.html',
   '/privacy': 'pages/privacy.html',
       '/research': 'pages/research.html',
-      '/responsible-ai': 'pages/responsible-ai.html',
-      '/sectors': 'pages/sectors.html',
       '/sectors/agriculture': 'pages/sectors/agriculture.html',
       '/sectors/healthcare': 'pages/sectors/healthcare.html',
       '/sectors/manufacturing': 'pages/sectors/manufacturing.html',
@@ -433,9 +427,7 @@ function renderHeader(root = getRootPath()) {
     </header>
     <div class="mobile-overlay" data-mobile-overlay></div>
     <aside class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true" inert>
-      <div class="mobile-menu__header">
-        <span>Appearance</span>
-        ${renderThemeToggle(currentTheme)}
+      <div class="mobile-menu__header" hidden>
       </div>
       <nav class="mobile-menu__nav" aria-label="Mobile primary navigation">
         ${mobileGroups}
@@ -497,30 +489,15 @@ function renderFooter(root = getRootPath()) {
   const footerHost = document.querySelector('#site-footer');
   if (!footerHost) return;
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-  const footerHref = (href) => href.startsWith('#') && currentPage !== 'index.html'
-    ? `${getPageHref('index.html', root)}${href}`
-    : getPageHref(href, root);
-  const footerPageOverrides = {
-    Sectors: 'pages/sectors.html',
-    Features: 'pages/features.html',
-    Careers: 'pages/careers.html',
-    'Privacy Policy': 'pages/privacy.html',
-    'Terms of Service': 'pages/terms.html',
-    'Cookie Policy': 'pages/cookies.html'
-  };
+  const footerHref = (href) => getPageHref(href, root);
+
+  /* 6 link columns following the navbar */
   const footerSections = [
-    {
-      title: 'Solutions',
-      items: window.NAV_DATA?.footer?.solutions?.length
-        ? window.NAV_DATA.footer.solutions
-        : window.NAV_DATA?.groups?.Solutions || []
-    },
+    { title: 'About',    items: window.NAV_DATA?.footer?.about    || [] },
+    { title: 'Sector',   items: window.NAV_DATA?.footer?.sector   || [] },
     { title: 'Products', items: window.NAV_DATA?.footer?.products || [] },
-    { title: 'Hardware', items: window.NAV_DATA?.footer?.hardware || [] },
-    { title: 'Demos', items: window.NAV_DATA?.footer?.demos || [] },
-    { title: 'Resources', items: window.NAV_DATA?.footer?.resources || [] },
-    { title: 'Company', items: window.NAV_DATA?.footer?.company || [] },
-    { title: 'Legal', items: window.NAV_DATA?.footer?.legal || [] }
+    { title: 'Explore',  items: window.NAV_DATA?.footer?.explore  || [] },
+    { title: 'Legal',    items: window.NAV_DATA?.footer?.legal    || [] }
   ];
   const socials = Array.isArray(window.FOOTER_SOCIALS) ? window.FOOTER_SOCIALS : [];
   /* CTA band — shown on every page except 404 and pages that opt out with data-no-footer-cta */
@@ -541,7 +518,7 @@ function renderFooter(root = getRootPath()) {
           <p class="footer-cta__sub">Book a free 30-min strategy call. We’ll review your use case, show you a live demo, and give you an honest timeline + cost estimate, no fluff.</p>
           <div class="footer-cta__actions">
             <a class="btn btn--primary" href="${getPageHref('pages/contact.html', root)}">Start a Project <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            <a class="btn btn--secondary" href="${getPageHref('pages/sectors.html', root)}"><i class="bi bi-stars" aria-hidden="true"></i> Explore Solutions</a>
+            <a class="btn btn--secondary" href="${getPageHref('pages/sectors/manufacturing.html', root)}"><i class="bi bi-stars" aria-hidden="true"></i> Explore Solutions</a>
           </div>
           <div class="footer-cta__contact" aria-label="Contact us">
             <a href="${contactDetails.phoneHref}"><i class="bi bi-telephone" aria-hidden="true"></i><span>${contactDetails.phone}</span></a>
@@ -574,13 +551,8 @@ function renderFooter(root = getRootPath()) {
         <div class="footer-col__list-wrap">
           <ul class="footer-col__list" id="${id}">
             ${group.items.map((item) => {
-              const active = {
-                Features: 'features.html',
-                Documentation: 'docs.html',
-                Careers: 'careers.html',
-                Blog: 'blog.html'
-              }[item.label] === currentPage;
-              return `<li><a href="${footerHref(footerPageOverrides[item.label] || item.href)}"${active ? ' aria-current="page"' : ''}>${item.label}</a></li>`;
+              const active = { Blog: 'blog.html', Careers: 'careers.html' }[item.label] === currentPage;
+              return `<li><a href="${footerHref(item.href)}"${active ? ' aria-current="page"' : ''}>${item.label}</a></li>`;
             }).join('')}
           </ul>
         </div>
@@ -590,7 +562,7 @@ function renderFooter(root = getRootPath()) {
 
   footerHost.innerHTML = `
     ${ctaBand}
-    <footer class="site-footer" data-tone="dark">
+    <footer class="site-footer">
       <div class="footer-grid">
         <div class="footer-col">
           ${LOGO_HTML(root)}
@@ -610,8 +582,9 @@ function renderFooter(root = getRootPath()) {
       </div>
       <div class="footer-bottom">
         <span class="footer-bottom__copyright">&copy; 2026 FrameIQ. All rights reserved.</span>
+        <div class="footer-bottom__socials">${socialMarkup}</div>
         <nav class="footer-bottom__legal" aria-label="Legal links">
-          ${(window.NAV_DATA?.footer?.legal || []).map((item) => `<a href="${footerHref(footerPageOverrides[item.label] || item.href)}">${item.label}</a>`).join('')}
+          ${(window.NAV_DATA?.footer?.legal || []).map((item) => `<a href="${footerHref(item.href)}">${item.label}</a>`).join('')}
         </nav>
       </div>
     </footer>

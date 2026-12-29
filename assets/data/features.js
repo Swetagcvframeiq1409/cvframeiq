@@ -46,7 +46,7 @@ window.FEATURES = {
   ],
   related: [
     { label: 'AI Store', description: 'Browse products and use cases.', href: 'ai-store.html' },
-    { label: 'Sectors', description: 'Explore industry applications.', href: 'sectors.html' },
+    { label: 'Sectors', description: 'Explore industry applications.', href: 'pages/sectors/manufacturing.html' },
     { label: 'Playground', description: 'Playground uses demo data.', href: 'playground.html' }
   ]
 };

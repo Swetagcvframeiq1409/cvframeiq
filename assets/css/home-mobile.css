@@ -1,0 +1,619 @@
+/* home-mobile.css
+   Phone layout for the FrameIQ home page.
+   ALL rules are inside @media (max-width: 640px) — desktop is untouched.
+   Loaded after home.css, home-polish.css, mobile-fixes.css, home-theme.css.
+*/
+
+/* ── Image-pending placeholder ── */
+.img-pending,
+.img-pending-wrap.img-pending {
+  position: relative;
+  background: rgba(16, 12, 40, .72);
+}
+.img-pending::after,
+.img-pending-wrap.img-pending::after {
+  content: "Image pending";
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; color: #7A74A0;
+  letter-spacing: .04em;
+  pointer-events: none;
+}
+.img-pending img { opacity: 0; }
+
+/* Hero slider: show pending state when images are missing */
+.hero-slider-base { position: relative; }
+.hero-slider-base:not(:has(img[style*="display:none"])) .hero-slider-pending,
+.hero-slider-ai.img-pending::after { content: "Image pending"; }
+
+/* Case study image wrap pending */
+.cs-card-img-wrap.img-pending {
+  aspect-ratio: 16/10;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Try-it media frame pending */
+.try-media-frame.img-pending {
+  display: flex; align-items: center; justify-content: center;
+}
+.try-media-frame.img-pending img { display: none; }
+
+@media (max-width: 640px) {
+
+  /* ── Global container: 16px side padding ── */
+  .hv5-container {
+    width: min(100%, calc(100% - 32px));
+  }
+
+  /* ── Section gap: ~64px ── */
+  .hv5-section { padding-block: 64px !important; }
+
+  /* ── Floating chat button: keep above bottom inputs ── */
+  .chatbot-button,
+  [class*="chat-fab"],
+  [class*="chatbot"] {
+    bottom: max(80px, calc(80px + env(safe-area-inset-bottom, 0px))) !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════════════════ */
+  #hero { padding-top: 24px !important; padding-bottom: 48px !important; }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  /* Headline ~44px */
+  .hero-h1 {
+    font-size: clamp(40px, 11vw, 48px);
+    letter-spacing: -.04em;
+    margin-bottom: 14px;
+  }
+
+  /* Two full-width buttons */
+  .hero-actions {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .hero-actions .hv5-btn-primary,
+  .hero-actions .hv5-btn-secondary {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  /* Compare card: 16/10 image area, caption fully below */
+  .hero-window-outer {
+    padding: 0;
+    order: 1;
+  }
+  /*
+   * .hero-window has overflow:hidden in home.css which clips .hero-illustrative.
+   * Switch it to a flex column so topbar + slider + caption stack vertically.
+   * overflow:hidden is moved onto .hero-slider-wrap so the card border-radius
+   * still clips the slider edges, and the caption flows below unclipped.
+   */
+  .hero-window {
+    overflow: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+    /* Restore the card shape — border-radius is on the window, not the wrap */
+    border-radius: var(--hv5-radius-card) !important;
+  }
+  /* Slider wrap: sized by aspect-ratio, clips its own absolute children */
+  .hero-slider-wrap {
+    position: relative !important;
+    aspect-ratio: 16 / 10 !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    flex-shrink: 0 !important;
+  }
+  /* Absolute children fill the wrap — no own aspect-ratio needed */
+  .hero-slider-base,
+  .hero-slider-ai {
+    aspect-ratio: unset !important;
+  }
+  /* Caption: static flow, below the slider, never clipped */
+  .hero-illustrative {
+    position: static !important;
+    display: block !important;
+    padding: 8px 18px 12px !important;
+    font-size: 12px !important;
+    color: #7A74A0 !important;
+    text-align: center !important;
+    /* Ensure it is never zero-height */
+    min-height: 1em;
+  }
+  /* Pending: the wrap already has aspect-ratio so it won't collapse */
+  .hero-slider-ai.img-pending {
+    position: absolute !important;
+    inset: 0 !important;
+  }
+
+  /* Three stats in one row of 3 */
+  .hero-stats-v5 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .hero-stats-v5 .hero-stat-v5:nth-child(3) {
+    grid-column: auto;
+    border-left: 1px solid rgba(255,255,255,.1);
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0;
+  }
+  .hero-stat-v5 .stat-value { font-size: clamp(18px, 5vw, 24px); }
+  .hero-stat-v5 .stat-label { font-size: 11px; }
+
+  /* ═══════════════════════════════════════════════════════
+     INDUSTRIES STRIP — 3-column grid of pills
+     ═══════════════════════════════════════════════════════ */
+  .industries-inner {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    justify-items: start;
+  }
+  .industries-label {
+    grid-column: 1 / -1;
+    font-size: 12px;
+  }
+  .industry-item {
+    font-size: 12px;
+    white-space: nowrap;   /* one line per pill */
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .industry-dot {
+    flex-shrink: 0;
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     REAL IMPLEMENTATIONS — 2-column grid, no sideways scroll
+     ═══════════════════════════════════════════════════════ */
+  .impl-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* Override the horizontal scroll from home.css @media (max-width: 999px) */
+  .impl-tablist {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    grid-auto-rows: 1fr !important;   /* equal row heights */
+    overflow-x: visible !important;
+    scroll-snap-type: none !important;
+    gap: 8px !important;
+    padding-bottom: 0 !important;
+  }
+
+  .impl-tab {
+    flex: none !important;
+    width: 100% !important;
+    height: 100% !important;          /* stretch to fill equal row */
+    min-height: 44px !important;
+    padding: 10px 12px !important;
+    scroll-snap-align: none !important;
+    align-items: flex-start !important; /* top-align content inside */
+  }
+
+  /* Show subtitle again on mobile grid */
+  .impl-tab-sub { display: block !important; font-size: 11px; }
+  .impl-tab-chip { display: none !important; }
+  .impl-tab-title { font-size: 13px !important; }
+
+  /* Selected tab highlighted */
+  .impl-tab[aria-selected="true"] {
+    background: linear-gradient(135deg, rgba(124,58,237,.32), rgba(79,70,229,.18)) !important;
+    border-color: #8B5CF6 !important;
+  }
+
+  /* Demo card below the grid */
+  .impl-panel {
+    min-height: 0;
+    border-radius: var(--hv5-radius-card);
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     PICK A SAMPLE — 2×2 grid, no sideways scroll
+     ═══════════════════════════════════════════════════════ */
+  .try-header { grid-template-columns: 1fr; gap: 16px; }
+
+  .try-body {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* Override horizontal scroll from home.css */
+  #tryCards {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    overflow-x: visible !important;
+    scroll-snap-type: none !important;
+    gap: 8px !important;
+    padding-bottom: 0 !important;
+  }
+
+  .try-card {
+    flex: none !important;
+    min-width: 0 !important;
+    scroll-snap-align: none !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 10px !important;
+    border-radius: 16px !important;
+    min-height: 44px;
+  }
+
+  .try-card-thumb {
+    width: 100% !important;
+    height: 60px !important;
+    border-radius: 8px;
+  }
+
+  .try-card-title { font-size: 13px !important; }
+  .try-card-sub { font-size: 11px !important; }
+
+  /* Preview and Run detection below */
+  .try-panel { border-radius: var(--hv5-radius-card); }
+
+  .try-panel-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .try-run-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     CAMERA TO DECISION — compact vertical timeline
+     ═══════════════════════════════════════════════════════ */
+  .sf-pipe {
+    grid-template-columns: 1fr !important;
+    border-radius: var(--hv5-radius-card);
+    position: relative;
+  }
+
+  /* Number badge for each step */
+  .sf-step {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    align-items: start;
+    padding: 16px;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+    position: relative;
+  }
+  .sf-step--last { border-bottom: none !important; }
+
+  .sf-step-icon {
+    grid-row: 1 / 3;
+    grid-column: 1;
+    width: 44px; height: 44px;
+    margin-bottom: 0;
+    align-self: center;
+  }
+
+  .sf-step-title {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+
+  .sf-step-desc {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 13px;
+  }
+
+  /* Three trust cards below — single column */
+  .sf-cards {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .sf-card { padding: 20px; }
+
+  /* ═══════════════════════════════════════════════════════
+     ROI CALCULATOR
+     ═══════════════════════════════════════════════════════ */
+  .roi-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  #roi .hv5-h2 { white-space: normal; }
+
+  .roi-body {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .roi-sliders { padding: 20px; gap: 18px; }
+
+  /* Slider: 44px touch area, 6px visible track, 24px thumb centred */
+  .roi-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 44px !important;          /* full touch target */
+    background: transparent !important; /* track drawn on the thumb-track pseudo */
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+  }
+  /* Chrome / Edge / Safari (WebKit) */
+  .roi-range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      #8B5CF6 0%,
+      #8B5CF6 var(--roi-pct, 50%),
+      rgba(255,255,255,.12) var(--roi-pct, 50%),
+      rgba(255,255,255,.12) 100%
+    );
+  }
+  .roi-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #8B5CF6;
+    box-shadow: 0 2px 8px rgba(0,0,0,.35);
+    cursor: pointer;
+    /* Centre the 24px thumb on the 6px track.
+       margin-top = -(thumbH/2 - trackH/2) = -(12 - 3) = -9px */
+    margin-top: -9px;
+  }
+  /* Firefox */
+  .roi-range::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      #8B5CF6 0%,
+      #8B5CF6 var(--roi-pct, 50%),
+      rgba(255,255,255,.12) var(--roi-pct, 50%),
+      rgba(255,255,255,.12) 100%
+    );
+  }
+  .roi-range::-moz-range-thumb {
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #8B5CF6;
+    box-shadow: 0 2px 8px rgba(0,0,0,.35);
+    cursor: pointer;
+  }
+
+  /* Result card: two result boxes side by side */
+  .roi-result-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .roi-result-card-val { font-size: 20px; }
+
+  /* ═══════════════════════════════════════════════════════
+     CASE STUDIES — native swipe row
+     ═══════════════════════════════════════════════════════ */
+  .cs-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+
+  /*
+   * The page root has overflow-x:clip which intercepts horizontal gestures
+   * before they reach a child scroll container. We isolate the section so
+   * the browser treats .cs-grid as the horizontal scroll target.
+   * overflow:hidden (not clip) on the section creates a new scroll-chaining
+   * boundary without blocking the child's own overflow-x:auto.
+   */
+  #case-studies {
+    overflow-x: hidden;
+  }
+
+  .cs-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    /* Native horizontal scroll */
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    /* Tell the browser this element owns horizontal panning.
+       pan-y keeps vertical page scroll working when the finger
+       starts on a card. */
+    touch-action: pan-x pan-y !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch;
+    /* Gap + right padding so the next card peeks */
+    gap: 14px !important;
+    padding-bottom: 4px !important;
+    padding-right: 14px !important;
+    /* No page-level sideways scroll: contain the row */
+    scrollbar-width: none !important;
+    /* Mouse drag: cursor hint */
+    cursor: grab;
+  }
+  .cs-grid:active { cursor: grabbing; }
+  .cs-grid::-webkit-scrollbar { display: none; }
+
+  /* ~85% wide so the next card peeks */
+  .cs-card {
+    flex: 0 0 85% !important;
+    scroll-snap-align: start !important;
+    min-width: 0;
+  }
+
+  /* Dots container injected by JS */
+  .cs-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    margin-top: 14px;
+  }
+  /* Each dot is a button with a large invisible tap area */
+  .cs-dots__btn {
+    /* Invisible tap area: 44×44 */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Visible pip inside the button */
+  .cs-dots__btn::after {
+    content: '';
+    display: block;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.28);
+    transition: width .2s ease, background .2s ease;
+    width: 8px;
+  }
+  .cs-dots__btn[aria-current="true"]::after {
+    width: 20px;
+    background: #8B5CF6;
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     HOW WE WORK — vertical timeline, 4 steps
+     ═══════════════════════════════════════════════════════ */
+  .hww-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+    position: relative;
+  }
+
+  /* Vertical connector line */
+  .hww-grid::before {
+    content: "";
+    position: absolute;
+    left: 23px; top: 46px; bottom: 46px;
+    width: 2px;
+    background: rgba(139,92,246,.25);
+    pointer-events: none;
+  }
+
+  .hww-card {
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    padding: 16px;
+    position: relative;
+  }
+
+  .hww-card-top {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    margin-bottom: 0;
+  }
+
+  .hww-num {
+    width: 46px; height: 46px;
+    flex-shrink: 0;
+  }
+
+  .hww-time {
+    font-size: 10px;
+    text-align: center;
+    writing-mode: horizontal-tb;
+  }
+
+  .hww-title {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+
+  .hww-desc {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 13px;
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     ABOUT — 2×2 grid and full-width button
+     ═══════════════════════════════════════════════════════ */
+  .about-grid { flex-direction: column; gap: 24px; }
+  .about-cards {
+    grid-template-columns: repeat(2, 1fr) !important;
+    width: 100%;
+    gap: 10px;
+  }
+  .about-card { padding: 16px; }
+  .about-card-val { font-size: 16px; }
+  .about-card-desc { font-size: 13px; }
+
+  .about-btn {
+    width: 100% !important;
+    justify-content: center !important;
+    min-height: 44px !important;
+    display: flex !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     FAQ + FORM — stacked, inputs ≥16px (no iPhone zoom)
+     ═══════════════════════════════════════════════════════ */
+  .faq-grid { grid-template-columns: 1fr; gap: 32px; }
+
+  /* Inputs ≥16px so iOS doesn't zoom */
+  .faq-input,
+  .faq-textarea {
+    font-size: 16px !important;
+  }
+
+  .faq-field-row { grid-template-columns: 1fr; }
+
+  .faq-submit { min-height: 52px; font-size: 16px; }
+
+  /* ═══════════════════════════════════════════════════════
+     CTA BAND (if present) — stacked full-width buttons
+     ═══════════════════════════════════════════════════════ */
+  .cta-actions,
+  .hv5-cta-actions,
+  [class*="cta-band"] .hero-actions,
+  [class*="cta"] .hv5-btn-primary,
+  [class*="cta"] .hv5-btn-secondary {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+  [class*="cta"] .hv5-btn-primary,
+  [class*="cta"] .hv5-btn-secondary {
+    justify-content: center !important;
+    min-height: 44px !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     CARD RADIUS — 22px everywhere
+     ═══════════════════════════════════════════════════════ */
+  .hv5-glass,
+  .impl-panel,
+  .try-panel,
+  .roi-sliders,
+  .roi-results,
+  .cs-card,
+  .hww-card,
+  .about-card,
+  .sf-card,
+  .faq-form-card,
+  .faq-item {
+    border-radius: 22px !important;
+  }
+
+} /* end @media (max-width: 640px) */

@@ -87,7 +87,7 @@
     const home = node('a', '', 'Home');
     home.href = '../../index.html';
     const sectorsLink = node('a', '', 'Sectors');
-    sectorsLink.href = '../sectors.html';
+    sectorsLink.href = '../sectors/manufacturing.html';
     breadcrumb.append(home, document.createTextNode(' / '), sectorsLink, document.createTextNode(` / ${sector.name}`));
     copy.appendChild(breadcrumb);
     copy.appendChild(node('p', 'sx-eyebrow', 'INDUSTRY'));
@@ -110,7 +110,7 @@
     const primary = node('a', 'sx-button sx-button--primary', 'Book a Demo');
     primary.href = '../../pages/contact.html';
     const secondary = node('a', 'sx-button sx-button--secondary', 'All sectors');
-    secondary.href = '../sectors.html';
+    secondary.href = '../sectors/manufacturing.html';
     actions.append(primary, secondary);
     copy.appendChild(actions);
 
@@ -250,7 +250,7 @@
     nav.setAttribute('aria-label', 'Explore sectors');
     const chips = node('div', 'sx-subnav__chips');
     const all = node('a', 'sx-subnav__chip', 'All sectors');
-    all.href = '../sectors.html';
+    all.href = '../sectors/manufacturing.html';
     chips.appendChild(all);
     let activeChip = null;
     entries.forEach(([slug, item]) => {

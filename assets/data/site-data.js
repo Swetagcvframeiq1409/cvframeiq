@@ -22,9 +22,7 @@ window.SITE_PAGES = [
   'pages/contact.html',
   'pages/roi-pcb-guardian.html',
   'pages/roi-ppe-safety.html',
-  'pages/responsible-ai.html',
   'pages/glossary.html',
-  'pages/partners.html',
   'pages/compare.html',
   'pages/cookies.html',
   'pages/features.html',
@@ -37,7 +35,6 @@ window.SITE_PAGES = [
   'pages/playground.html',
   'pages/privacy.html',
   'pages/research.html',
-  'pages/sectors.html',
   'pages/terms.html',
   'pages/sectors/agriculture.html',
   'pages/sectors/healthcare.html',
@@ -60,7 +57,7 @@ window.NAV_DATA = {
   main: [
     { label: 'Home',      href: 'index.html' },
     { label: 'About',     href: 'pages/about.html',         dropdown: true },
-    { label: 'Sector',    href: 'pages/sectors.html',       group: 'Solutions', dropdown: true },
+    { label: 'Sector',    href: 'pages/sectors/manufacturing.html', group: 'Solutions', dropdown: true },
     { label: 'AI Store',  href: 'pages/ai-store.html' },
     { label: 'Blog',      href: 'pages/blog.html' },
     { label: 'Products',  href: 'pages/products.html',     dropdown: true },
@@ -110,51 +107,42 @@ window.NAV_DATA = {
   },
   footer: {
     solutions: [],
+    about: [
+      { label: 'About Us',       href: 'pages/about.html' },
+      { label: 'Culture',        href: 'pages/culture.html' },
+      { label: 'Team',           href: 'pages/team.html' },
+      { label: 'Join Us',        href: 'pages/careers.html' },
+      { label: 'How We Work',    href: 'pages/how-we-work.html' },
+      { label: 'Security',       href: 'pages/security.html' }
+    ],
+    sector: [
+      { label: 'Manufacturing',           href: 'pages/sectors/manufacturing.html' },
+      { label: 'Agriculture',             href: 'pages/sectors/agriculture.html' },
+      { label: 'Security & Surveillance', href: 'pages/sectors/security-surveillance.html' },
+      { label: 'Retail',                  href: 'pages/sectors/retail.html' },
+      { label: 'Smart City',              href: 'pages/sectors/smart-city.html' },
+      { label: 'Healthcare',              href: 'pages/sectors/healthcare.html' }
+    ],
     products: [
-      { label: 'AI Store', href: 'pages/ai-store.html' },
+      { label: 'All Products', href: 'pages/products.html' },
       { label: 'PCB Guardian', href: 'pages/pcb-guardian.html' },
-      { label: 'BeejHealth', href: 'pages/beejhealth.html' },
-      { label: 'AutoLabel', href: 'pages/autolabel.html' },
-      { label: 'PPE Safety', href: 'pages/ppe-safety.html' }
+      { label: 'PPE Safety',   href: 'pages/ppe-safety.html' }
     ],
-    hardware: [
-      { label: 'Gear (all hardware)', href: 'pages/gear.html' },
-      { label: 'Edge Starter Kit', href: 'pages/hardware/edge-starter-kit.html' },
-      { label: 'Smart Factory Kit', href: 'pages/hardware/smart-factory-kit.html' },
-      { label: 'Request a Hardware Quote', href: 'pages/hardware/request-quote.html' },
-      { label: 'Book a Hardware Demo', href: 'pages/hardware/book-demo.html' }
-    ],
-    demos: [
-      { label: 'Playground', href: 'pages/playground.html' },
-      { label: 'PCB Guardian ROI calculator', href: 'pages/roi-pcb-guardian.html' },
-      { label: 'PPE Safety ROI calculator', href: 'pages/roi-ppe-safety.html' }
-    ],
-    resources: [
-      { label: 'Blog', href: 'pages/blog.html' },
-      { label: 'Research', href: 'pages/research.html' },
-      { label: 'Glossary', href: 'pages/glossary.html' },
-      { label: 'Compare', href: 'pages/compare.html' }
-    ],
-    company: [
-      { label: 'About', href: 'pages/about.html' },
-      { label: 'Culture', href: 'pages/culture.html' },
-      { label: 'Team', href: 'pages/team.html' },
-      { label: 'How We Work', href: 'pages/how-we-work.html' },
-      { label: 'Careers', href: 'pages/careers.html' },
-      { label: 'Responsible AI', href: 'pages/responsible-ai.html' },
-      { label: 'Partners', href: 'pages/partners.html' },
-      { label: 'Contact', href: 'pages/contact.html' }
+    explore: [
+      { label: 'AI Store', href: 'pages/ai-store.html' },
+      { label: 'Blog',     href: 'pages/blog.html' },
+      { label: 'Gear',     href: 'pages/gear.html' },
+      { label: 'Contact',  href: 'pages/contact.html' }
     ],
     legal: [
-      { label: 'Security', href: 'pages/security.html' },
-      { label: 'Privacy Policy', href: 'pages/privacy.html' },
+      { label: 'Privacy Policy',   href: 'pages/privacy.html' },
       { label: 'Terms of Service', href: 'pages/terms.html' },
-      { label: 'Cookie Policy', href: 'pages/cookies.html' }
+      { label: 'Cookie Policy',    href: 'pages/cookies.html' }
     ]
   }
 };
 
-window.NAV_DATA.footer.solutions = window.NAV_DATA.groups.Solutions;
+// footer.solutions is no longer used — columns are defined inline above
 
 // Culture gallery — fill src/width/height/alt once images are placed in assets/images/culture/
 // Planned rhythm: 6 portrait (1000x1250), 5 landscape (1200x900), 3 square (1000x1000), 2 tall (900x1200)

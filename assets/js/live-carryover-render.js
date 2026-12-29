@@ -128,7 +128,7 @@
   function applyLiveSectorNavigation() {
     const solutions = window.NAV_DATA?.groups?.Solutions;
     if (!Array.isArray(solutions)) return;
-    const allSectors = solutions.find((item) => item.href === 'pages/sectors.html');
+    const allSectors = solutions.find((item) => item.href === 'pages/sectors/manufacturing.html');
     const liveSlugs = new Set(carryover.sectors.names.map((sector) => sector.slug));
     const orderedLinks = carryover.sectors.names
       .map((sector) => solutions.find((item) => item.href === `pages/sectors/${sector.slug}.html`))

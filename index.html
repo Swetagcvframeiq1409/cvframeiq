@@ -11,7 +11,7 @@
     <link rel="manifest" href="site.webmanifest" />
     <link rel="preload" href="assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/images/pcb-raw-input.webp" as="image" fetchpriority="high" />
+    <!-- preload removed: pcb-raw-input.webp is missing -->
     <link rel="stylesheet" href="assets/css/tokens.css" />
     <link rel="stylesheet" href="assets/fonts/bootstrap-icons.css" />
     <link rel="stylesheet" href="assets/css/base.css" />
@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="assets/css/home-polish.css" />
     <link rel="stylesheet" href="assets/css/mobile-fixes.css" />
     <link rel="stylesheet" href="assets/css/home-theme.css" />
+    <link rel="stylesheet" href="assets/css/home-mobile.css" />
     <meta name="color-scheme" content="dark light">
   </head>
   <body class="gk-home frameiq-home" data-root="">
@@ -103,7 +104,8 @@
                        width="1280" height="720"
                        loading="eager"
                        fetchpriority="high"
-                       decoding="async" />
+                       decoding="async"
+                       onerror="this.style.display='none'" />
                 </div>
                 <!-- AI layer -->
                 <div class="hero-slider-ai" id="heroSliderAi">
@@ -112,7 +114,8 @@
                        width="1280" height="720"
                        loading="eager"
                        fetchpriority="high"
-                       decoding="async" />
+                       decoding="async"
+                       onerror="this.closest('.hero-slider-ai').classList.add('img-pending')" />
                   <!-- Illustrative detection boxes — removed per spec since no real output image -->
                 </div>
                 <!-- Handle -->
@@ -256,8 +259,8 @@
             <!-- Sample cards -->
             <div id="tryCards" role="radiogroup" aria-label="Sample images">
               <div role="radio" aria-checked="true" tabindex="0" class="try-card" data-idx="0">
-                <div class="try-card-thumb">
-                  <img src="assets/images/pcb-raw-input.webp" alt="PCB board" width="96" height="64" loading="lazy" />
+                <div class="try-card-thumb img-pending-wrap">
+                  <img src="assets/images/pcb-raw-input.webp" alt="PCB board" width="96" height="64" loading="lazy" onerror="this.closest('.try-card-thumb').classList.add('img-pending')" />
                 </div>
                 <div class="try-card-copy">
                   <span class="try-card-title">PCB board</span>
@@ -265,8 +268,8 @@
                 </div>
               </div>
               <div role="radio" aria-checked="false" tabindex="-1" class="try-card" data-idx="1">
-                <div class="try-card-thumb">
-                  <img src="assets/images/ppe-raw-input.webp" alt="Worker on CCTV" width="96" height="64" loading="lazy" />
+                <div class="try-card-thumb img-pending-wrap">
+                  <img src="assets/images/ppe-raw-input.webp" alt="Worker on CCTV" width="96" height="64" loading="lazy" onerror="this.closest('.try-card-thumb').classList.add('img-pending')" />
                 </div>
                 <div class="try-card-copy">
                   <span class="try-card-title">Worker on CCTV</span>
@@ -274,8 +277,8 @@
                 </div>
               </div>
               <div role="radio" aria-checked="false" tabindex="-1" class="try-card" data-idx="2">
-                <div class="try-card-thumb">
-                  <img src="assets/images/cylinder-raw-input.webp" alt="Cylinder label" width="96" height="64" loading="lazy" />
+                <div class="try-card-thumb img-pending-wrap">
+                  <img src="assets/images/cylinder-raw-input.webp" alt="Cylinder label" width="96" height="64" loading="lazy" onerror="this.closest('.try-card-thumb').classList.add('img-pending')" />
                 </div>
                 <div class="try-card-copy">
                   <span class="try-card-title">Cylinder label</span>
@@ -296,7 +299,7 @@
             <!-- Right panel -->
             <div class="try-panel">
               <div class="try-media-frame" id="tryMediaFrame">
-                <img src="assets/images/pcb-raw-input.webp" alt="PCB board raw camera input" width="1280" height="720" loading="eager" />
+                <img src="assets/images/pcb-raw-input.webp" alt="PCB board raw camera input" width="1280" height="720" loading="eager" onerror="this.closest('.try-media-frame').classList.add('img-pending')" />
                 <span class="try-media-label" id="tryMediaLabel">Input image</span>
                 <div class="try-scan-line" id="tryScanLine" aria-hidden="true"></div>
               </div>
@@ -499,8 +502,9 @@
 
           <div class="cs-grid hv5-reveal" data-ri="2">
             <article class="cs-card hv5-glass">
-              <div class="cs-card-img-wrap">
+              <div class="cs-card-img-wrap img-pending-wrap">
                 <img src="assets/images/cs-leak.webp"
+                     onerror="this.closest('.cs-card-img-wrap').classList.add('img-pending')"
                      alt="Underwater cylinder leak test station with camera mounted above water tank"
                      width="1280" height="800"
                      loading="lazy"
@@ -517,8 +521,9 @@
             </article>
 
             <article class="cs-card hv5-glass">
-              <div class="cs-card-img-wrap">
+              <div class="cs-card-img-wrap img-pending-wrap">
                 <img src="assets/images/cs-pcb.webp"
+                     onerror="this.closest('.cs-card-img-wrap').classList.add('img-pending')"
                      alt="PCB board under microscope camera at a QC inspection bench"
                      width="1280" height="800"
                      loading="lazy"
@@ -535,8 +540,9 @@
             </article>
 
             <article class="cs-card hv5-glass">
-              <div class="cs-card-img-wrap">
+              <div class="cs-card-img-wrap img-pending-wrap">
                 <img src="assets/images/cs-retail.webp"
+                     onerror="this.closest('.cs-card-img-wrap').classList.add('img-pending')"
                      alt="Multi-camera retail store analytics dashboard showing eight camera feeds"
                      width="1280" height="800"
                      loading="lazy"
@@ -1014,5 +1020,84 @@
     <script src="assets/js/search.js" defer></script>
     <script src="assets/js/main.js" defer></script>
     <script src="assets/js/home.js" defer></script>
+    <script>
+    /* Image-pending: catch broken images rendered by JS (impl panel, try-it) */
+    document.addEventListener('error', function(e) {
+      var img = e.target;
+      if (img.tagName !== 'IMG') return;
+      var wrap = img.closest('.impl-media-frame, .try-media-frame, .cs-card-img-wrap, .try-card-thumb');
+      if (wrap && !wrap.classList.contains('img-pending')) {
+        wrap.classList.add('img-pending');
+      }
+    }, true);
+
+    /* Case studies: swipe dots + mouse drag */
+    document.addEventListener('DOMContentLoaded', function() {
+      var grid = document.querySelector('.cs-grid');
+      if (!grid || window.innerWidth > 640) return;
+      var cards = Array.from(grid.querySelectorAll('.cs-card'));
+      if (cards.length < 2) return;
+
+      /* ── Dots ── */
+      var dotsWrap = document.createElement('div');
+      dotsWrap.className = 'cs-dots';
+      dotsWrap.setAttribute('aria-hidden', 'true');
+      grid.parentNode.insertBefore(dotsWrap, grid.nextSibling);
+
+      var btns = cards.map(function(_, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cs-dots__btn';
+        b.setAttribute('aria-current', i === 0 ? 'true' : 'false');
+        b.addEventListener('click', function() {
+          grid.scrollTo({ left: cards[i].offsetLeft, behavior: 'smooth' });
+        });
+        dotsWrap.appendChild(b);
+        return b;
+      });
+
+      function updateDots() {
+        /* Active card = the one whose left edge is closest to scrollLeft */
+        var sl = grid.scrollLeft;
+        var idx = 0, best = Infinity;
+        cards.forEach(function(c, i) {
+          var d = Math.abs(c.offsetLeft - sl);
+          if (d < best) { best = d; idx = i; }
+        });
+        btns.forEach(function(b, i) {
+          b.setAttribute('aria-current', i === idx ? 'true' : 'false');
+        });
+      }
+
+      grid.addEventListener('scroll', updateDots, { passive: true });
+
+      /* ── Mouse drag ── */
+      var dragging = false, startX = 0, startScroll = 0;
+      grid.addEventListener('mousedown', function(e) {
+        dragging = true;
+        startX = e.clientX;
+        startScroll = grid.scrollLeft;
+        grid.style.cursor = 'grabbing';
+        grid.style.scrollSnapType = 'none'; /* disable snap while dragging */
+        e.preventDefault();
+      });
+      document.addEventListener('mousemove', function(e) {
+        if (!dragging) return;
+        grid.scrollLeft = startScroll - (e.clientX - startX);
+      });
+      document.addEventListener('mouseup', function() {
+        if (!dragging) return;
+        dragging = false;
+        grid.style.cursor = '';
+        grid.style.scrollSnapType = ''; /* restore snap */
+        /* Snap to nearest card */
+        var sl = grid.scrollLeft;
+        var nearest = cards.reduce(function(best, c) {
+          return Math.abs(c.offsetLeft - sl) < Math.abs(best.offsetLeft - sl) ? c : best;
+        });
+        grid.scrollTo({ left: nearest.offsetLeft, behavior: 'smooth' });
+      });
+    });
+    </script>
   </body>
 </html>

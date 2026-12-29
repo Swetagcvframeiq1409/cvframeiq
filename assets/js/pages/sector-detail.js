@@ -68,7 +68,7 @@
     breadcrumb.append(
       link('Home', '../../index.html'),
       document.createTextNode(' / '),
-      link('Sectors', '../sectors.html'),
+      link('Manufacturing', '../sectors/manufacturing.html'),
       document.createTextNode(` / ${sector.name}`)
     );
     const actions = make('div', 'sector-detail__hero-actions');
@@ -224,7 +224,7 @@
     root.replaceChildren();
     const section = make('section', 'gk-band');
     const content = make('div', 'gk-wrap');
-    content.append(make('h1', '', 'Sector not found'), link('All sectors', '../sectors.html', 'gk-btn'));
+    content.append(make('h1', '', 'Sector not found'), link('All sectors', '../sectors/manufacturing.html', 'gk-btn'));
     section.appendChild(content);
     root.appendChild(section);
   }

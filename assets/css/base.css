@@ -193,7 +193,6 @@ body::after {
 }
 
 @media (max-width: 1100px) {
-  body { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
   body.has-hw-sticky-enquire { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 }
 

@@ -1108,10 +1108,10 @@
    ═══════════════════════════════════════════════════════════ */
 #faq { position: relative; z-index: 1; }
 
-/* Alternate background tint to match HomeV5 */
+/* Alternate background tint — fades from transparent (top) to the CTA
+   surrounding colour (bottom) so no hard edge shows at either boundary. */
 .hv5-section--alt {
-  background: rgba(11, 7, 34, .55);
-  border-top: 1px solid rgba(255,255,255,.08);
+  background: linear-gradient(to bottom, transparent 0%, #07061A 55%);
 }
 
 .faq-grid {

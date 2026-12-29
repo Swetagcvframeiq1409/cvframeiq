@@ -184,7 +184,7 @@
   cw.appendChild(el('p', 'bh-p', 'Tell us about your crops, fields and goals and the FrameIQ team can review your enquiry.'));
   var ca = el('div', 'bh-actions');
   var c1 = el('a', 'gk-btn', 'Start a project'); c1.href = 'contact.html?sector=agriculture';
-  var c2 = el('a', 'gk-btn gk-btn--ghost', 'Browse sectors'); c2.href = 'sectors.html';
+  var c2 = el('a', 'gk-btn gk-btn--ghost', 'Browse sectors'); c2.href = 'pages/sectors/manufacturing.html';
   ca.appendChild(c1); ca.appendChild(c2);
   cw.appendChild(ca);
   cw.appendChild(el('p', 'bh-note', 'Features, availability and timelines are confirmed on enquiry.'));

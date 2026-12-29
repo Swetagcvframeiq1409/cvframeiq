@@ -1,4 +1,4 @@
-/* mobile-fixes.css
+﻿/* mobile-fixes.css
    Shared overrides used by legacy and template-based pages that do not share
    a single page stylesheet. Page-specific behavior stays in its own stylesheet.
    Loaded last so specificity wins cleanly; reduced motion and themes are preserved.
@@ -163,8 +163,8 @@
 }
 
 /* Fallback: if the <i> inside is empty, show a ≡ character */
-.mobile-menu__toggle:empty::before,
-.mobile-menu__toggle > i:only-child:empty::before {
+.mobile-menu__toggle[aria-expanded="false"]:empty::before,
+.mobile-menu__toggle[aria-expanded="false"] > i:only-child:empty::before {
   content: "≡";
   font-size: 1.25rem;
   line-height: 1;
@@ -202,11 +202,9 @@
 
 /* Footer accordion "+" icons: the footer-col__toggle sits at the bottom
    of the page. Add bottom padding to the footer so the FAB never covers it. */
+/* Footer bottom bar padding for FAB clearance is handled in components.css */
+/* body.has-hw-sticky-enquire .site-footer padding-bottom is preserved below */
 @media (max-width: 1100px) {
-  .site-footer {
-    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
-  }
-
   /* But if the hw-sticky-enquire bar is present, don't double-pad */
   body.has-hw-sticky-enquire .site-footer {
     padding-bottom: 0;
@@ -1199,17 +1197,12 @@
     width: 100%;
     margin-top: 8px;
     padding-top: 12px;
-    background: #121212;
+    background: #07061A;
   }
 }
 
 /* Small mobile screens */
 @media (max-width: 480px) {
-  .mobile-menu {
-    width: min(100%, 380px);
-    padding: max(12px, env(safe-area-inset-top)) 12px
-      max(12px, env(safe-area-inset-bottom));
-  }
 
   .mobile-menu__nav {
     gap: 7px;
@@ -1366,7 +1359,7 @@
     width: 100%;
     margin-top: 8px;
     padding-top: 12px;
-    background: #121212;
+    background: #07061A;
   }
 }
 
@@ -1375,11 +1368,6 @@
    ========================================= */
 
 @media (max-width: 480px) {
-  .mobile-menu {
-    width: min(100%, 380px);
-    padding: max(12px, env(safe-area-inset-top)) 12px
-      max(12px, env(safe-area-inset-bottom));
-  }
 
   .mobile-menu__nav {
     gap: 7px;
@@ -1401,8 +1389,47 @@
   }
 }
 
-/* Light-theme mobile fixes: keep the header toggle visible in both states
-   and give the mobile Login action a readable white-theme surface. */
+/* Light-theme mobile fixes: menu panel, footer strip, and both CTA buttons. */
+
+/* Full-width: menu body and footer strip */
+:root[data-theme="light"] .mobile-menu {
+  background: #F7F5FF;
+  color: #14102B;
+}
+
+:root[data-theme="light"] .mobile-menu__footer {
+  background: #F1ECFF;
+  border-top-color: #DDD6F4;
+}
+
+/* Login button */
+:root[data-theme="light"] .mobile-menu__footer a.mobile-menu__login,
+:root[data-theme="light"] .mobile-menu__login {
+  background: #ffffff;
+  border: 1px solid #C9C1E8;
+  color: #14102B;
+}
+
+:root[data-theme="light"] .mobile-menu__footer a.mobile-menu__login:hover,
+:root[data-theme="light"] .mobile-menu__footer a.mobile-menu__login:focus-visible,
+:root[data-theme="light"] .mobile-menu__login:hover,
+:root[data-theme="light"] .mobile-menu__login:focus-visible {
+  background: #F1ECFF;
+  border-color: #6D28D9;
+  color: #14102B;
+}
+
+/* Get Started button */
+:root[data-theme="light"] .mobile-menu__contact {
+  background: #6D28D9;
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .mobile-menu__contact:hover {
+  background: #5b21b6;
+}
+
+/* Header toggle visibility at narrow widths */
 @media (max-width: 440px) {
   :root[data-theme="light"] .header-actions .mobile-menu__toggle,
   :root[data-theme="light"] .site-header.is-scrolled .mobile-menu__toggle {
@@ -1413,20 +1440,5 @@
     border-color: #9B8EC4;
     color: #14122B;
   }
-
-  :root[data-theme="light"] .mobile-menu__footer a.mobile-menu__login,
-  :root[data-theme="light"] .mobile-menu__login {
-    background: #F7F5FF;
-    border: 1px solid #D8C6FF;
-    color: #14122B;
-  }
-
-  :root[data-theme="light"] .mobile-menu__footer a.mobile-menu__login:hover,
-  :root[data-theme="light"] .mobile-menu__footer a.mobile-menu__login:focus-visible,
-  :root[data-theme="light"] .mobile-menu__login:hover,
-  :root[data-theme="light"] .mobile-menu__login:focus-visible {
-    background: #F1E9FF;
-    border-color: #B39BEA;
-    color: #14122B;
-  }
 }
+

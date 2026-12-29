@@ -152,7 +152,7 @@
   cw.appendChild(el('p', 'rs-p', 'Share what you want to detect and where, and the FrameIQ team can review your enquiry.'));
   var ca = el('div', 'rs-actions');
   var c1 = el('a', 'gk-btn', 'Start a conversation'); c1.href = 'contact.html?topic=research';
-  var c2 = el('a', 'gk-btn gk-btn--ghost', 'Browse sectors'); c2.href = 'sectors.html';
+  var c2 = el('a', 'gk-btn gk-btn--ghost', 'Browse sectors'); c2.href = 'pages/sectors/manufacturing.html';
   ca.appendChild(c1); ca.appendChild(c2);
   cw.appendChild(ca);
   cw.appendChild(el('p', 'rs-note', 'Focus areas, scope and timelines are confirmed on enquiry.'));
