@@ -6,10 +6,9 @@
     {
       slug:     'edge-vs-cloud-video-analytics',
       category: 'Technology',
-      title:    "Edge vs Cloud Video Analytic: What's Right for You?",
+      title:    "Edge vs Cloud Video Analytics: What's Right for You?",
       desc:     'A comprehensive comparison of processing architectures to help you choose the best deployment strategy for your computer vision needs.',
-      author:   { initials: 'JW', name: 'James Wilson' },
-      date:     '1/28/2025',
+      author:   { initials: 'FI', name: 'FrameIQ Team' },
       readTime: '7 min read',
       imgSrc:   '../assets/images/blog-edge-cloud.jpg',
       imgAlt:   'Edge and cloud AI video analytics architecture comparison',
@@ -20,8 +19,7 @@
       category: 'Smart Cities',
       title:    'Revolutionizing Traffic Management with AI',
       desc:     'How computer vision is solving congestion, improving safety, and making cities smarter through real-time traffic analysis.',
-      author:   { initials: 'AT', name: 'Alex Thompson' },
-      date:     '2/1/2025',
+      author:   { initials: 'FI', name: 'FrameIQ Team' },
       readTime: '5 min read',
       imgSrc:   '../assets/images/blog-traffic.jpg',
       imgAlt:   'AI-powered traffic management system monitoring city intersections',
@@ -32,8 +30,7 @@
       category: 'Agriculture',
       title:    'AI in Agriculture: Monitoring Crops from Above',
       desc:     'Leveraging drone imagery and deep learning to optimize crop yields, detect diseases early, and automate farming operations.',
-      author:   { initials: 'PS', name: 'Priya Sharma' },
-      date:     '1/25/2025',
+      author:   { initials: 'FI', name: 'FrameIQ Team' },
       readTime: '6 min read',
       imgSrc:   '../assets/images/blog-agriculture.jpg',
       imgAlt:   'AI monitoring crops from above using drone imagery and deep learning',
@@ -56,30 +53,13 @@
   function makeImgWrap(article, isFeatured) {
     const wrap = document.createElement('div');
     wrap.className = 'bl-card-img';
-
-    const img = document.createElement('img');
-    img.src     = article.imgSrc;
-    img.alt     = article.imgAlt;
-    img.width   = 1200;
-    img.height  = isFeatured ? 800 : 750;
-    img.decoding = 'async';
-    /* No lazy-loading on featured; lazy on others is fine but must NOT use
-       opacity fade — the browser handles lazy natively without hiding the img */
-    if (!isFeatured) img.loading = 'lazy';
-
-    /* If the file is missing, show a styled fallback tile */
-    img.addEventListener('error', () => {
-      wrap.innerHTML = '';
-      wrap.classList.add('bl-card-img--empty');
-      wrap.setAttribute('role', 'img');
-      wrap.setAttribute('aria-label', article.imgAlt);
-      const icon = document.createElement('i');
-      icon.className = 'bi bi-image';
-      icon.setAttribute('aria-hidden', 'true');
-      wrap.appendChild(icon);
-    });
-
-    wrap.appendChild(img);
+    wrap.classList.add('bl-card-img--empty');
+    wrap.setAttribute('role', 'img');
+    wrap.setAttribute('aria-label', `${article.imgAlt}. Image coming soon`);
+    const note = document.createElement('span');
+    note.className = 'bl-image-note';
+    note.textContent = 'Image coming soon';
+    wrap.appendChild(note);
     return wrap;
   }
 
@@ -120,7 +100,7 @@
     info.className = 'bl-meta-info';
     info.innerHTML =
       `<span class="bl-meta-name">${article.author.name}</span>` +
-      `<span class="bl-meta-sub">${article.date} &middot; ${article.readTime}</span>`;
+      `<span class="bl-meta-sub">Draft content &middot; ${article.readTime}</span>`;
     meta.appendChild(info);
     body.appendChild(meta);
 

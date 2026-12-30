@@ -5,112 +5,113 @@
     const form = document.querySelector('#getstarted-form');
     const name = document.querySelector('#signup-name');
     const email = document.querySelector('#signup-email');
-    const project = document.querySelector('#signup-project');
+    const password = document.querySelector('#signup-password');
+    const confirmPassword = document.querySelector('#signup-confirm-password');
+    const terms = document.querySelector('#signup-terms');
     const status = document.querySelector('[data-getstarted-status]');
-    const submitButton = form?.querySelector('[type="submit"]');
-    const honeypot = form?.querySelector('[name="_gotcha"]');
-    const logo = document.querySelector('[data-frameiq-logo]');
 
-    if (logo && typeof window.FrameIQLogo === 'function') {
-      logo.innerHTML = window.FrameIQLogo();
-    }
-    if (!form || !name || !email || !project || !status || !submitButton || !honeypot) return;
+    if (!form || !name || !email || !password || !confirmPassword || !terms || !status) return;
 
-    const clearStatus = () => {
-      status.replaceChildren();
-      status.className = 'login-status';
+    const fields = [
+      [name, document.querySelector('#signup-name-error')],
+      [email, document.querySelector('#signup-email-error')],
+      [password, document.querySelector('#signup-password-error')],
+      [confirmPassword, document.querySelector('#signup-confirm-password-error')],
+      [terms, document.querySelector('#signup-terms-error')]
+    ];
+
+    const submitButton = form.querySelector('[type="submit"]');
+    const updateSubmitState = () => {
+      submitButton.disabled = !terms.checked;
     };
 
-    const showFieldError = (field, message) => {
-      const error = document.getElementById(field.getAttribute('aria-describedby'));
-      if (error) error.textContent = message;
+    const clearError = (field, error) => {
+      error.textContent = '';
+      field.removeAttribute('aria-invalid');
+    };
+
+    const showError = (field, error, message) => {
+      error.textContent = message;
       field.setAttribute('aria-invalid', 'true');
       field.focus();
     };
 
-    const clearFieldError = (field) => {
-      const error = document.getElementById(field.getAttribute('aria-describedby'));
-      if (error) error.textContent = '';
-      field.removeAttribute('aria-invalid');
+    const bindPasswordToggle = (buttonSelector, input) => {
+      const button = document.querySelector(buttonSelector);
+      button?.addEventListener('click', () => {
+        const showing = input.type === 'password';
+        input.type = showing ? 'text' : 'password';
+        button.setAttribute('aria-pressed', String(showing));
+        button.setAttribute('aria-label', showing ? 'Hide password' : 'Show password');
+        button.querySelector('i')?.classList.toggle('bi-eye', !showing);
+        button.querySelector('i')?.classList.toggle('bi-eye-slash', showing);
+        input.focus();
+      });
     };
 
-    const getMessage = () => [
-      `Name: ${name.value.trim()}`,
-      `Email: ${email.value.trim()}`,
-      `Message: ${project.value.trim()}`
-    ].join('\n');
+    bindPasswordToggle('[data-password-toggle]', password);
+    bindPasswordToggle('[data-confirm-password-toggle]', confirmPassword);
 
-    const showFallback = (message) => {
-      status.className = 'login-status is-info';
-      const text = document.createElement('span');
-      text.textContent = message;
-      const link = document.createElement('a');
-      link.className = 'login-email-fallback';
-      link.href = `mailto:${window.SITE_CONTACT.email}?subject=${encodeURIComponent('FrameIQ enquiry')}&body=${encodeURIComponent(getMessage())}`;
-      link.textContent = 'Email FrameIQ';
-      const copyStatus = document.createElement('span');
-      copyStatus.className = 'login-copy-status';
-      copyStatus.setAttribute('role', 'status');
-      copyStatus.setAttribute('aria-live', 'polite');
-      status.replaceChildren(text, document.createTextNode(' '), link, copyStatus);
-      window.FrameIQForms?.appendCopyButton(status, getMessage, copyStatus);
-    };
-
-    [name, email, project].forEach((field) => {
+    fields.forEach(([field, error]) => {
       field.addEventListener('input', () => {
-        clearFieldError(field);
-        clearStatus();
+        clearError(field, error);
+        status.textContent = '';
+      });
+      field.addEventListener('change', () => {
+        clearError(field, error);
+        status.textContent = '';
+        updateSubmitState();
       });
     });
 
-    form.addEventListener('submit', async (event) => {
+    terms.addEventListener('change', updateSubmitState);
+    updateSubmitState();
+
+    form.addEventListener('submit', (event) => {
       event.preventDefault();
-      clearStatus();
-      clearFieldError(name);
-      clearFieldError(email);
+      fields.forEach(([field, error]) => clearError(field, error));
+      status.textContent = '';
 
-      if (honeypot.value.trim()) {
-        status.className = 'login-status is-error';
-        status.textContent = 'The request could not be submitted. Please try again.';
-        return;
-      }
       if (!name.value.trim()) {
-        showFieldError(name, 'Enter your full name.');
+        showError(name, fields[0][1], 'Enter your full name.');
         return;
       }
-      if (!email.value.trim() || !email.validity.valid) {
-        showFieldError(email, 'Enter a valid work email address.');
+      if (!email.value.trim()) {
+        showError(email, fields[1][1], 'Enter your email address.');
+        return;
+      }
+      if (!email.validity.valid) {
+        showError(email, fields[1][1], 'Enter a valid email address.');
+        return;
+      }
+      if (!password.value) {
+        showError(password, fields[2][1], 'Enter a password.');
+        return;
+      }
+      if (password.value.length < 8) {
+        showError(password, fields[2][1], 'Password must be at least 8 characters.');
+        return;
+      }
+      if (!confirmPassword.value) {
+        showError(confirmPassword, fields[3][1], 'Confirm your password.');
+        return;
+      }
+      if (password.value !== confirmPassword.value) {
+        showError(confirmPassword, fields[3][1], 'Passwords do not match.');
+        return;
+      }
+      if (!terms.checked) {
+        showError(terms, fields[4][1], 'Accept the Terms of Service and Privacy Policy.');
         return;
       }
 
-      if (!window.FORM_ENDPOINT) {
-        showFallback('The enquiry form is not connected yet. Continue by email to send your message.');
-        return;
-      }
+      status.textContent = 'Online sign up is not available yet. Contact us at official@cvframeiq.com.';
+      password.value = '';
+      confirmPassword.value = '';
+    });
 
-      submitButton.disabled = true;
-      submitButton.textContent = 'Sending…';
-      submitButton.setAttribute('aria-busy', 'true');
-
-      try {
-        const response = await fetch(window.FORM_ENDPOINT, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { Accept: 'application/json' }
-        });
-        if (!response.ok) throw new Error(`Form endpoint returned ${response.status}`);
-
-        status.className = 'login-status is-info';
-        status.textContent = 'Your enquiry was sent successfully.';
-        form.reset();
-      } catch (error) {
-        console.error('Enquiry could not be submitted.', error);
-        showFallback('We could not send your request. Continue by email to send it instead.');
-      } finally {
-        submitButton.disabled = false;
-        submitButton.textContent = 'Send an Enquiry';
-        submitButton.removeAttribute('aria-busy');
-      }
+    document.querySelector('[data-google-sign-up]')?.addEventListener('click', () => {
+      status.textContent = 'Online sign up is not available yet. Contact us at official@cvframeiq.com.';
     });
   });
 })();

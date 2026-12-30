@@ -1,124 +1,58 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <script src="../assets/js/theme-init.js"></script>
-    <link rel="icon" href="data:," />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#08090d" />
-    <title>Enquiry | FrameIQ AI</title>
-    <meta name="description" content="Send an enquiry to FrameIQ AI. Accounts are not open yet." />
+    <meta name="theme-color" content="#07080C" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Sign up | FrameIQ</title>
+    <meta name="description" content="Create a FrameIQ account." />
     <link rel="canonical" href="https://cvframeiq.com/pages/getstarted.html" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Enquiry | FrameIQ AI" />
-    <meta property="og:description" content="Send an enquiry to FrameIQ AI. Accounts are not open yet." />
-    <meta property="og:url" content="https://cvframeiq.com/pages/getstarted.html" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:,">
     <link rel="preload" href="../assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../assets/css/tokens.css" />
     <link rel="stylesheet" href="../assets/fonts/bootstrap-icons.css" />
     <link rel="stylesheet" href="../assets/css/base.css" />
     <link rel="stylesheet" href="../assets/css/components.css" />
-    <link rel="stylesheet" href="../assets/css/search.css" />
     <link rel="stylesheet" href="../assets/css/pages/login.css" />
     <link rel="stylesheet" href="../assets/css/pages/getstarted.css" />
     <script src="../assets/data/site-data.js" defer></script>
-    <script src="../assets/data/live-carryover.js" defer></script>
-    <script src="../assets/js/live-carryover-render.js" defer></script>
-    <script src="../assets/js/forms.js" defer></script>
-    <script src="../assets/data/images.js" defer></script>
-    <script src="../assets/data/search-index.js" defer></script>
-    <script src="../assets/js/photos.js" defer></script>
     <script src="../assets/js/icons.js" defer></script>
     <script src="../assets/js/components.js" defer></script>
-    <script src="../assets/js/search.js" defer></script>
-    <script src="../assets/js/main.js" defer></script>
     <script src="../assets/js/pages/getstarted.js" defer></script>
-      <meta name="twitter:title" content="Enquiry | FrameIQ AI" />
-      <meta name="twitter:description" content="Send an enquiry to FrameIQ AI. Accounts are not open yet." />
-      <link rel="manifest" href="../site.webmanifest" />
-      <script src="../assets/js/seo.js" defer></script>
-      <link rel="stylesheet" href="../assets/css/motion.css" />
-    <script src="../assets/js/motion.js" defer></script>
-    <link rel="stylesheet" href="../assets/css/fx.css" />
-    <link rel="stylesheet" href="../assets/css/inner-wow.css" />
-  <link rel="stylesheet" href="../assets/css/nav-fix.css" />
-<link rel="stylesheet" href="../assets/css/gk.css" />
-  <link rel="stylesheet" href="../assets/css/fix-round3.css" />
-  <link rel="stylesheet" href="../assets/css/gk-kit.css" />
-  <link rel="stylesheet" href="../assets/css/gk-motion.css" />
-    <meta name="color-scheme" content="dark light">
-</head>
-  <body data-root="../" class="login-page">
-        <a class="skip-link" href="#getstarted-form">Skip to enquiry</a>
-    <div id="site-header"></div>
-    <div id="nav-scroll-sentinel" aria-hidden="true"></div>
-
-    <main class="login-main">
-      <div class="login-photo photo-frame" data-photo="login-bg" data-photo-loading="eager" aria-hidden="true"><img width="1600" height="900" decoding="async" alt="" hidden></div>
-      <section class="login-card getstarted-card" aria-labelledby="getstarted-title">
-        <a class="login-back icon-button" href="../index.html" aria-label="Back to FrameIQ home">
-          <i class="bi bi-arrow-left" aria-hidden="true"></i>
-        </a>
-
-        <header class="login-card__heading">
-          <h1 id="getstarted-title">Send an <span class="text-gradient">Enquiry</span></h1>
-          <p>Tell us a little about what you need. Accounts are not open yet.</p>
+  </head>
+  <body class="auth-page">
+    <header class="auth-topbar">
+      <a class="auth-logo" href="../index.html" aria-label="FrameIQ home">
+        <img class="auth-logo-dark" src="../assets/images/frameiq-logo-dark.png" alt="" />
+        <img class="auth-logo-light" src="../assets/images/frameiq-logo-light.png" alt="" />
+      </a>
+    </header>
+    <main class="auth-main">
+      <section class="auth-card auth-card--signup" aria-labelledby="getstarted-title">
+        <header class="auth-heading">
+          <h1 id="getstarted-title">Create Your <span>Account</span></h1>
+          <p>Start your free trial no credit card required</p>
         </header>
-
-        <form id="getstarted-form" class="login-form" novalidate>
-          <div class="login-honeypot" aria-hidden="true">
-            <label for="signup-website">Leave this field empty</label>
-            <input id="signup-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+        <button class="auth-google" type="button" data-google-sign-up><img src="../assets/images/google-g.svg" alt="" aria-hidden="true" />Continue with Google</button>
+        <div class="auth-divider"><span>or sign up with email</span></div>
+        <form id="getstarted-form" novalidate>
+          <div class="auth-field"><label for="signup-name">FULL NAME *</label><div class="auth-input-wrap"><i class="bi bi-person" aria-hidden="true"></i><input id="signup-name" name="name" type="text" placeholder="Rahul Sharma" autocomplete="name" required aria-describedby="signup-name-error" /></div><span class="auth-field-error" id="signup-name-error" aria-live="polite"></span></div>
+          <div class="auth-field"><label for="signup-email">EMAIL ADDRESS *</label><div class="auth-input-wrap"><i class="bi bi-envelope" aria-hidden="true"></i><input id="signup-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" inputmode="email" required aria-describedby="signup-email-error" /></div><span class="auth-field-error" id="signup-email-error" aria-live="polite"></span></div>
+          <div class="auth-row">
+            <div class="auth-field"><label for="signup-company">COMPANY</label><div class="auth-input-wrap"><i class="bi bi-building" aria-hidden="true"></i><input id="signup-company" name="company" type="text" placeholder="Acme Pvt Ltd" autocomplete="organization" /></div></div>
+            <div class="auth-field"><label for="signup-phone">PHONE</label><div class="auth-input-wrap"><i class="bi bi-telephone" aria-hidden="true"></i><input id="signup-phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" inputmode="tel" /></div></div>
           </div>
-          <div class="login-field">
-            <label for="signup-name">Full name</label>
-            <div class="login-input-wrap">
-              <i class="bi bi-people" aria-hidden="true"></i>
-              <input id="signup-name" name="name" type="text" placeholder="Your name" autocomplete="name" required aria-describedby="signup-name-error" />
-            </div>
-            <span class="login-field__error" id="signup-name-error" aria-live="polite"></span>
-          </div>
-
-          <div class="login-field">
-            <label for="signup-email">Email</label>
-            <div class="login-input-wrap">
-              <i class="bi bi-envelope" aria-hidden="true"></i>
-              <input id="signup-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required aria-describedby="signup-email-error" />
-            </div>
-            <span class="login-field__error" id="signup-email-error" aria-live="polite"></span>
-          </div>
-
-          <div class="login-field">
-            <label for="signup-project">What do you want to build? <span class="login-optional">(optional)</span></label>
-            <div class="login-input-wrap login-input-wrap--textarea">
-              <i class="bi bi-chat-dots" aria-hidden="true"></i>
-              <textarea id="signup-project" name="projectDetails" rows="4" placeholder="A short description is enough" aria-describedby="signup-project-help"></textarea>
-            </div>
-            <span class="login-field__hint" id="signup-project-help">Do not include passwords or sensitive information.</span>
-          </div>
-
-          <button class="login-submit" type="submit">Send an Enquiry</button>
-          <p class="login-status" role="status" aria-live="polite" data-getstarted-status></p>
+          <div class="auth-field"><label for="signup-password">PASSWORD *</label><div class="auth-input-wrap auth-password-wrap"><i class="bi bi-lock" aria-hidden="true"></i><input id="signup-password" name="password" type="password" placeholder="Min. 8 characters" autocomplete="new-password" required aria-describedby="signup-password-error" /><button class="auth-password-toggle" type="button" aria-label="Show password" aria-pressed="false" data-password-toggle><i class="bi bi-eye" aria-hidden="true"></i></button></div><span class="auth-field-error" id="signup-password-error" aria-live="polite"></span></div>
+          <div class="auth-field"><label for="signup-confirm-password">CONFIRM PASSWORD *</label><div class="auth-input-wrap auth-password-wrap"><i class="bi bi-lock" aria-hidden="true"></i><input id="signup-confirm-password" name="confirmPassword" type="password" placeholder="Repeat password" autocomplete="new-password" required aria-describedby="signup-confirm-password-error" /><button class="auth-password-toggle" type="button" aria-label="Show confirm password" aria-pressed="false" data-confirm-password-toggle><i class="bi bi-eye" aria-hidden="true"></i></button></div><span class="auth-field-error" id="signup-confirm-password-error" aria-live="polite"></span></div>
+          <div class="auth-field auth-consent"><label><input id="signup-terms" name="terms" type="checkbox" required aria-describedby="signup-terms-error" /><span>I agree to the <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a></span></label><span class="auth-field-error" id="signup-terms-error" aria-live="polite"></span></div>
+          <button class="auth-submit" type="submit" disabled>Create Account →</button>
         </form>
-
-        <div class="login-divider"><span>or</span></div>
-
-        <button class="login-google" type="button" data-google-sign-up disabled aria-disabled="true">
-          <i class="bi bi-google" aria-hidden="true"></i>
-          Sign up with Google <span class="login-coming-soon">Coming soon</span>
-        </button>
-
-        <p class="login-consent">By continuing you agree to the <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</p>
-        <p class="login-signup">Already have an account? <a href="login.html">Sign in</a></p>
+        <p class="auth-status" role="status" aria-live="polite" data-getstarted-status></p>
+        <p class="auth-switch">Already have an account? <a href="login.html">Sign in</a></p>
       </section>
-    
-      <section class="gk-band"><div class="gk-wrap"><div class="gk-cta"><span class="gk-eyebrow">Talk to us</span><h2>Start a conversation</h2><p>Tell us about your use case and the FrameIQ team can review your enquiry.</p><a class="gk-btn" href="contact.html">Contact FrameIQ <span aria-hidden="true">→</span></a></div></div></section>
     </main>
-      <script src="../assets/js/fx.js" defer></script>
-<script src="../assets/js/gk.js" defer></script>
-      <script src="../assets/js/gk-kit.js" defer></script>
-      <script src="../assets/js/gk-motion.js" defer></script>
-</body>
+  </body>
 </html>

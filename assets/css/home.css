@@ -390,7 +390,25 @@
     border-top: 1px solid rgba(255,255,255,.1);
     padding-top: 14px; margin-top: 6px;
   }
+
   .hero-float-card { display: none; }
+}
+
+@media (min-width: 1000px) {
+  .hero-window-outer {
+    height: auto;
+    align-self: center;
+    padding: 24px 32px 24px 36px;
+  }
+
+  .hero-window {
+    max-height: 520px;
+  }
+
+  .hero-slider-wrap {
+    height: 300px;
+    aspect-ratio: auto;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════

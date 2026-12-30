@@ -8,6 +8,7 @@ window.FRAMEIQ_BLOG_POSTS = [
     excerpt: 'How computer vision is solving congestion, improving safety, and making cities smarter through real-time traffic analysis.',
     category: 'Smart Cities',
     tags: ['traffic management', 'AI'],
+    author: 'FrameIQ Team',
     readTime: '6 min read',
     art: { fill: 'rgba(124,58,237,0.12)', path: 'M30 78h140M40 50l25 28 30-42 25 32 25-18', stroke: '#22d3ee' },
     body: []
@@ -20,6 +21,7 @@ window.FRAMEIQ_BLOG_POSTS = [
     excerpt: 'A comprehensive comparison of processing architectures to help you choose the best deployment strategy for your computer vision needs.',
     category: 'Technology',
     tags: ['Edge AI', 'cloud', 'video analytics'],
+    author: 'FrameIQ Team',
     readTime: '5 min read',
     art: { fill: 'rgba(34,211,238,0.12)', path: 'M40 70c20-30 42-46 72-46 22 0 40 16 48 40M35 92h130', stroke: '#7c3aed' },
     body: []
@@ -32,6 +34,7 @@ window.FRAMEIQ_BLOG_POSTS = [
     excerpt: 'Leveraging drone imagery and deep learning to optimize crop yields, detect diseases early, and automate farming operations.',
     category: 'Agriculture',
     tags: ['computer vision', 'crop monitoring'],
+    author: 'FrameIQ Team',
     readTime: '5 min read',
     art: { fill: 'rgba(124,58,237,0.1)', path: 'M40 80c20-8 28-34 48-34s26 18 48 18 36-10 40-24', stroke: '#22d3ee', circle: { cx: '62', cy: '58', r: '10', fill: '#7c3aed' } },
     body: []

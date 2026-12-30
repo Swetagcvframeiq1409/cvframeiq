@@ -110,10 +110,11 @@ html[data-theme="light"] .rt-page {
 .rt-btn--primary:hover { box-shadow: 0 10px 32px rgba(124,58,237,.55); }
 .rt-btn--outline {
   background: transparent;
-  border-color: var(--rt-border);
-  color: var(--rt-muted);
+  border-color: var(--rt-acc2);
+  color: var(--rt-acc2);
 }
-.rt-btn--outline:hover { border-color: var(--rt-acc2); color: var(--rt-text); }
+.rt-btn--outline:hover { background: rgba(167,139,250,.1); }
+html[data-theme="light"] .rt-btn--outline:hover { background: rgba(109,40,217,.08); }
 .rt-btn--full { width: 100%; }
 .rt-btn:focus-visible {
   outline: 3px solid var(--rt-focus);

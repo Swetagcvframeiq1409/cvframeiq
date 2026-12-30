@@ -203,6 +203,14 @@ html[data-theme="light"] body:has(#main-content.gs-page) {
   padding: 20px;
 }
 
+.gs-mobile-tools {
+  display: none;
+}
+
+.gs-filter-toggle {
+  gap: 6px;
+}
+
 .gs-search-wrap {
   position: relative;
 }
@@ -537,6 +545,37 @@ html[data-theme="dark"] #main-content.gs-page {
 @media (max-width: 899px) {
   .gs-products__layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .gs-mobile-tools {
+    display: grid;
+    grid-column: 1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .gs-sidebar {
+    display: none;
+    grid-column: 1;
+  }
+
+  .gs-sidebar.is-open {
+    display: block;
+  }
+
+  .gs-sidebar .gs-filter-card > .gs-search-wrap {
+    display: none;
+  }
+
+  .gs-mobile-tools .gs-search-wrap {
+    min-width: 0;
+  }
+
+  .gs-filter-toggle {
+    white-space: nowrap;
   }
 }
 

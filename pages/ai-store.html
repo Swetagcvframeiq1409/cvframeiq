@@ -63,6 +63,17 @@
                 autocomplete="off"
                 aria-label="Search products by detection type" />
               <button class="as-search-btn" type="button" id="as-search-explore">Explore</button>
+              <script>
+                (() => {
+                  const input = document.getElementById('as-hero-search');
+                  const phone = window.matchMedia('(max-width: 479px)');
+                  const updatePlaceholder = () => {
+                    input.placeholder = phone.matches ? 'What to detect?' : 'What do you want to detect?';
+                  };
+                  updatePlaceholder();
+                  phone.addEventListener('change', updatePlaceholder);
+                })();
+              </script>
             </div>
             <div class="as-stats" aria-label="Portfolio summary">
               <div class="as-stat">

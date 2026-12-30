@@ -207,9 +207,8 @@ window.LIVE_CARRYOVER = {
         title: 'Revolutionizing Traffic Management with AI',
         category: 'Smart Cities',
         excerpt: 'How computer vision is solving congestion, improving safety, and making cities smarter through real-time traffic analysis.',
-        author: 'Alex Thompson',
+        author: 'FrameIQ Team',
         readTime: '5 min read',
-        date: '2/1/2025',
         imageSlot: 'blog-traffic',
         body: [
           { type: 'paragraph', text: 'Traffic congestion is more than just an annoyance; it\'s a major economic and environmental issue. Traditional traffic management systems, reliant on timed signals and manual monitoring, struggle to adapt to the dynamic nature of modern urban flow. Enter Artificial Intelligence and Computer Vision.' },
@@ -219,19 +218,17 @@ window.LIVE_CARRYOVER = {
           { type: 'paragraph', text: 'One of the most impactful applications is adaptive signal control. Instead of fixed timers, AI systems adjust traffic light duration based on actual queue lengths. Early deployments have shown a reduction in wait times by up to 40% and a significant decrease in vehicle emissions due to less idling.' },
           { type: 'heading', text: 'Incident Detection & Response' },
           { type: 'paragraph', text: 'Accidents and breakdowns are primary causes of unexpected congestion. AI systems can instantly detect stalled vehicles or accidents and alert traffic management centers. This rapid detection enables faster emergency response and quicker rerouting of traffic, minimizing the ripple effect of delays.' },
-          { type: 'heading', text: 'About Alex Thompson' },
-          { type: 'paragraph', text: 'Alex Thompson is a thought leader in AI and computer vision, with over 10 years of experience building cutting-edge solutions for Fortune 500 companies.' }
+          { type: 'heading', text: 'Draft content' }
         ],
         sourcePage: '/blog/revolutionizing-traffic-management-with-ai'
       },
       {
         slug: 'edge-vs-cloud-video-analytic',
-        title: 'Edge vs Cloud Video Analytic: What\'s Right for You?',
+        title: 'Edge vs Cloud Video Analytics: What\'s Right for You?',
         category: 'Technology',
         excerpt: 'A comprehensive comparison of processing architectures to help you choose the best deployment strategy for your computer vision needs.',
-        author: 'James Wilson',
+        author: 'FrameIQ Team',
         readTime: '7 min read',
-        date: '1/28/2025',
         imageSlot: 'blog-edge-cloud',
         body: [
           { type: 'paragraph', text: 'When deploying computer vision solutions, one of the critical architectural decisions is where to process the video data: at the Edge (on-premise devices) or in the Cloud. Both approaches have distinct advantages and trade-offs.' },
@@ -241,8 +238,7 @@ window.LIVE_CARRYOVER = {
           { type: 'paragraph', text: 'Cloud computing offers virtually infinite scalability and storage. It\'s ideal for historical analysis, training complex models, and aggregating data from multiple locations. If your application involves long-term trend analysis or requires heavy computational power that exceeds local device capabilities, the Cloud is often the superior choice.' },
           { type: 'heading', text: 'Hybrid: The Best of Both Worlds?' },
           { type: 'paragraph', text: 'Increasingly, businesses are adopting a hybrid approach. Critical, real-time inferences happen at the Edge, while metadata and key frames are sent to the Cloud for long-term storage and deeper analysis. This balances performance, cost, and capability.' },
-          { type: 'heading', text: 'About James Wilson' },
-          { type: 'paragraph', text: 'James Wilson is a thought leader in AI and computer vision, with over 10 years of experience building cutting-edge solutions for Fortune 500 companies.' }
+          { type: 'heading', text: 'Draft content' }
         ],
         sourcePage: '/blog/edge-vs-cloud-video-analytic'
       },
@@ -251,9 +247,8 @@ window.LIVE_CARRYOVER = {
         title: 'AI in Agriculture: Monitoring Crops from Above',
         category: 'Agriculture',
         excerpt: 'Leveraging drone imagery and deep learning to optimize crop yields, detect diseases early, and automate farming operations.',
-        author: 'Priya Sharma',
+        author: 'FrameIQ Team',
         readTime: '6 min read',
-        date: '1/25/2025',
         imageSlot: 'blog-agriculture',
         body: [
           { type: 'paragraph', text: 'Precision agriculture is undergoing a revolution driven by AI and aerial imagery. Drones equipped with multispectral cameras are providing data that ground-level surveys simply cannot match.' },
@@ -263,8 +258,7 @@ window.LIVE_CARRYOVER = {
           { type: 'paragraph', text: 'Accurate yield estimation is vital for logistics and market planning. AI models can count fruits or assess biomass volume from aerial scans with remarkable accuracy. This data helps farmers plan efficient harvest schedules and manage supply chain expectations.' },
           { type: 'heading', text: 'Automated Livestock Monitoring' },
           { type: 'paragraph', text: 'It\'s not just about crops. Aerial computer vision is also used to monitor livestock health and grazing patterns. Systems can count herds, detect stray animals, and even identify behavior indicative of illness or predator threats.' },
-          { type: 'heading', text: 'About Priya Sharma' },
-          { type: 'paragraph', text: 'Priya Sharma is a thought leader in AI and computer vision, with over 10 years of experience building cutting-edge solutions for Fortune 500 companies.' }
+          { type: 'heading', text: 'Draft content' }
         ],
         sourcePage: '/blog/ai-in-agriculture'
       }

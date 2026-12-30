@@ -469,3 +469,61 @@ body.pr-page .footer-cta {
     gap: 4px;
   }
 }
+
+@media (max-width: 639px) {
+  .pr-table-wrap {
+    overflow: visible;
+  }
+
+  .pr-table-wrap table,
+  .pr-table-wrap tbody,
+  .pr-table-wrap tr,
+  .pr-table-wrap th,
+  .pr-table-wrap td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .pr-table-wrap thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .pr-table-wrap tbody {
+    display: grid;
+    gap: 16px;
+  }
+
+  .pr-table-wrap tr {
+    overflow: hidden;
+    border: 1px solid var(--pr-line);
+    border-radius: 16px;
+    background: var(--pr-card);
+  }
+
+  .pr-table-wrap th,
+  .pr-table-wrap td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--pr-line);
+  }
+
+  .pr-table-wrap tr > :last-child {
+    border-bottom: 0;
+  }
+
+  .pr-table-wrap th::before,
+  .pr-table-wrap td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    color: var(--pr-muted);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+}

@@ -67,8 +67,18 @@
       <section class="gs-products" id="products" aria-labelledby="gs-category-title">
         <div class="gs-container">
           <div class="gs-products__layout">
+            <div class="gs-mobile-tools">
+              <label class="gs-sr-only" for="gs-search-mobile">Search products</label>
+              <div class="gs-search-wrap gs-mobile-search">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input id="gs-search-mobile" type="search" placeholder="Search products" autocomplete="off" />
+              </div>
+              <button class="gs-button gs-button--secondary gs-filter-toggle" type="button" id="gs-filter-toggle" aria-expanded="false" aria-controls="gs-filter-card">
+                Filters <span id="gs-active-filter-count">0</span>
+              </button>
+            </div>
             <aside class="gs-sidebar" aria-label="Filter products">
-              <div class="gs-filter-card">
+              <div class="gs-filter-card" id="gs-filter-card">
                 <label class="gs-sr-only" for="gs-search">Search products</label>
                 <div class="gs-search-wrap">
                   <i class="bi bi-search" aria-hidden="true"></i>

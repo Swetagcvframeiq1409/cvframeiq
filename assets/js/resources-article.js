@@ -1,9 +1,9 @@
 (() => {
   'use strict';
-  const posts = window.FRAMEIQ_BLOG_POSTS || []; const slug = new URLSearchParams(location.search).get('slug'); const post = posts.find((item) => item.slug === slug); const root = document.querySelector('#rs-article-page');
+  const posts = window.FRAMEIQ_BLOG_POSTS || []; const requestedSlug = new URLSearchParams(location.search).get('slug'); const slug = requestedSlug === 'edge-vs-cloud-video-analytic' ? 'edge-vs-cloud-video-analytics' : requestedSlug; const post = posts.find((item) => item.slug === slug); const root = document.querySelector('#rs-article-page');
   if (!root || !post) { document.querySelector('#rs-not-found').hidden = false; return; }
   document.title = `${post.title} | FrameIQ`;
-  root.querySelector('[data-title]').textContent = post.title; root.querySelector('[data-category]').textContent = post.category || 'Insight'; root.querySelector('[data-meta]').textContent = [post.author, post.date, post.readTime].filter(Boolean).join(' | ');
+  root.querySelector('[data-title]').textContent = post.title; root.querySelector('[data-category]').textContent = post.category || 'Insight'; root.querySelector('[data-meta]').textContent = ['FrameIQ Team', 'Draft content', post.readTime].filter(Boolean).join(' | ');
   const body = root.querySelector('[data-body]');
   const blocks = Array.isArray(post.body) ? post.body.filter((block) => block && block.confirmed !== false) : [];
   if (!blocks.length) body.appendChild(Object.assign(document.createElement('p'), { className: 'rs-status', textContent: 'Coming soon' }));

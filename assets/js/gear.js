@@ -56,6 +56,10 @@
   };
 
   const searchInput = required('#gs-search');
+  const mobileSearchInput = required('#gs-search-mobile');
+  const sidebar = required('.gs-sidebar');
+  const filterToggle = required('#gs-filter-toggle');
+  const activeFilterCount = required('#gs-active-filter-count');
   const categoryHost = required('#gs-categories');
   const stockInput = required('#gs-in-stock');
   const sortSelect = required('#gs-sort');
@@ -78,6 +82,9 @@
   const formatPrice = (price) => `₹${price.toLocaleString('en-IN')}`;
   const categorySelection = () => categoryHost.querySelector('input[name="gs-category"]:checked')?.value || 'all';
   const priceSelection = () => root.querySelector('input[name="gs-price"]:checked')?.value || 'any';
+  const activeFilters = () => Number(categorySelection() !== 'all')
+    + Number(priceSelection() !== 'any')
+    + Number(stockInput.checked);
 
   const requestedCategory = new URLSearchParams(window.location.search).get('cat');
   const initialCategory = categories.find((category) => categorySlug(category) === requestedCategory);
@@ -96,7 +103,7 @@
   };
 
   const matchesBaseFilters = (product) => {
-    const query = searchInput.value.trim().toLocaleLowerCase();
+    const query = (mobileSearchInput.value || searchInput.value).trim().toLocaleLowerCase();
     const searchableText = `${product.name} ${product.category} ${product.description}`.toLocaleLowerCase();
     return (!query || searchableText.includes(query))
       && matchesPrice(product, priceSelection())
@@ -145,15 +152,29 @@
     productGrid.hidden = sortedProducts.length === 0;
     emptyState.hidden = sortedProducts.length !== 0;
     resultCount.textContent = `${sortedProducts.length} ${sortedProducts.length === 1 ? 'product' : 'products'}`;
+    activeFilterCount.textContent = String(activeFilters());
   };
 
   categoryHost.addEventListener('change', render);
   root.querySelectorAll('input[name="gs-price"]').forEach((input) => input.addEventListener('change', render));
-  searchInput.addEventListener('input', render);
+  searchInput.addEventListener('input', () => {
+    mobileSearchInput.value = searchInput.value;
+    render();
+  });
+  mobileSearchInput.addEventListener('input', () => {
+    searchInput.value = mobileSearchInput.value;
+    render();
+  });
   stockInput.addEventListener('change', render);
   sortSelect.addEventListener('change', render);
+  filterToggle.addEventListener('click', () => {
+    const isOpen = filterToggle.getAttribute('aria-expanded') === 'true';
+    filterToggle.setAttribute('aria-expanded', String(!isOpen));
+    sidebar.classList.toggle('is-open', !isOpen);
+  });
   resetButton.addEventListener('click', () => {
     searchInput.value = '';
+    mobileSearchInput.value = '';
     categoryHost.querySelector('input[value="all"]').checked = true;
     root.querySelector('input[name="gs-price"][value="any"]').checked = true;
     stockInput.checked = false;

@@ -420,7 +420,7 @@ function renderHeader(root = getRootPath()) {
           <div class="header-actions">
             ${renderThemeToggle(currentTheme)}
             <a class="nav-login header-login${isLoginPage ? ' is-active' : ''}" href="${pageHref('pages/login.html')}"${isLoginPage ? ' aria-current="page"' : ''}>Login</a>
-            <a class="btn btn--primary header-start" href="${pageHref('pages/contact.html')}"><span>Get Started</span></a>
+            <a class="btn btn--primary header-start" href="${pageHref('pages/getstarted.html')}"><span>Get Started</span></a>
           </div>
         </nav>
       </div>
@@ -434,7 +434,7 @@ function renderHeader(root = getRootPath()) {
       </nav>
       <div class="mobile-menu__footer">
         <a class="mobile-menu__login" href="${pageHref('pages/login.html')}"${isLoginPage ? ' aria-current="page"' : ''}>Login</a>
-        <a class="mobile-menu__contact" href="${pageHref('pages/contact.html')}">Get Started <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        <a class="mobile-menu__contact" href="${pageHref('pages/getstarted.html')}">Get Started <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
       </div>
     </aside>
   `;

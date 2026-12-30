@@ -108,10 +108,11 @@ html[data-theme="light"] .se-page {
 .se-btn--primary:hover { box-shadow: 0 10px 32px rgba(124,58,237,.55); }
 .se-btn--outline {
   background: transparent;
-  border-color: var(--se-border);
-  color: var(--se-muted);
+  border-color: var(--se-acc2);
+  color: var(--se-acc2);
 }
-.se-btn--outline:hover { border-color: var(--se-acc2); color: var(--se-text); }
+.se-btn--outline:hover { background: rgba(167,139,250,.1); }
+html[data-theme="light"] .se-btn--outline:hover { background: rgba(109,40,217,.08); }
 .se-btn:focus-visible {
   outline: 3px solid var(--se-focus);
   outline-offset: 3px;

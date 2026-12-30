@@ -236,8 +236,11 @@ html[data-theme="light"] .bl-page {
   color: var(--blog-accent);
   font-size: 2rem;
 }
-.bl-card-img--empty i {
-  display: block;
+.bl-image-note {
+  padding: 1rem;
+  color: var(--blog-muted);
+  font: 600 .82rem/1.4 var(--font-sans, inherit);
+  text-align: center;
 }
 
 /* ── Card body ── */
@@ -424,5 +427,16 @@ html[data-theme="light"] .bl-page {
   .bl-company-inner {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+@media (max-width: 479px) {
+  .bl-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .bl-tab {
+    min-height: 44px;
   }
 }
